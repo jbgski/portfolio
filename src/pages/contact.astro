@@ -1,0 +1,882 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { CONTACT_EMAIL, SITE_TITLE } from '../consts';
+
+const topics = [
+	{
+		key: '1',
+		value: 'Product or Design Collaboration',
+		desc: 'Product design, Refract collaborations, or building an app together.',
+	},
+	{
+		key: '2',
+		value: 'Windows Engineering & Scout',
+		desc: 'WinUI 3, Win32, MSIX packaging, or Windows AI computer use.',
+	},
+	{
+		key: '3',
+		value: 'Press, Feature or Role',
+		desc: 'Interviews, hiring conversations, articles, or media assets.',
+	},
+	{
+		key: '4',
+		value: 'General Hello',
+		desc: 'A quick question, feedback on Paper/Obsidian, or just saying hi.',
+	},
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`Contact — ${SITE_TITLE}`}
+			description="Write a message to Jakub — interactive mail composer prefilling a direct mailto link."
+		/>
+	</head>
+	<body>
+		<Header active="contact" />
+
+		<main class="contact-main">
+			<section class="composer" aria-labelledby="composer-title">
+				<div class="composer__chrome">
+					<div class="composer__chrome-top">
+						<span class="swiss-label">Direct Mail · {CONTACT_EMAIL}</span>
+						<span class="composer__counter" data-step-counter>01 / 04</span>
+					</div>
+					<div class="composer__progress" aria-hidden="true">
+						<div class="composer__progress-bar" data-progress-bar></div>
+					</div>
+					<div class="composer__crumbs" data-crumbs aria-label="Selected answers"></div>
+				</div>
+
+				<div class="composer__stage" data-composer-stage>
+					<!-- STEP 01: Topic -->
+					<section class="step is-current" data-step="1" aria-labelledby="step-1-heading">
+						<p class="swiss-label step__kicker">01 · Topic</p>
+						<h1 id="step-1-heading" class="step__title">What are you reaching out about?</h1>
+						<p class="step__sub">Pick one — press keys 1–4 or click any option.</p>
+
+						<div class="topic-grid">
+							{
+								topics.map((t) => (
+									<button type="button" class="topic-card" data-topic-choice={t.value}>
+										<span class="topic-card__key">{t.key}</span>
+										<span class="topic-card__copy">
+											<strong>{t.value}</strong>
+											<small>{t.desc}</small>
+										</span>
+										<span class="topic-card__arrow" aria-hidden="true">→</span>
+									</button>
+								))
+							}
+						</div>
+					</section>
+
+					<!-- STEP 02: Identity -->
+					<section class="step" data-step="2" hidden aria-labelledby="step-2-heading">
+						<p class="swiss-label step__kicker">02 · You</p>
+						<h2 id="step-2-heading" class="step__title">Who’s writing?</h2>
+						<p class="step__sub">So I know how to greet you properly.</p>
+
+						<div class="field-stack">
+							<label class="swiss-field">
+								<span class="swiss-label">Your name</span>
+								<input
+									type="text"
+									class="swiss-input"
+									data-input-name
+									placeholder="Alex Nowak"
+									autocomplete="name"
+								/>
+							</label>
+
+							<label class="swiss-field">
+								<span class="swiss-label">Team, company or publication (optional)</span>
+								<input
+									type="text"
+									class="swiss-input"
+									data-input-org
+									placeholder="Studio, team, or publication"
+									autocomplete="organization"
+								/>
+							</label>
+						</div>
+
+						<div class="step__actions">
+							<button type="button" class="swiss-pill" data-step-back>
+								<span aria-hidden="true">←</span> Back
+							</button>
+							<button type="button" class="swiss-pill swiss-pill--solid" data-step-next>
+								Continue <span aria-hidden="true">→</span>
+							</button>
+						</div>
+					</section>
+
+					<!-- STEP 03: Message -->
+					<section class="step" data-step="3" hidden aria-labelledby="step-3-heading">
+						<p class="swiss-label step__kicker">03 · Message</p>
+						<h2 id="step-3-heading" class="step__title">What’s on your mind?</h2>
+						<p class="step__sub">Write as much or as little as you want. You can still edit it before sending.</p>
+
+						<label class="swiss-field">
+							<span class="swiss-label">Your note</span>
+							<textarea
+								class="swiss-textarea"
+								data-input-message
+								rows="5"
+								placeholder="Hey Jakub — reaching out about..."
+							></textarea>
+						</label>
+
+						<div class="snippet-row" aria-label="Optional quick additions">
+							<button type="button" class="swiss-pill swiss-pill--sm" data-append-snippet="Timeline: flexible / next few weeks.">
+								+ Timeline
+							</button>
+							<button type="button" class="swiss-pill swiss-pill--sm" data-append-snippet="Context: building for Windows / native desktop.">
+								+ Windows context
+							</button>
+							<button type="button" class="swiss-pill swiss-pill--sm" data-append-snippet="Happy to jump on a quick call if helpful.">
+								+ Open to a call
+							</button>
+						</div>
+
+						<div class="step__actions">
+							<button type="button" class="swiss-pill" data-step-back>
+								<span aria-hidden="true">←</span> Back
+							</button>
+							<button type="button" class="swiss-pill swiss-pill--solid" data-step-next>
+								Review email <span aria-hidden="true">→</span>
+							</button>
+						</div>
+					</section>
+
+					<!-- STEP 04: Prefilled Mailto Launcher -->
+					<section class="step" data-step="4" hidden aria-labelledby="step-4-heading">
+						<p class="swiss-label step__kicker">04 · Prefilled Mail</p>
+						<h2 id="step-4-heading" class="step__title">Ready for your mail app.</h2>
+						<p class="step__sub">Edit any field right here, then open directly with everything prefilled.</p>
+
+						<div class="mail-receipt">
+							<div class="mail-receipt__row">
+								<span class="swiss-label">To</span>
+								<strong class="mail-receipt__to">{CONTACT_EMAIL}</strong>
+							</div>
+							<label class="mail-receipt__row mail-receipt__row--edit">
+								<span class="swiss-label">Subject</span>
+								<input type="text" class="mail-receipt__input" data-preview-subject />
+							</label>
+							<label class="mail-receipt__body-wrap">
+								<span class="swiss-label">Body</span>
+								<textarea class="mail-receipt__textarea" data-preview-body rows="6"></textarea>
+							</label>
+						</div>
+
+						<div class="step__actions">
+							<button type="button" class="swiss-pill" data-step-back>
+								<span aria-hidden="true">←</span> Back
+							</button>
+							<button type="button" class="swiss-pill" data-copy-draft>
+								<span data-copy-draft-label>Copy draft</span>
+							</button>
+							<a
+								class="swiss-pill swiss-pill--solid"
+								href={`mailto:${CONTACT_EMAIL}`}
+								data-mailto-launch
+							>
+								Open in Mail App <span aria-hidden="true">↗</span>
+							</a>
+						</div>
+					</section>
+				</div>
+
+				<div class="composer__direct">
+					<span>Prefer skipping steps?</span>
+					<a href={`mailto:${CONTACT_EMAIL}`} class="composer__direct-link">
+						Open blank email to {CONTACT_EMAIL} ↗
+					</a>
+				</div>
+			</section>
+		</main>
+
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.contact-main {
+		min-height: calc(100dvh - var(--header-height) - 10rem);
+		display: grid;
+		align-items: center;
+		padding-top: calc(var(--header-height) + var(--space-8));
+		padding-bottom: var(--space-12);
+	}
+
+	.composer {
+		width: min(100%, 54rem);
+		margin-inline: auto;
+	}
+
+	.composer__chrome {
+		margin-bottom: var(--space-6);
+	}
+
+	.composer__chrome-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-3);
+		margin-bottom: var(--space-3);
+	}
+
+	.composer__counter {
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		font-weight: 700;
+		color: var(--text-primary);
+	}
+
+	.composer__progress {
+		width: 100%;
+		height: 2px;
+		background: var(--border-default);
+		overflow: hidden;
+	}
+
+	.composer__progress-bar {
+		width: 100%;
+		height: 100%;
+		background: var(--accent-primary);
+		transform-origin: left center;
+		transform: scaleX(0.25);
+		transition: transform 420ms var(--ease-swiss);
+	}
+
+	.composer__crumbs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+		margin-top: var(--space-3);
+		min-height: 1.7rem;
+	}
+
+	.composer__crumbs :global(.crumb-pill) {
+		padding: 0.22rem 0.65rem;
+		border: var(--border-width) solid var(--border-strong);
+		border-radius: var(--radius-round);
+		background: var(--surface-base);
+		color: var(--text-secondary);
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		transition: border-color var(--motion-fast), color var(--motion-fast);
+	}
+
+	.composer__crumbs :global(.crumb-pill:hover) {
+		border-color: var(--accent-primary);
+		color: var(--accent-primary);
+	}
+
+	.composer__stage {
+		position: relative;
+		overflow: hidden;
+		min-height: 27rem;
+		padding: clamp(1.5rem, 4vw, 2.75rem);
+		border: var(--border-width) solid var(--border-strong);
+		background: var(--surface-base);
+		box-shadow: var(--shadow-raised);
+	}
+
+	.step {
+		width: 100%;
+	}
+
+	.step[hidden] {
+		display: none;
+	}
+
+	/* Signature upward fade-out and slide transitions */
+	.step.is-leaving-up {
+		display: block;
+		pointer-events: none;
+		animation: step-exit-up 340ms var(--ease-swiss) forwards;
+	}
+
+	.step.is-entering-up {
+		display: block;
+		animation: step-enter-up 420ms var(--ease-swiss) both;
+	}
+
+	.step.is-leaving-down {
+		display: block;
+		pointer-events: none;
+		animation: step-exit-down 300ms var(--ease-swiss) forwards;
+	}
+
+	.step.is-entering-down {
+		display: block;
+		animation: step-enter-down 380ms var(--ease-swiss) both;
+	}
+
+	@keyframes step-exit-up {
+		from {
+			opacity: 1;
+			transform: translateY(0) scale(1);
+		}
+		to {
+			opacity: 0;
+			transform: translateY(-56px) scale(0.985);
+		}
+	}
+
+	@keyframes step-enter-up {
+		from {
+			opacity: 0;
+			transform: translateY(44px) scale(0.99);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0) scale(1);
+		}
+	}
+
+	@keyframes step-exit-down {
+		from {
+			opacity: 1;
+			transform: translateY(0);
+		}
+		to {
+			opacity: 0;
+			transform: translateY(44px);
+		}
+	}
+
+	@keyframes step-enter-down {
+		from {
+			opacity: 0;
+			transform: translateY(-44px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	.step__kicker {
+		color: var(--accent-primary);
+		margin-bottom: var(--space-3);
+	}
+
+	.step__title {
+		font-size: clamp(1.75rem, 4vw, 2.75rem);
+		letter-spacing: -0.05em;
+		line-height: 1.05;
+	}
+
+	.step__sub {
+		margin: var(--space-3) 0 var(--space-6);
+		color: var(--text-secondary);
+		font-size: 0.98rem;
+	}
+
+	.topic-grid {
+		display: grid;
+		gap: var(--space-3);
+	}
+
+	.topic-card {
+		--wipe-bg: var(--accent-primary);
+		position: relative;
+		display: grid;
+		grid-template-columns: 2.1rem minmax(0, 1fr) auto;
+		gap: var(--space-4);
+		align-items: center;
+		width: 100%;
+		padding: var(--space-4) var(--space-5);
+		border: var(--border-width) solid var(--border-default);
+		border-radius: var(--radius-none);
+		background: var(--surface-canvas);
+		color: var(--text-primary);
+		text-align: left;
+		overflow: hidden;
+		isolation: isolate;
+		transition:
+			color var(--motion-standard),
+			border-color var(--motion-standard),
+			transform var(--motion-fast);
+	}
+
+	.topic-card::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: var(--wipe-bg);
+		transform: scaleX(0);
+		transform-origin: right center;
+		transition: transform var(--motion-standard);
+	}
+
+	.topic-card:hover,
+	.topic-card:focus-visible,
+	.topic-card.is-selected {
+		color: var(--color-white);
+		border-color: var(--wipe-bg);
+		transform: translateX(3px);
+	}
+
+	.topic-card:hover::before,
+	.topic-card:focus-visible::before,
+	.topic-card.is-selected::before {
+		transform: scaleX(1);
+		transform-origin: left center;
+	}
+
+	.topic-card__key {
+		display: inline-grid;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		border-radius: var(--radius-circle);
+		border: var(--border-width) solid currentColor;
+		font-family: var(--font-mono);
+		font-size: 0.76rem;
+		font-weight: 700;
+	}
+
+	.topic-card__copy {
+		display: grid;
+		gap: 0.18rem;
+	}
+
+	.topic-card__copy strong {
+		font-size: 1rem;
+		letter-spacing: -0.02em;
+	}
+
+	.topic-card__copy small {
+		font-size: 0.84rem;
+		color: var(--text-secondary);
+		transition: color var(--motion-standard);
+	}
+
+	.topic-card:hover small,
+	.topic-card:focus-visible small,
+	.topic-card.is-selected small {
+		color: rgb(255 255 255 / 0.85);
+	}
+
+	.topic-card__arrow {
+		font-family: var(--font-mono);
+		font-size: 1rem;
+		transition: transform var(--motion-fast);
+	}
+
+	.topic-card:hover .topic-card__arrow {
+		transform: translateX(3px);
+	}
+
+	.field-stack {
+		display: grid;
+		gap: var(--space-6);
+	}
+
+	.swiss-field {
+		display: grid;
+		gap: 0.45rem;
+	}
+
+	.swiss-input,
+	.swiss-textarea {
+		width: 100%;
+		padding: 0.75rem 0;
+		border: 0;
+		border-bottom: 2px solid var(--border-strong);
+		border-radius: var(--radius-none);
+		background: transparent;
+		color: var(--text-primary);
+		font-size: clamp(1.05rem, 2vw, 1.35rem);
+		font-weight: 500;
+		letter-spacing: -0.02em;
+		transition: border-color var(--motion-fast);
+	}
+
+	.swiss-textarea {
+		padding: 0.85rem 1rem;
+		border: var(--border-width) solid var(--border-strong);
+		background: var(--surface-canvas);
+		font-size: 1rem;
+		line-height: 1.6;
+		resize: vertical;
+	}
+
+	.swiss-input:focus,
+	.swiss-textarea:focus {
+		outline: none;
+		border-color: var(--accent-primary);
+	}
+
+	.snippet-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+		margin-top: var(--space-4);
+	}
+
+	.step__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-3);
+		margin-top: var(--space-8);
+		padding-top: var(--space-5);
+		border-top: var(--border-width) solid var(--border-default);
+	}
+
+	.step__actions > :nth-child(2) {
+		margin-left: auto;
+	}
+
+	.mail-receipt {
+		border: var(--border-width) solid var(--border-strong);
+		background: var(--surface-canvas);
+	}
+
+	.mail-receipt__row {
+		display: grid;
+		grid-template-columns: 5.5rem minmax(0, 1fr);
+		gap: var(--space-3);
+		align-items: center;
+		padding: var(--space-3) var(--space-4);
+		border-bottom: var(--border-width) solid var(--border-default);
+	}
+
+	.mail-receipt__to {
+		font-family: var(--font-mono);
+		font-size: 0.88rem;
+		color: var(--accent-primary);
+	}
+
+	.mail-receipt__input {
+		width: 100%;
+		border: 0;
+		background: transparent;
+		color: var(--text-primary);
+		font-size: 0.96rem;
+		font-weight: 600;
+		padding: 0.25rem 0;
+	}
+
+	.mail-receipt__input:focus,
+	.mail-receipt__textarea:focus {
+		outline: none;
+	}
+
+	.mail-receipt__body-wrap {
+		display: grid;
+		gap: 0.4rem;
+		padding: var(--space-4);
+	}
+
+	.mail-receipt__textarea {
+		width: 100%;
+		border: 0;
+		background: transparent;
+		color: var(--text-primary);
+		font-size: 0.94rem;
+		line-height: 1.6;
+		resize: vertical;
+		padding: 0;
+	}
+
+	.composer__direct {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: var(--space-3);
+		margin-top: var(--space-5);
+		color: var(--text-muted);
+		font-size: 0.86rem;
+	}
+
+	.composer__direct-link {
+		font-family: var(--font-mono);
+		font-weight: 600;
+	}
+
+	@media (max-width: 38rem) {
+		.topic-card {
+			grid-template-columns: 1.8rem minmax(0, 1fr);
+		}
+
+		.topic-card__arrow {
+			display: none;
+		}
+
+		.step__actions {
+			justify-content: stretch;
+		}
+
+		.step__actions > :nth-child(2) {
+			margin-left: 0;
+		}
+	}
+</style>
+
+<script define:vars={{ CONTACT_EMAIL }}>
+	const setupContactComposer = () => {
+		const stage = document.querySelector('[data-composer-stage]');
+		const counterEl = document.querySelector('[data-step-counter]');
+		const progressBar = document.querySelector('[data-progress-bar]');
+		const crumbsEl = document.querySelector('[data-crumbs]');
+		if (!stage || !counterEl || !progressBar || !crumbsEl) return;
+
+		const steps = Array.from(stage.querySelectorAll('[data-step]'));
+		const nameInput = stage.querySelector('[data-input-name]');
+		const orgInput = stage.querySelector('[data-input-org]');
+		const messageInput = stage.querySelector('[data-input-message]');
+		const previewSubject = stage.querySelector('[data-preview-subject]');
+		const previewBody = stage.querySelector('[data-preview-body]');
+		const mailtoLaunch = stage.querySelector('[data-mailto-launch]');
+		const copyDraftBtn = stage.querySelector('[data-copy-draft]');
+		const copyDraftLabel = stage.querySelector('[data-copy-draft-label]');
+		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+		const state = {
+			step: 1,
+			topic: '',
+			projectHint: '',
+			name: '',
+			org: '',
+			message: '',
+			manualEdit: false,
+		};
+
+		let transitioning = false;
+
+		const urlParams = new URLSearchParams(window.location.search);
+		const urlTopic = urlParams.get('topic');
+		if (urlTopic) {
+			state.projectHint = urlTopic.trim();
+			if (messageInput && !messageInput.value) {
+				messageInput.value = `Hey Jakub — I wanted to ask about ${state.projectHint}.\n\n`;
+				state.message = messageInput.value;
+			}
+		}
+
+		const buildSubject = () => {
+			const base = state.topic || 'Saying hello';
+			const topicPart = state.projectHint ? `${base} (${state.projectHint})` : base;
+			const who = state.name ? ` — ${state.name}${state.org ? `, ${state.org}` : ''}` : '';
+			return `${topicPart}${who}`;
+		};
+
+		const buildBody = () => {
+			const lines = [];
+			if (state.message.trim()) {
+				lines.push(state.message.trim());
+			} else {
+				lines.push(
+					`Hey Jakub,\n\nReaching out regarding ${(state.topic || 'your work').toLowerCase()}${state.projectHint ? ` (${state.projectHint})` : ''}.`
+				);
+			}
+			const sigParts = [state.name, state.org].filter(Boolean);
+			if (sigParts.length) {
+				lines.push('', `— ${sigParts.join(' · ')}`);
+			}
+			return lines.join('\n');
+		};
+
+		const syncMailtoHref = () => {
+			if (!previewSubject || !previewBody || !mailtoLaunch) return;
+			const subject = encodeURIComponent(previewSubject.value.trim() || 'Hello Jakub');
+			const body = encodeURIComponent(previewBody.value.trim());
+			mailtoLaunch.setAttribute('href', `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`);
+		};
+
+		const syncPreviewFields = () => {
+			if (!previewSubject || !previewBody) return;
+			if (!state.manualEdit) {
+				previewSubject.value = buildSubject();
+				previewBody.value = buildBody();
+			}
+			syncMailtoHref();
+		};
+
+		const renderCrumbs = () => {
+			crumbsEl.innerHTML = '';
+			const items = [];
+			if (state.topic) items.push({ label: state.topic, targetStep: 1 });
+			if (state.projectHint && !state.topic) items.push({ label: `Re: ${state.projectHint}`, targetStep: 1 });
+			if (state.name) items.push({ label: state.name, targetStep: 2 });
+
+			items.forEach((item) => {
+				const btn = document.createElement('button');
+				btn.type = 'button';
+				btn.className = 'crumb-pill';
+				btn.textContent = item.label;
+				btn.addEventListener('click', () => goToStep(item.targetStep));
+				crumbsEl.appendChild(btn);
+			});
+		};
+
+		const syncChrome = (stepNum) => {
+			counterEl.textContent = `0${stepNum} / 04`;
+			progressBar.style.transform = `scaleX(${stepNum / 4})`;
+			renderCrumbs();
+		};
+
+		const focusStepInput = (stepEl, stepNum) => {
+			if (stepNum === 2) nameInput?.focus({ preventScroll: true });
+			else if (stepNum === 3) messageInput?.focus({ preventScroll: true });
+			else if (stepNum === 4) mailtoLaunch?.focus({ preventScroll: true });
+			else stepEl.querySelector('.topic-card')?.focus({ preventScroll: true });
+		};
+
+		const goToStep = (targetStep) => {
+			if (transitioning || targetStep === state.step || targetStep < 1 || targetStep > 4) return;
+			const currentEl = steps.find((s) => Number(s.dataset.step) === state.step);
+			const nextEl = steps.find((s) => Number(s.dataset.step) === targetStep);
+			if (!currentEl || !nextEl) return;
+
+			if (state.step === 2) {
+				state.name = nameInput?.value.trim() || '';
+				state.org = orgInput?.value.trim() || '';
+			}
+			if (state.step === 3) {
+				state.message = messageInput?.value || '';
+			}
+			if (targetStep === 4) {
+				state.manualEdit = false;
+				syncPreviewFields();
+			}
+
+			const forward = targetStep > state.step;
+			state.step = targetStep;
+			syncChrome(targetStep);
+
+			if (reducedMotion) {
+				currentEl.hidden = true;
+				currentEl.classList.remove('is-current');
+				nextEl.hidden = false;
+				nextEl.classList.add('is-current');
+				focusStepInput(nextEl, targetStep);
+				return;
+			}
+
+			transitioning = true;
+			const exitClass = forward ? 'is-leaving-up' : 'is-leaving-down';
+			const enterClass = forward ? 'is-entering-up' : 'is-entering-down';
+
+			currentEl.classList.remove('is-current', 'is-entering-up', 'is-entering-down');
+			currentEl.classList.add(exitClass);
+
+			window.setTimeout(() => {
+				currentEl.hidden = true;
+				currentEl.classList.remove(exitClass);
+
+				nextEl.hidden = false;
+				nextEl.classList.add('is-current', enterClass);
+				focusStepInput(nextEl, targetStep);
+
+				window.setTimeout(() => {
+					nextEl.classList.remove(enterClass);
+					transitioning = false;
+				}, 420);
+			}, 300);
+		};
+
+		// Topic selection (Step 1)
+		const topicButtons = Array.from(stage.querySelectorAll('[data-topic-choice]'));
+		const pickTopic = (btn) => {
+			const val = btn.dataset.topicChoice || '';
+			state.topic = val;
+			topicButtons.forEach((b) => b.classList.toggle('is-selected', b === btn));
+			window.setTimeout(() => goToStep(2), 140);
+		};
+
+		topicButtons.forEach((btn) => {
+			btn.addEventListener('click', () => pickTopic(btn));
+		});
+
+		// Navigation buttons
+		stage.querySelectorAll('[data-step-next]').forEach((btn) => {
+			btn.addEventListener('click', () => goToStep(state.step + 1));
+		});
+
+		stage.querySelectorAll('[data-step-back]').forEach((btn) => {
+			btn.addEventListener('click', () => goToStep(state.step - 1));
+		});
+
+		// Quick note snippets on Step 3
+		stage.querySelectorAll('[data-append-snippet]').forEach((btn) => {
+			btn.addEventListener('click', () => {
+				const snippet = btn.dataset.appendSnippet || '';
+				if (!messageInput || !snippet) return;
+				const current = messageInput.value;
+				const spacer = current && !current.endsWith('\n') ? '\n' : '';
+				messageInput.value = `${current}${spacer}${snippet}\n`;
+				state.message = messageInput.value;
+				messageInput.focus();
+			});
+		});
+
+		// Keep mailto synchronized while editing preview
+		previewSubject?.addEventListener('input', () => {
+			state.manualEdit = true;
+			syncMailtoHref();
+		});
+
+		previewBody?.addEventListener('input', () => {
+			state.manualEdit = true;
+			syncMailtoHref();
+		});
+
+		copyDraftBtn?.addEventListener('click', async () => {
+			if (!previewSubject || !previewBody || !copyDraftLabel) return;
+			const fullText = `To: ${CONTACT_EMAIL}\nSubject: ${previewSubject.value}\n\n${previewBody.value}`;
+			try {
+				await navigator.clipboard.writeText(fullText);
+				copyDraftLabel.textContent = 'Copied draft ✓';
+				window.setTimeout(() => {
+					copyDraftLabel.textContent = 'Copy draft';
+				}, 2000);
+			} catch {}
+		});
+
+		// Keyboard shortcuts: 1-4 on Step 1, Enter on Step 2 inputs
+		document.addEventListener('keydown', (e) => {
+			if (
+				state.step === 1 &&
+				!transitioning &&
+				!e.metaKey &&
+				!e.ctrlKey &&
+				!e.altKey &&
+				!(e.target instanceof HTMLInputElement) &&
+				!(e.target instanceof HTMLTextAreaElement) &&
+				['1', '2', '3', '4'].includes(e.key)
+			) {
+				const idx = Number(e.key) - 1;
+				if (topicButtons[idx]) {
+					e.preventDefault();
+					pickTopic(topicButtons[idx]);
+				}
+			}
+		});
+
+		[nameInput, orgInput].forEach((input) => {
+			input?.addEventListener('keydown', (e) => {
+				if (e.key === 'Enter') {
+					e.preventDefault();
+					goToStep(3);
+				}
+			});
+		});
+
+		syncChrome(1);
+	};
+
+	setupContactComposer();
+</script>

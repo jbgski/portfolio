@@ -15,26 +15,26 @@ const posts = (await getCollection('blog')).sort(
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={`Blog — ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+		<BaseHead title={`Writing — ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
 	</head>
 	<body>
 		<Header active="blog" />
 		<main>
 			<section class="blog-index-header">
 				<div class="blog-index-header__top">
-					<p class="swiss-kicker">WRITING // ARCHIVE</p>
+					<p class="swiss-label">Writing</p>
 					<a class="swiss-pill swiss-pill--sm" href="/rss.xml">RSS Feed ↗</a>
 				</div>
 				<h1>Engineering &amp; design notes.</h1>
 				<p class="blog-index-header__lead">
-					Writing about <span class="hand-mark">native Windows internals</span>, WinUI, building Paper,
+					Field notes on <span class="hand-mark">native Windows internals</span>, building Paper,
 					maintaining open-source integrations, and designing Scout.
 				</p>
 			</section>
 
 			<ul class="blog-archive">
 				{
-					posts.map((post, idx) => (
+					posts.map((post) => (
 						<li>
 							<a class="blog-card" href={`/blog/${post.id}/`}>
 								{post.data.heroImage && (
@@ -44,14 +44,13 @@ const posts = (await getCollection('blog')).sort(
 								)}
 								<div class="blog-card__content">
 									<div class="blog-card__meta">
-										<span>0{idx + 1}</span>
 										<FormattedDate date={post.data.pubDate} />
 										{post.data.readingTime && <span>{post.data.readingTime}</span>}
 									</div>
 									<h2>{post.data.title}</h2>
 									<p>{post.data.description}</p>
 									<span class="blog-card__action">
-										Read post <span aria-hidden="true">→</span>
+										Read article <span aria-hidden="true">→</span>
 									</span>
 								</div>
 							</a>
@@ -85,7 +84,7 @@ const posts = (await getCollection('blog')).sort(
 
 	.blog-index-header__lead {
 		margin: var(--space-4) 0 0;
-		font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+		font-size: clamp(1.05rem, 1.8vw, 1.24rem);
 		color: var(--text-secondary);
 		max-width: 52ch;
 	}
@@ -161,7 +160,7 @@ const posts = (await getCollection('blog')).sort(
 		gap: var(--space-3);
 		font-family: var(--font-mono);
 		font-size: 0.76rem;
-		font-weight: 700;
+		font-weight: 600;
 		color: var(--text-muted);
 		transition: color var(--motion-standard);
 	}
@@ -180,9 +179,9 @@ const posts = (await getCollection('blog')).sort(
 	.blog-card__action {
 		align-self: flex-start;
 		margin-top: auto;
-		padding: 0.38rem 0.9rem;
+		padding: 0.38rem 0.95rem;
 		border-radius: var(--radius-round);
-		border: var(--border-width) solid var(--border-strong);
+		border: var(--border-width) solid var(--border-ink);
 		font-size: 0.82rem;
 		font-weight: 600;
 		transition: border-color var(--motion-standard);

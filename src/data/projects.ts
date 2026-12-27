@@ -4,8 +4,10 @@ import { EXTERNAL_LINKS } from '../consts';
 import airplaneGoogle from '../assets/projects/airplane-google.png';
 import airplaneHero from '../assets/projects/airplane-hero.png';
 import airplaneMenu from '../assets/projects/airplane-menu.png';
+import darkTaskManagerReal from '../assets/projects/dark-task-manager-real.jpg';
 import devtoysBanner from '../assets/projects/devtoys-banner.png';
 import devtoysHero from '../assets/projects/devtoys-hero.png';
+import fileExplorerHero from '../assets/projects/file-explorer-hero.jpg';
 import fileExplorerNested from '../assets/projects/file-explorer-nested.png';
 import fileExplorerTabs from '../assets/projects/file-explorer-tabs.png';
 import jithubDarkCode from '../assets/projects/jithub-dark-code.png';
@@ -53,7 +55,7 @@ export interface PortfolioProject {
 	links: ProjectLink[];
 	coverImage?: ImageMetadata;
 	coverAlt: string;
-	customVisual?: 'scout' | 'taskmgr';
+	customVisual?: 'scout';
 	gallery: ProjectGalleryItem[];
 }
 
@@ -64,34 +66,35 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 		title: 'Paper',
 		shortTitle: 'Paper',
 		period: 'Sep 2024 – Now',
-		category: 'Microsoft Store · Product',
-		role: 'Creator & Lead Engineer',
+		category: 'Refract · Microsoft Store',
+		role: 'Founder of Refract & Lead Engineer',
 		accent: '#795b0f',
-		tagline: 'All-in-one Windows PDF & e-book reader with 6,700+ Store acquisitions.',
+		tagline: 'Windows PDF, EPUB & Markdown reader by Refract with 6,700+ Store acquisitions.',
 		summary:
-			'Shipped Paper on the Microsoft Store — a fast, native Windows reading home for PDFs, EPUBs, Markdown, and Windows Ink annotations built with C#, XAML, and React Native for Windows.',
+			'Shipped under Refract (refract.fyi) on the Microsoft Store — a fast, calm reading home built with React Native for Windows and custom C# + XAML native interop.',
 		details: [
-			'Paper brings PDFs, e-books, notes, and natural Windows Ink pen/highlighter/ruler markup together inside a calm, native reading workspace.',
-			'Engineered with React Native for Windows paired with a custom C# and XAML interop layer for low-latency native rendering, file handling, and Windows Ink support.',
-			'Instrumented with PostHog analytics and Sentry error collection, packaged as a clean MSIX release for Microsoft Store distribution — reaching 6,700+ acquisitions (6.8k installs and 4k files read recently).'
+			'Founded Refract to build focused, native utilities — starting with Paper, combining PDFs, EPUBs, Markdown, and Windows Ink pen/highlighter/ruler markup inside one clean local library.',
+			'Engineered React Native for Windows paired with a C# and XAML native interop layer for responsive rendering, Windows Ink input, and disk-level file handling.',
+			'Packaged cleanly as MSIX for Microsoft Store distribution, surpassing 6,700+ acquisitions (6.8k installs and 4,000+ documents read recently).'
 		],
 		stack: ['C#', 'XAML', 'React Native for Windows', 'WinRT', 'MSIX Packaging'],
 		metrics: [
 			{ value: '6,700+', label: 'Microsoft Store acquisitions' },
-			{ value: '4k', label: 'Files read recently' },
-			{ value: 'C# + RNW', label: 'Native Windows interop' }
+			{ value: '4,000+', label: 'Files read recently' },
+			{ value: 'Refract', label: 'Founder & Lead Engineer' }
 		],
 		links: [
+			{ label: 'Microsoft Store', href: EXTERNAL_LINKS.paperStore },
 			{ label: 'Paper on Refract', href: EXTERNAL_LINKS.refractPaper },
-			{ label: 'The Refract Co.', href: EXTERNAL_LINKS.refractSite }
+			{ label: 'refract.fyi', href: EXTERNAL_LINKS.refractSite }
 		],
 		coverImage: paperOverview,
 		coverAlt: 'Paper overview showcasing library, reader, Markdown, EPUB, and PDF support on Windows',
 		gallery: [
-			{ image: paperOverview, caption: 'Paper overview — PDF, EPUB, TXT, and MD formats in one calm reader' },
-			{ image: paperLibrary, caption: 'Unified library grid organizing imported books and documents' },
-			{ image: paperAnnotate, caption: 'Native Windows Ink pen, highlighter, eraser, and ruler annotations' },
-			{ image: paperRoadmap, caption: 'Upcoming capabilities: AI summaries, Windows Hello lock, and News' }
+			{ image: paperOverview, caption: 'Overview — PDF, EPUB, TXT, and Markdown in one calm Windows reader' },
+			{ image: paperLibrary, caption: 'Unified local library organizing imported books and documents' },
+			{ image: paperAnnotate, caption: 'Native Windows Ink pen, highlighter, eraser, and ruler markup' },
+			{ image: paperRoadmap, caption: 'Roadmap: AI summaries, Windows Hello lock, and News' }
 		]
 	},
 	{
@@ -99,26 +102,26 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 		index: '02',
 		title: 'Scout',
 		shortTitle: 'Scout',
-		period: 'Building Now · 2026',
+		period: 'Current',
 		category: 'Windows AI Agent',
 		role: 'Founder & Systems Engineer',
-		accent: '#005fb8',
-		tagline: 'Windows AI agent built around native OS integration and computer use.',
+		accent: '#0055ff',
+		tagline: 'Windows AI agent built around native OS integration and deterministic computer use.',
 		summary:
-			'Currently building Scout — a computer-use AI agent designed from the ground up for Windows using WinUI, C#, UI Automation, WinRT, and Win32.',
+			'Currently building Scout directly on Windows with C#, WinUI 3, Windows App SDK, UI Automation, WinRT, and Win32.',
 		details: [
-			'Most desktop computer-use agents rely strictly on slow screenshot-and-coordinate guessing. Scout pairs visual understanding with deep Windows OS primitives.',
-			'Built directly in C# and WinUI / Windows App SDK so the agent can inspect accessibility trees, invoke native Win32/WinRT APIs, manage window focus deterministically, and stay responsive.',
-			'Designed around transparent action traces, sandboxed execution boundaries, and keyboard-first human handoff.'
+			'Most desktop computer-use agents see only raw screenshot pixels. Scout pairs visual understanding with direct Windows accessibility trees and native system primitives.',
+			'Engineered in C# and WinUI / Windows App SDK so the runtime inspects UI Automation element bounds, resolves Win32 window handles (`HWND`), and controls focus reliably.',
+			'Designed for transparent step traces, scoped execution boundaries, and instant human takeover.'
 		],
 		stack: ['C#', 'WinUI 3', 'Windows App SDK', 'Win32 API', 'WinRT', 'UI Automation'],
 		metrics: [
-			{ value: 'WinUI / C#', label: 'Native host & execution' },
+			{ value: 'WinUI 3', label: 'Native Windows host' },
 			{ value: 'Win32 + UIA', label: 'OS-level inspection' },
-			{ value: 'Active', label: 'In development' }
+			{ value: '2026', label: 'In active development' }
 		],
 		links: [],
-		coverAlt: 'Scout Windows AI agent console showing native Win32 and UI Automation computer-use traces',
+		coverAlt: 'Scout Windows AI agent product card',
 		customVisual: 'scout',
 		gallery: []
 	},
@@ -128,32 +131,33 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 		title: 'Obsidian Importer (OneNote)',
 		shortTitle: 'Obsidian',
 		period: '2023 – 2024',
-		category: 'Open Source · TypeScript',
+		category: '2.02M+ Downloads · TypeScript',
 		role: 'Author & Maintainer (OneNote)',
 		accent: '#6c31e3',
-		tagline: 'Official Obsidian Importer integration for Microsoft OneNote via OAuth & Graph API.',
+		tagline: 'Official OneNote migration pipeline in obsidianmd/obsidian-importer (2.02M+ downloads).',
 		summary:
-			'Built and maintained the official OneNote migration pipeline inside obsidianmd/obsidian-importer using OAuth, TypeScript, and the Microsoft Graph REST API.',
+			'Built and maintained the official OneNote integration inside Obsidian’s official Importer plugin using OAuth 2.0, TypeScript, and the Microsoft Graph REST API.',
 		details: [
-			'Implemented the Microsoft account OAuth flow inside Obsidian so users can securely authorize read access to cloud-synced OneNote notebooks across personal and work accounts.',
-			'Built the Microsoft Graph REST API traversal and HTML-to-Markdown conversion layer, preserving notebook/section hierarchy, nested pages, and binary attachments.',
-			'Maintained real-world edge cases across large vaults, Graph API throttling/rate limits, and conflicting attachment names across public GitHub issues (#11, #105, #177).'
+			'Built the Microsoft OAuth authentication flow directly inside Obsidian so users can connect personal and organizational notebooks safely.',
+			'Implemented full Microsoft Graph REST API traversal and HTML-to-Markdown conversion, preserving sections, nested pages, and binary attachments.',
+			'Maintained across real-world scale inside obsidianmd/obsidian-importer (2,020,248+ official plugin downloads, 1,982 GitHub stars, tracked across issues #11, #105, and #177).'
 		],
 		stack: ['TypeScript', 'JavaScript', 'OAuth 2.0', 'Microsoft Graph REST API', 'Obsidian API'],
 		metrics: [
-			{ value: 'Official', label: 'Obsidian core plugin' },
-			{ value: 'OAuth + Graph', label: 'OneNote cloud sync' },
-			{ value: '#11 / #105 / #177', label: 'Tracked & maintained' }
+			{ value: '2.02M+', label: 'Official plugin downloads' },
+			{ value: '1,982 ★', label: 'GitHub stars (317 forks)' },
+			{ value: '#11 · #105 · #177', label: 'Maintained on GitHub' }
 		],
 		links: [
-			{ label: 'GitHub Issue #11', href: EXTERNAL_LINKS.obsidianIssue11 },
-			{ label: 'GitHub Issue #105', href: EXTERNAL_LINKS.obsidianIssue105 },
-			{ label: 'GitHub Issue #177', href: EXTERNAL_LINKS.obsidianIssue177 }
+			{ label: 'GitHub Repository', href: EXTERNAL_LINKS.obsidianRepo },
+			{ label: 'Issue #11', href: EXTERNAL_LINKS.obsidianIssue11 },
+			{ label: 'Issue #105', href: EXTERNAL_LINKS.obsidianIssue105 },
+			{ label: 'Issue #177', href: EXTERNAL_LINKS.obsidianIssue177 }
 		],
 		coverImage: obsidianImporterBanner,
-		coverAlt: 'Official Obsidian Importer plugin interface modal and branding',
+		coverAlt: 'Official Obsidian Importer plugin interface and branding',
 		gallery: [
-			{ image: obsidianImporterBanner, caption: 'Official Obsidian Importer modal in obsidianmd/obsidian-importer' },
+			{ image: obsidianImporterBanner, caption: 'Official Obsidian Importer interface in obsidianmd/obsidian-importer' },
 			{ image: obsidianBanner, caption: 'Obsidian — local-first Markdown knowledge base' }
 		]
 	},
@@ -163,30 +167,31 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 		title: 'DevToys',
 		shortTitle: 'DevToys',
 		period: 'Sep 2021 – 2024',
-		category: 'Product Design · 31K+ Stars',
+		category: '32.4K+ GitHub Stars · Product UX',
 		role: 'Co-Designer & Icon Author',
 		accent: '#6f44ca',
-		tagline: 'Initial UX collaboration and final shipped icon for the 31K+ GitHub star Windows utility.',
+		tagline: 'Initial Windows UX collaboration & shipped app icon for the 32.4K+ GitHub star utility.',
 		summary:
-			'Collaborated on the initial design direction for DevToys on Windows — crafting the shipped app icon and UX feedback across core developer tool pages.',
+			'Collaborated on DevToys’ initial design direction on Windows and authored its shipped application icon — now at 32,441+ GitHub stars and 4.9★ on the Store.',
 		details: [
-			'Partnered early in DevToys’ creation (September 2021) to establish a cohesive Windows 11 Fluent Design feel across converters, encoders, formatters, and generators.',
-			'Designed the final shipped DevToys app icon (the signature angled purple code brackets) and refined page layouts to stay aligned with WinUI guidelines.',
-			'DevToys grew to over 31,000 GitHub stars and a 4.9 Microsoft Store rating across 3,500+ reviews.'
+			'Joined DevToys early in September 2021 to establish a coherent Windows 11 Fluent Design direction across converters, formatters, encoders, and generators.',
+			'Designed the official purple-brackets application icon shipped across GitHub and the Microsoft Store.',
+			'Adopted across Windows developer workflows: 32,441+ GitHub stars, 1,810+ forks, and 3,500+ Store reviews averaging 4.9★.'
 		],
 		stack: ['Fluent Design', 'WinUI', 'Iconography', 'Product UX'],
 		metrics: [
-			{ value: '31,000+', label: 'GitHub stars' },
-			{ value: '4.9 ★', label: '3,500+ Microsoft Store reviews' },
+			{ value: '32,441+', label: 'GitHub stars (1,810 forks)' },
+			{ value: '4.9 ★', label: '3,500+ Store reviews' },
 			{ value: 'Shipped', label: 'Official app icon' }
 		],
 		links: [
-			{ label: 'DevToys Designers README', href: EXTERNAL_LINKS.devtoysDesigners }
+			{ label: 'DevToys Designers README', href: EXTERNAL_LINKS.devtoysDesigners },
+			{ label: 'GitHub Repo', href: EXTERNAL_LINKS.devtoysRepo }
 		],
 		coverImage: devtoysBanner,
 		coverAlt: 'DevToys split light and dark Windows 11 Fluent UI showcase',
 		gallery: [
-			{ image: devtoysBanner, caption: 'DevToys Fluent light and dark modes running on Windows 11' },
+			{ image: devtoysBanner, caption: 'DevToys light and dark Fluent UI running on Windows 11' },
 			{ image: devtoysHero, caption: 'DevToys v2 refreshed dark-mode tools overview' }
 		]
 	},
@@ -199,25 +204,25 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 		category: 'UWP / WinUI GitHub Client',
 		role: 'UX/UI Designer & Branding',
 		accent: '#4f46e5',
-		tagline: 'Full UX/UI direction, interaction design, and Store branding for a native Windows GitHub client.',
+		tagline: 'Complete UX/UI, Light & Dark Mica themes, and Store artwork designed at age 13.',
 		summary:
-			'Designed the UX/UI, interaction patterns, bug testing, and Microsoft Store branding for JitHub — featured on Nerocui’s blog when I was 13 years old.',
+			'Designed the UX/UI, interaction flows, QA feedback, and Microsoft Store branding for JitHub — highlighted on Nerocui’s announcement blog when I was 13.',
 		details: [
-			'Crafted multi-tab repository browsing, syntax-highlighted code viewer, issue & pull-request triage filters, and activity feeds using native Windows 11 Mica and TabView patterns.',
-			'Created both Light and Dark themes along with the purple bowler-hat Octocat branding and Microsoft Store promotional cover art.',
-			'Worked alongside author Nero Cui on interaction flows and prerelease QA testing ahead of the Windows launch.'
+			'Designed multi-tab repository views, syntax-highlighted code browsing, issue/PR filter pills, and notification feeds built on Windows 11 Mica and TabView.',
+			'Created both Light and Dark interface palettes alongside the purple bowler-hat Octocat identity and Microsoft Store graphics.',
+			'Collaborated closely with author Nero Cui through pre-release testing and UI polish.'
 		],
 		stack: ['UWP', 'WinUI', 'XAML', 'Fluent Mica', 'Store Branding'],
 		metrics: [
 			{ value: 'Age 13', label: 'Designed from Poland' },
-			{ value: 'Light + Dark', label: 'Complete Mica UI system' },
+			{ value: 'Light + Dark', label: 'Full Mica UI system' },
 			{ value: 'UWP Native', label: 'Tabbed GitHub workspace' }
 		],
 		links: [
 			{ label: 'Nerocui Announcement Post', href: EXTERNAL_LINKS.jithubBlog }
 		],
 		coverImage: jithubHero,
-		coverAlt: 'JitHub light and dark mode application screens around the JitHub logo',
+		coverAlt: 'JitHub light and dark mode screens surrounding the JitHub logo',
 		gallery: [
 			{ image: jithubHero, caption: 'JitHub full showcase across light and dark Windows 11 themes' },
 			{ image: jithubDarkDashboard, caption: 'Activity feed and repository sidebar with Windows 11 TabView' },
@@ -231,96 +236,105 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 		title: 'Windows File Explorer Concept',
 		shortTitle: 'File Explorer',
 		period: 'April 2021',
-		category: 'Press Feature · Age 12',
-		role: 'Concept Designer',
+		category: 'The Verge · Neowin · 3K+ Upvotes',
+		role: 'Concept Designer (u/Alur2020 · Age 12)',
 		accent: '#c27803',
-		tagline: 'Tabbed Fluent File Explorer with nested folders & tags — covered by The Verge and Neowin.',
+		tagline: '“The best Windows File Explorer design concept I’ve ever seen” — Tom Warren, The Verge.',
 		summary:
-			'Reimagined Windows File Explorer at age 12 with browser tabs, nested sidebar trees, drive capacity bars, and color tags. Featured in The Verge and Neowin.',
+			'Reimagined Windows File Explorer at age 12 with native tabs, nested folder trees, drive capacity bars, and color tags — earning 3,000+ upvotes and international press.',
 		details: [
-			'Proposed multi-tab file browsing, expandable nested tree views inside the navigation pane, pinned cloud drives (OneDrive & Google Drive), and user-defined color tags years before Windows 11 shipped tabs.',
-			'Tom Warren at The Verge called it "the best Windows File Explorer design concept I’ve ever seen", sparking widespread community discussion across Reddit and tech press.',
-			'Designed with crisp Fluent Acrylic sidebars, unified top command bars, and clear visual hierarchy.'
+			'Proposed browser tabs, nested expandable folders inside the left rail, pinned cloud drives, and color tags over a year before Windows 11 added tabs.',
+			'Featured on The Verge by Tom Warren, Neowin (noting 1,500+ upvotes within initial hours), HotHardware, Genbeta, and community publications worldwide.',
+			'Focused on crisp Fluent Acrylic hierarchy and clear file scanning without the heavy legacy ribbon.'
 		],
 		stack: ['Fluent Design', 'Acrylic', 'Figma', 'Information Architecture'],
 		metrics: [
-			{ value: 'Age 12', label: 'Published April 2021' },
-			{ value: 'The Verge', label: 'Featured by Tom Warren' },
-			{ value: 'Neowin', label: 'Front-page Windows press' }
+			{ value: '3,000+', label: 'Reddit upvotes (r/Windows10)' },
+			{ value: 'Age 12', label: 'The Verge · Neowin · HotHardware' },
+			{ value: 'Genbeta', label: 'Global syndicated coverage' }
 		],
 		links: [
-			{ label: 'The Verge Feature', href: EXTERNAL_LINKS.vergeExplorer },
-			{ label: 'Neowin Article', href: EXTERNAL_LINKS.neowinExplorer }
+			{ label: 'The Verge', href: EXTERNAL_LINKS.vergeExplorer },
+			{ label: 'Neowin', href: EXTERNAL_LINKS.neowinExplorer },
+			{ label: 'HotHardware', href: EXTERNAL_LINKS.hothardwareExplorer },
+			{ label: 'Genbeta', href: EXTERNAL_LINKS.genbetaExplorer }
 		],
-		coverImage: fileExplorerTabs,
-		coverAlt: 'Windows File Explorer Fluent Design concept with Home tab, drive cards, and color tags',
+		coverImage: fileExplorerHero,
+		coverAlt: 'Windows File Explorer Fluent Design concept with Home tab and Acrylic sidebar',
 		gallery: [
-			{ image: fileExplorerTabs, caption: 'Home view with tabbed navigation, drive usage bars, and recent files' },
-			{ image: fileExplorerNested, caption: 'Wallpapers folder showing nested tree expansion and command bar' },
-			{ image: pressVergeExplorer, caption: 'Featured on The Verge — April 15, 2021' }
+			{ image: fileExplorerHero, caption: 'Full concept showing tabs, Home view, pinned folders, and Acrylic sidebar' },
+			{ image: fileExplorerTabs, caption: 'Drive storage cards and tagged folder hierarchy' },
+			{ image: fileExplorerNested, caption: 'Nested folder tree expansion inside the navigation pane' },
+			{ image: pressVergeExplorer, caption: 'The Verge coverage — April 15, 2021 by Tom Warren' }
 		]
 	},
 	{
 		id: 'dark-task-manager',
 		index: '07',
-		title: 'Dark Task Manager',
+		title: 'Dark Task Manager Concept',
 		shortTitle: 'Task Manager',
-		period: 'August 2021',
-		category: 'Press Feature · Windows 11',
-		role: 'Concept Designer',
+		period: 'July 2021',
+		category: 'Neowin · TudoCelular · @AlurDesign',
+		role: 'Concept Designer (@AlurDesign)',
 		accent: '#0284c7',
-		tagline: 'Windows 11 dark-mode Task Manager concept featured on Neowin ahead of official support.',
+		tagline: 'Real July 2021 Windows 11 dark-mode Task Manager concept featured on Neowin ahead of official builds.',
 		summary:
-			'Designed a native dark-mode Task Manager with Mica materials, Segoe UI Variable typography, and high-contrast CPU/GPU telemetry graphs — covered on Neowin.',
+			'Designed a Windows 11 dark-mode Task Manager concept posted as @AlurDesign in July 2021 — covered by Neowin and TudoCelular months before Microsoft added dark mode.',
 		details: [
-			'When early Windows 11 builds still rendered Task Manager in bright white, I designed a cohesive dark-theme rework with Mica translucency and accent-coded telemetry strips.',
-			'Replaced dense legacy tabs with clean top navigation (Performance, Processes, Startup, Users, Services) and readable per-device sparklines for CPU, Memory, SSD, Wi-Fi, and RTX GPU.',
-			'Covered by Neowin in July 2021 ("New Windows 11 concept shows what Task Manager with dark mode could look like") prior to Microsoft shipping native dark mode.'
+			'Created during the first Windows 11 preview wave when Microsoft’s native Task Manager remained bright white across dark desktop themes.',
+			'Paired rounded Fluent surfaces, Segoe UI Variable typography, clean horizontal Performance/Processes/Startup/Users/Services navigation, and high-contrast device sparklines (CPU, Memory, SSD, Wi-Fi, RTX GPU).',
+			'Featured on Neowin ("New Windows 11 concept shows what Task Manager with dark mode could look like") and TudoCelular ahead of official insider support in Build 22538.'
 		],
-		stack: ['Windows 11 Mica', 'Segoe UI Variable', 'Telemetry Graphs', 'Figma'],
+		stack: ['Windows 11 Fluent', 'Segoe UI Variable', 'Dark UI Systems', 'Figma'],
 		metrics: [
-			{ value: 'Aug 2021', label: 'Before Win11 22H2' },
-			{ value: 'Neowin', label: 'Editorial press coverage' },
-			{ value: '5 Metrics', label: 'CPU · RAM · SSD · Net · GPU' }
+			{ value: 'Jul 22, 2021', label: 'Predated Win11 Build 22538' },
+			{ value: 'Neowin', label: 'Featured article & discussion' },
+			{ value: 'TudoCelular', label: 'International press' }
 		],
 		links: [
-			{ label: 'Neowin Article', href: EXTERNAL_LINKS.neowinTaskMgr }
+			{ label: 'Neowin Article', href: EXTERNAL_LINKS.neowinTaskMgr },
+			{ label: 'Reddit Post (r/Windows10)', href: EXTERNAL_LINKS.redditTaskMgr }
 		],
-		coverAlt: 'Dark mode Windows 11 Task Manager concept showing CPU telemetry graph and sidebar metrics',
-		customVisual: 'taskmgr',
-		gallery: []
+		coverImage: darkTaskManagerReal,
+		coverAlt: 'Original Windows 11 Dark Mode Task Manager concept by Jakub (@AlurDesign)',
+		gallery: [
+			{ image: darkTaskManagerReal, caption: 'Original July 22, 2021 concept screenshot as featured on Neowin' }
+		]
 	},
 	{
 		id: 'airplane-labs',
 		index: '08',
-		title: 'Airplane & Native Windows Labs',
-		shortTitle: 'Airplane & Labs',
+		title: 'Airplane & Native Labs',
+		shortTitle: 'Airplane',
 		period: '2021 – 2026',
-		category: 'Browser · WinRT · Concepts',
+		category: 'WebView2 · WinRT · Swift',
 		role: 'Designer & Native Developer',
 		accent: '#372bad',
-		tagline: 'Airplane WebView2 browser, Windows Recovery, Material You & Retro concepts, C++/WinRT & Game Bar widgets.',
+		tagline: 'Airplane WebView2 browser, C++/WinRT Game Bar widgets, Windows Recovery, Swift Student Challenge & Godot.',
 		summary:
-			'A collection of shipped experiments and deep systems work: a Fluent WebView2 browser, Windows system concepts, C++/WinRT Direct2D widgets, SwiftUI, and Godot.',
+			'Spanning from an early Fluent WebView2 browser and system concepts to freelance C++/WinRT Direct2D widgets, SwiftUI, and a 2026 internship in Portugal.',
 		details: [
-			'Airplane Browser (2021–2022): Built a fast Fluent UWP browser powered by WebView2 with clean top tab chrome, reading mode, note tools, and focus mode.',
-			'System Concepts & Press: Designed Windows Recovery (July 2021), Windows 11 x Material You (March 2022, covered internationally), and Windows 11 Retro (April Fools 2022).',
-			'Freelance & Native APIs: Built C++/WinRT DirectX + Direct2D Xbox Game Bar widgets, Swish/Stock Desktop Widget Store refresh, Food Radar (Swift Student Challenge 2026), and led a small Godot game dev team during a Spring 2026 internship in Portugal.'
+			'Airplane Browser (2021–2022): Minimal Fluent UWP browser built on WebView2 with clean top tab chrome, reading mode, quick notes, and focus mode.',
+			'Freelance & System Concepts: Built C++/WinRT DirectX + Direct2D Xbox Game Bar widgets, Swish Desktop Widget Store refresh, Windows Recovery dark concept, and Windows 11 x Material You.',
+			'2025–2026 Highlights: Built Food Radar for Swift Student Challenge 2026, led a small Godot dev team during a spring 2026 internship in Portugal, and surfaced Microsoft 365’s 3D icon exploration as @jbgski across Windows Central, Windows Latest & Creative Bloq.'
 		],
-		stack: ['WebView2', 'C++/WinRT', 'DirectX + Direct2D', 'Xbox Game Bar', 'SwiftUI', 'Godot'],
+		stack: ['WebView2', 'C++/WinRT', 'DirectX + Direct2D', 'SwiftUI', 'Godot'],
 		metrics: [
 			{ value: 'WebView2', label: 'Airplane Fluent browser' },
 			{ value: 'C++/WinRT', label: 'Direct2D Game Bar widgets' },
-			{ value: 'Swift + Godot', label: 'Challenge & 2026 internship' }
+			{ value: 'Swift + Godot', label: '2026 challenge & internship' }
 		],
-		links: [],
+		links: [
+			{ label: 'Windows Central (3D Icons)', href: EXTERNAL_LINKS.windowsCentralOffice },
+			{ label: 'Creative Bloq Feature', href: EXTERNAL_LINKS.creativeBloqOffice }
+		],
 		coverImage: airplaneHero,
-		coverAlt: 'Airplane WebView2 browser running on Windows 11 with Fluent glass chrome',
+		coverAlt: 'Airplane WebView2 browser running on Windows 11 with clean start page',
 		gallery: [
-			{ image: airplaneHero, caption: 'Airplane browser — Fluent UWP WebView2 start page on Windows 11' },
-			{ image: airplaneGoogle, caption: 'Airplane rendering live web content with minimal chrome' },
+			{ image: airplaneHero, caption: 'Airplane browser — Fluent UWP WebView2 start surface on Windows 11' },
+			{ image: airplaneGoogle, caption: 'Airplane rendering live web content with minimal glass chrome' },
 			{ image: airplaneMenu, caption: 'Quick tools menu: Reading Mode, Note, Incognito, and Focus' },
-			{ image: windowsRecovery, caption: 'Windows Recovery Environment (WinRE) Fluent dark concept (July 2021)' }
+			{ image: windowsRecovery, caption: 'Windows Recovery Environment dark concept (July 2021)' }
 		]
 	}
 ];

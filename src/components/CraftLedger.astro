@@ -1,0 +1,105 @@
+---
+const disciplines = [
+	{
+		area: 'Windows Native',
+		stack: 'C# · WinUI 3 · UWP · XAML · Windows App SDK · Win32 · WinRT · UI Automation',
+	},
+	{
+		area: 'Packaging & Graphics',
+		stack: 'MSIX Packaging & Containerisation · Microsoft Store · React Native Windows · C++/WinRT · Direct2D',
+	},
+	{
+		area: 'Web, APIs & Mobile',
+		stack: 'TypeScript · JavaScript · OAuth 2.0 · Microsoft Graph REST API · SwiftUI · Godot',
+	},
+];
+---
+
+<section id="craft" class="craft" aria-labelledby="craft-heading">
+	<div class="craft__grid">
+		<div class="craft__intro">
+			<p class="swiss-label">Technical Scope</p>
+			<h2 id="craft-heading">Low-level Windows APIs paired with product taste.</h2>
+		</div>
+
+		<dl class="craft__rows">
+			{
+				disciplines.map((row) => (
+					<div class="craft__row">
+						<dt>{row.area}</dt>
+						<dd>{row.stack}</dd>
+					</div>
+				))
+			}
+		</dl>
+	</div>
+</section>
+
+<style>
+	.craft {
+		padding-top: var(--space-16);
+	}
+
+	.craft__grid {
+		display: grid;
+		grid-template-columns: minmax(14rem, 0.85fr) minmax(0, 1.4fr);
+		gap: clamp(1.5rem, 5vw, 4rem);
+		align-items: start;
+		padding-top: var(--space-8);
+		border-top: var(--border-width) solid var(--border-strong);
+	}
+
+	.craft__intro h2 {
+		margin-top: var(--space-2);
+		font-size: clamp(1.55rem, 3vw, 2.35rem);
+		max-width: 18ch;
+	}
+
+	.craft__rows {
+		margin: 0;
+		border: var(--border-width) solid var(--border-strong);
+		background: var(--surface-base);
+		box-shadow: var(--shadow-clean);
+	}
+
+	.craft__row {
+		display: grid;
+		grid-template-columns: 12.5rem minmax(0, 1fr);
+		gap: var(--space-4);
+		align-items: baseline;
+		padding: var(--space-4) var(--space-5);
+		border-bottom: var(--border-width) solid var(--border-default);
+	}
+
+	.craft__row:last-child {
+		border-bottom: 0;
+	}
+
+	.craft__row dt {
+		font-weight: 700;
+		font-size: 0.92rem;
+		letter-spacing: -0.02em;
+		color: var(--text-primary);
+	}
+
+	.craft__row dd {
+		margin: 0;
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		line-height: 1.55;
+		color: var(--text-secondary);
+	}
+
+	@media (max-width: 56rem) {
+		.craft__grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 36rem) {
+		.craft__row {
+			grid-template-columns: 1fr;
+			gap: 0.35rem;
+		}
+	}
+</style>

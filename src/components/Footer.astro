@@ -1,115 +1,210 @@
 ---
-import { EXTERNAL_LINKS, SITE_DOMAIN } from '../consts';
+import { CONTACT_EMAIL, EXTERNAL_LINKS, SITE_DOMAIN } from '../consts';
 
-const today = new Date();
+const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-	<div class="site-footer__inner">
-		<div class="site-footer__left">
-			<div class="site-footer__sig" aria-hidden="true">
-				<svg viewBox="0 0 246 189" fill="none" xmlns="http://www.w3.org/2000/svg">
-					<path
-						d="M13.4338 66.7928C19.2651 64.0176 25.9122 62.0749 31.5624 59.1359C35.6226 57.0238 38.9052 54.3934 42.8715 52.2152C45.8196 50.5961 49.4415 49.4232 52.2483 47.9081C56.2501 45.7479 52.1623 54.7889 50.373 57.9579C43.3604 70.3772 34.2911 82.2084 26.4477 94.4021C25.0698 96.5443 23.8692 98.6901 22.6392 100.814M22.6392 100.814C20.6686 104.216 18.6224 107.563 15.6501 110.747C14.8897 111.561 11.4971 117.327 9.34206 117.152C6.15989 116.894 10.014 112.87 11.7289 111.115C15.1562 107.607 18.8052 104.174 22.6392 100.814ZM22.6392 100.814C38.5968 86.8277 57.7601 74.0874 77.4875 62.3026M77.4875 62.3026C81.7301 59.7681 85.9988 57.2778 90.2673 54.8288C108.878 44.1514 127.203 33.325 144.71 21.8818C148.537 19.3802 152.109 16.8328 155.337 14.004C156.349 13.1171 159.921 11.1239 158.235 11.2799C156.39 11.4506 155.225 12.7084 153.803 13.4886C144.285 18.7083 134.948 24.0973 125.786 29.5756C109.064 39.574 90.9918 50.0729 77.4875 62.3026ZM77.4875 62.3026C74.4463 65.0567 71.6369 67.8985 69.1267 70.8422C66.4423 73.9902 59.0974 82.9409 62.6481 86.966C64.2769 88.8123 77.5248 81.6409 78.9014 80.0453C79.4167 79.4479 79.5679 78.2564 80.7199 78.0574C88.9605 76.6339 98.4101 76.9701 106.805 76.2904C116.904 75.4726 127.533 74.6648 137.095 72.241C138.342 71.9249 139.94 71.6435 140.277 70.7686C140.646 69.8126 148.826 68.0568 150.507 67.8236C152.671 67.5232 151.616 68.0864 151.188 70.5477C148.779 84.4088 144.089 98.6743 137.89 111.998C137.432 112.983 136.957 113.97 136.466 114.959M136.466 114.959C125.157 137.724 105.143 161.331 77.8784 177.598C77.2626 177.965 72.9866 180.657 71.2862 180.028C64.8176 177.633 108.326 137.213 109.191 136.442C117.406 129.119 126.5 121.811 136.466 114.959ZM136.466 114.959C163.684 96.2467 197.404 80.9401 237.456 78.0574M62.2902 13.9833C62.4197 12.9662 63.7451 12.2161 64.9393 11.3045M64.9393 11.3045C65.96 10.5253 66.8848 9.62808 66.8848 8.3452C66.8848 7.38632 65.9877 9.73902 64.9393 11.3045Z"
-						stroke="currentColor"
-						stroke-width="14"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-					/>
-				</svg>
-			</div>
-			<div>
-				<p class="site-footer__brand">Jakub — {SITE_DOMAIN}</p>
-				<p class="site-footer__sub">
-					Windows UX, native WinUI / WinRT apps, developer tools &amp; AI agents.
+	<div class="footer-inner">
+		<div class="footer-main">
+			<div class="footer-copy">
+				<div class="footer-mark">
+					<svg class="footer-sig" viewBox="0 0 246 189" fill="none" aria-hidden="true">
+						<path
+							d="M13.4338 66.7928C19.2651 64.0176 25.9122 62.0749 31.5624 59.1359C35.6226 57.0238 38.9052 54.3934 42.8715 52.2152C45.8196 50.5961 49.4415 49.4232 52.2483 47.9081C56.2501 45.7479 52.1623 54.7889 50.373 57.9579C43.3604 70.3772 34.2911 82.2084 26.4477 94.4021C25.0698 96.5443 23.8692 98.6901 22.6392 100.814M22.6392 100.814C20.6686 104.216 18.6224 107.563 15.6501 110.747C14.8897 111.561 11.4971 117.327 9.34206 117.152C6.15989 116.894 10.014 112.87 11.7289 111.115C15.1562 107.607 18.8052 104.174 22.6392 100.814ZM22.6392 100.814C38.5968 86.8277 57.7601 74.0874 77.4875 62.3026M77.4875 62.3026C81.7301 59.7681 85.9988 57.2778 90.2673 54.8288C108.878 44.1514 127.203 33.325 144.71 21.8818C148.537 19.3802 152.109 16.8328 155.337 14.004C156.349 13.1171 159.921 11.1239 158.235 11.2799C156.39 11.4506 155.225 12.7084 153.803 13.4886C144.285 18.7083 134.948 24.0973 125.786 29.5756C109.064 39.574 90.9918 50.0729 77.4875 62.3026ZM77.4875 62.3026C74.4463 65.0567 71.6369 67.8985 69.1267 70.8422C66.4423 73.9902 59.0974 82.9409 62.6481 86.966C64.2769 88.8123 77.5248 81.6409 78.9014 80.0453C79.4167 79.4479 79.5679 78.2564 80.7199 78.0574C88.9605 76.6339 98.4101 76.9701 106.805 76.2904C116.904 75.4726 127.533 74.6648 137.095 72.241C138.342 71.9249 139.94 71.6435 140.277 70.7686C140.646 69.8126 148.826 68.0568 150.507 67.8236C152.671 67.5232 151.616 68.0864 151.188 70.5477C148.779 84.4088 144.089 98.6743 137.89 111.998C137.432 112.983 136.957 113.97 136.466 114.959M136.466 114.959C125.157 137.724 105.143 161.331 77.8784 177.598C77.2626 177.965 72.9866 180.657 71.2862 180.028C64.8176 177.633 108.326 137.213 109.191 136.442C117.406 129.119 126.5 121.811 136.466 114.959ZM136.466 114.959C163.684 96.2467 197.404 80.9401 237.456 78.0574M62.2902 13.9833C62.4197 12.9662 63.7451 12.2161 64.9393 11.3045M64.9393 11.3045C65.96 10.5253 66.8848 9.62808 66.8848 8.3452C66.8848 7.38632 65.9877 9.73902 64.9393 11.3045Z"
+							stroke="currentColor"
+							stroke-width="14"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						/>
+					</svg>
+					<span class="swiss-label">{SITE_DOMAIN} · Founder of Refract</span>
+				</div>
+				<h2>Let’s build something worth shipping.</h2>
+				<p class="footer-note">
+					Open to thoughtful product roles, native Windows systems work, and conversations with founders &amp; teams.
 				</p>
 			</div>
+
+			<div class="footer-actions">
+				<a class="swiss-pill swiss-pill--solid" href="/contact">
+					Write a message <span aria-hidden="true">→</span>
+				</a>
+				<button
+					type="button"
+					class="swiss-pill"
+					data-copy-email={CONTACT_EMAIL}
+					aria-live="polite"
+				>
+					<span data-copy-email-label>{CONTACT_EMAIL}</span>
+				</button>
+			</div>
 		</div>
 
-		<div class="site-footer__links">
-			<a class="swiss-pill swiss-pill--sm" href="/#projects">Projects</a>
-			<a class="swiss-pill swiss-pill--sm" href="/blog">Blog</a>
-			<a class="swiss-pill swiss-pill--sm" href="/rss.xml">RSS</a>
-			<a class="swiss-pill swiss-pill--sm" href={EXTERNAL_LINKS.refractSite} target="_blank" rel="noopener noreferrer">
-				Refract ↗
-			</a>
-			<a class="swiss-pill swiss-pill--sm" href={EXTERNAL_LINKS.refractGithub} target="_blank" rel="noopener noreferrer">
-				GitHub ↗
-			</a>
-		</div>
-	</div>
+		<div class="footer-bottom">
+			<span class="footer-legal">&copy; {year} Jakub · Poland</span>
 
-	<div class="site-footer__bottom">
-		<span>&copy; {today.getFullYear()} Jakub. Built with Astro.</span>
-		<span class="site-footer__mono">SWISS GRID // SHARP CARDS + ROUND ACTIONS</span>
+			<div class="footer-handles">
+				<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+				<a href={EXTERNAL_LINKS.refractSite} target="_blank" rel="noopener noreferrer">refract.fyi ↗</a>
+				<a href={EXTERNAL_LINKS.socialX} target="_blank" rel="noopener noreferrer">X (@jbgsky) ↗</a>
+				<a href={EXTERNAL_LINKS.personalGithub} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+				<button type="button" class="footer-top-btn" data-scroll-top aria-label="Back to top">
+					Top ↑
+				</button>
+			</div>
+		</div>
 	</div>
 </footer>
 
 <style>
 	.site-footer {
+		margin-top: var(--space-20);
 		border-top: var(--border-width) solid var(--border-strong);
 		background: var(--surface-base);
-		margin-top: var(--space-16);
+		color: var(--text-primary);
 	}
 
-	.site-footer__inner {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--space-6);
+	.footer-inner {
 		width: min(calc(100% - (var(--page-gutter) * 2)), var(--page-width));
 		margin-inline: auto;
-		padding-block: var(--space-10);
 	}
 
-	.site-footer__left {
+	.footer-main {
 		display: flex;
-		align-items: center;
-		gap: var(--space-5);
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: var(--space-8);
+		padding-block: clamp(2.8rem, 6vw, 4.5rem);
 	}
 
-	.site-footer__sig {
-		width: 3.4rem;
+	.footer-copy {
+		max-width: 38rem;
+	}
+
+	.footer-mark {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.7rem;
+		margin-bottom: var(--space-4);
+	}
+
+	.footer-sig {
+		width: 2.4rem;
+		height: auto;
 		color: var(--accent-primary);
 		flex-shrink: 0;
 	}
 
-	.site-footer__brand {
-		margin: 0;
-		font-weight: 700;
-		font-size: 1.05rem;
-		letter-spacing: -0.02em;
+	.footer-copy h2 {
+		font-size: clamp(1.8rem, 3.8vw, 2.9rem);
+		letter-spacing: -0.055em;
 	}
 
-	.site-footer__sub {
-		margin: 0.25rem 0 0;
+	.footer-note {
+		margin: var(--space-3) 0 0;
 		color: var(--text-secondary);
-		font-size: 0.9rem;
+		font-size: 0.98rem;
+		line-height: 1.55;
 	}
 
-	.site-footer__links {
+	.footer-actions {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.5rem;
+		gap: 0.55rem;
+		align-items: center;
 	}
 
-	.site-footer__bottom {
+	.footer-bottom {
 		display: flex;
 		flex-wrap: wrap;
+		align-items: center;
 		justify-content: space-between;
-		gap: var(--space-3);
-		width: min(calc(100% - (var(--page-gutter) * 2)), var(--page-width));
-		margin-inline: auto;
-		padding-block: var(--space-4) var(--space-6);
+		gap: var(--space-4);
+		padding-block: var(--space-5) var(--space-6);
 		border-top: var(--border-width) solid var(--border-default);
-		color: var(--text-muted);
-		font-size: 0.82rem;
 	}
 
-	.site-footer__mono {
+	.footer-legal {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		color: var(--text-muted);
+	}
+
+	.footer-handles {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.9rem 1.35rem;
+		font-family: var(--font-mono);
+		font-size: 0.76rem;
+	}
+
+	.footer-handles a {
+		color: var(--text-secondary);
+		text-decoration: none;
+		border-bottom: 1px solid transparent;
+		transition: color var(--motion-fast), border-color var(--motion-fast);
+	}
+
+	.footer-handles a:hover,
+	.footer-handles a:focus-visible {
+		color: var(--text-primary);
+		border-bottom-color: var(--text-primary);
+	}
+
+	.footer-top-btn {
+		padding: 0.3rem 0.75rem;
+		border: var(--border-width) solid var(--border-strong);
+		border-radius: var(--radius-round);
+		background: transparent;
+		color: var(--text-primary);
 		font-family: var(--font-mono);
 		font-size: 0.72rem;
-		letter-spacing: 0.08em;
+		font-weight: 700;
+		transition: background-color var(--motion-fast), color var(--motion-fast), border-color var(--motion-fast);
+	}
+
+	.footer-top-btn:hover {
+		background: var(--text-primary);
+		border-color: var(--text-primary);
+		color: var(--surface-base);
+	}
+
+	@media (max-width: 42rem) {
+		.footer-bottom {
+			flex-direction: column;
+			align-items: flex-start;
+		}
 	}
 </style>
+
+<script>
+	const setupFooter = () => {
+		const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+		const copyLabel = copyBtn?.querySelector<HTMLElement>('[data-copy-email-label]');
+		let resetTimer = 0;
+
+		copyBtn?.addEventListener('click', async () => {
+			const email = copyBtn.dataset.copyEmail;
+			if (!email || !copyLabel) return;
+			try {
+				await navigator.clipboard.writeText(email);
+				window.clearTimeout(resetTimer);
+				copyLabel.textContent = `Copied ${email} ✓`;
+				resetTimer = window.setTimeout(() => {
+					copyLabel.textContent = email;
+				}, 2200);
+			} catch {
+				window.location.href = `mailto:${email}`;
+			}
+		});
+
+		document.querySelector('[data-scroll-top]')?.addEventListener('click', () => {
+			window.scrollTo({ top: 0, behavior: 'smooth' });
+		});
+	};
+
+	setupFooter();
+</script>

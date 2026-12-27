@@ -1,11 +1,12 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
 import BlogPreview from '../components/BlogPreview.astro';
+import CraftLedger from '../components/CraftLedger.astro';
 import FloatingProjects3D from '../components/FloatingProjects3D.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import HeroIntro from '../components/HeroIntro.astro';
-import TechMatrix from '../components/TechMatrix.astro';
+import PressShowcase from '../components/PressShowcase.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 ---
 
@@ -18,8 +19,9 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		<Header active="home" />
 		<main>
 			<HeroIntro />
+			<PressShowcase />
 			<FloatingProjects3D />
-			<TechMatrix />
+			<CraftLedger />
 			<BlogPreview />
 		</main>
 		<Footer />

@@ -1,450 +1,665 @@
 ---
-import { EXTERNAL_LINKS } from '../consts';
+import { CONTACT_EMAIL, EXTERNAL_LINKS } from '../consts';
+import refractMark from '../assets/brand/refract-mark.png';
 import devtoysLogo from '../assets/icons/devtoys-logo.svg';
 import jithubLogo from '../assets/icons/jithub-logo.png';
 import obsidianMark from '../assets/icons/obsidian-mark.svg';
-import airplaneIcon from '../assets/projects/airplane-icon.svg';
 ---
 
 <section class="hero" aria-labelledby="hero-headline">
-	<div class="hero__top-bar">
-		<p class="swiss-kicker">00 // PORTFOLIO — JAKUB</p>
-		<div class="hero__terminal" aria-label="Active focus status">
-			<span class="hero__prompt">~/jakub $</span>
+	<div class="hero__topbar">
+		<div class="hero__identity">
+			<svg class="hero__sig" viewBox="0 0 246 189" fill="none" aria-hidden="true">
+				<path
+					d="M13.4338 66.7928C19.2651 64.0176 25.9122 62.0749 31.5624 59.1359C35.6226 57.0238 38.9052 54.3934 42.8715 52.2152C45.8196 50.5961 49.4415 49.4232 52.2483 47.9081C56.2501 45.7479 52.1623 54.7889 50.373 57.9579C43.3604 70.3772 34.2911 82.2084 26.4477 94.4021C25.0698 96.5443 23.8692 98.6901 22.6392 100.814M22.6392 100.814C20.6686 104.216 18.6224 107.563 15.6501 110.747C14.8897 111.561 11.4971 117.327 9.34206 117.152C6.15989 116.894 10.014 112.87 11.7289 111.115C15.1562 107.607 18.8052 104.174 22.6392 100.814ZM22.6392 100.814C38.5968 86.8277 57.7601 74.0874 77.4875 62.3026M77.4875 62.3026C81.7301 59.7681 85.9988 57.2778 90.2673 54.8288C108.878 44.1514 127.203 33.325 144.71 21.8818C148.537 19.3802 152.109 16.8328 155.337 14.004C156.349 13.1171 159.921 11.1239 158.235 11.2799C156.39 11.4506 155.225 12.7084 153.803 13.4886C144.285 18.7083 134.948 24.0973 125.786 29.5756C109.064 39.574 90.9918 50.0729 77.4875 62.3026ZM77.4875 62.3026C74.4463 65.0567 71.6369 67.8985 69.1267 70.8422C66.4423 73.9902 59.0974 82.9409 62.6481 86.966C64.2769 88.8123 77.5248 81.6409 78.9014 80.0453C79.4167 79.4479 79.5679 78.2564 80.7199 78.0574C88.9605 76.6339 98.4101 76.9701 106.805 76.2904C116.904 75.4726 127.533 74.6648 137.095 72.241C138.342 71.9249 139.94 71.6435 140.277 70.7686C140.646 69.8126 148.826 68.0568 150.507 67.8236C152.671 67.5232 151.616 68.0864 151.188 70.5477C148.779 84.4088 144.089 98.6743 137.89 111.998C137.432 112.983 136.957 113.97 136.466 114.959M136.466 114.959C125.157 137.724 105.143 161.331 77.8784 177.598C77.2626 177.965 72.9866 180.657 71.2862 180.028C64.8176 177.633 108.326 137.213 109.191 136.442C117.406 129.119 126.5 121.811 136.466 114.959ZM136.466 114.959C163.684 96.2467 197.404 80.9401 237.456 78.0574M62.2902 13.9833C62.4197 12.9662 63.7451 12.2161 64.9393 11.3045M64.9393 11.3045C65.96 10.5253 66.8848 9.62808 66.8848 8.3452C66.8848 7.38632 65.9877 9.73902 64.9393 11.3045Z"
+					stroke="currentColor"
+					stroke-width="14"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				/>
+			</svg>
+			<span class="swiss-label">Jakub · 18 · Poland</span>
+			<a class="hero__founder-badge" href={EXTERNAL_LINKS.refractSite} target="_blank" rel="noopener noreferrer">
+				Founder of Refract ↗
+			</a>
+		</div>
+
+		<p class="hero__typer" aria-live="off">
+			<span class="hero__typer-ghost" aria-hidden="true">Featured in The Verge, Neowin, Windows Central &amp; Creative Bloq._</span>
 			<span
-				class="hero__typed"
-				data-terminal-type
+				class="hero__typer-live"
+				data-hero-typer
 				data-phrases={JSON.stringify([
-					'scout --winui --win32 --computer-use',
-					'paper --store 6700+ --react-native-windows',
-					'obsidian-importer --onenote --oauth --graph-api',
-					'winrt · xaml · uwp · msix-packaging',
+					'Building Scout — native Windows computer use.',
+					'Featured in The Verge, Neowin, Windows Central & Creative Bloq.',
+					'Maintained Obsidian Importer (2.02M+ downloads).',
+					'Founder of Refract — shipped Paper to 6,700+ Store users.',
 				])}
 			>
-				scout --winui --win32 --computer-use
+				Building Scout — native Windows computer use.<span class="term-cursor" aria-hidden="true">_</span>
 			</span>
-			<span class="term-cursor" aria-hidden="true">_</span>
-		</div>
+		</p>
 	</div>
 
 	<h1 id="hero-headline" class="hero__headline">
-		I’m an
-		<span class="hand-mark">18 y/o product builder</span>
-		making things for
-		<span class="hand-underline">
-			longer than you’d expect
-			<svg class="hand-underline__stroke" viewBox="0 0 280 14" fill="none" aria-hidden="true">
-				<path
-					d="M3 10.5C58 4.2 136 2.8 196 7.5C228 10 256 6.2 277 4.2"
-					stroke="var(--accent-primary)"
-					stroke-width="3.2"
-					stroke-linecap="round"
-				/>
-			</svg>
-		</span>
-		— shipping
-		<button type="button" class="inline-chip" data-open-project="paper" style="--chip-accent: #795b0f">
-			<span class="inline-chip__icon inline-chip__icon--paper" aria-hidden="true">
-				<svg viewBox="0 0 24 24" fill="none">
-					<rect x="3" y="2" width="13" height="19" rx="1.5" fill="#C1921C" />
-					<rect x="3" y="2" width="2.5" height="19" fill="#795B0F" />
-					<rect x="9" y="5" width="11" height="15" rx="1.2" transform="rotate(8 9 5)" fill="#FFFDF7" />
-					<path d="M11.5 13.5c1.5-2 2.4-4 3.5-4s.5 3.6 1.5 3.6 1.8-2.2 3-1.4" stroke="#795B0F" stroke-width="1.5" stroke-linecap="round" />
-				</svg>
+		<span class="hero__seg" style="--d: 0">Eighteen,</span>
+		<span class="hero__seg" style="--d: 1">founder of</span>
+		<a
+			class="apple-inline hero__seg"
+			href={EXTERNAL_LINKS.refractSite}
+			target="_blank"
+			rel="noopener noreferrer"
+			style="--d: 2; --tilt: -6deg; --inline-accent: #111827;"
+			title="The Refract Co. (refract.fyi)"
+		>
+			<span class="squircle squircle--refract" aria-hidden="true">
+				<img src={refractMark.src} alt="" width="28" height="28" />
 			</span>
-			<span class="inline-chip__label">Paper</span>
-		</button>,
-		building
-		<button type="button" class="inline-chip" data-open-project="scout" style="--chip-accent: #005fb8">
-			<span class="inline-chip__icon inline-chip__icon--scout" aria-hidden="true">
-				<svg viewBox="0 0 24 24" fill="none">
-					<rect x="2" y="2" width="20" height="20" rx="5" fill="#005FB8" />
-					<path d="M8 7.5L17.5 12L12.5 13.8L10.7 18.8L8 7.5Z" fill="#FFFFFF" />
-				</svg>
-			</span>
-			<span class="inline-chip__label">Scout</span>
-		</button>,
-		maintaining
-		<button type="button" class="inline-chip" data-open-project="obsidian-importer" style="--chip-accent: #6c31e3">
-			<img class="inline-chip__icon" src={obsidianMark.src} alt="" width="24" height="24" />
-			<span class="inline-chip__label">Obsidian Importer</span>
-		</button>,
-		co-designing
-		<button type="button" class="inline-chip" data-open-project="devtoys" style="--chip-accent: #6f44ca">
-			<img class="inline-chip__icon" src={devtoysLogo.src} alt="" width="24" height="24" />
-			<span class="inline-chip__label">DevToys</span>
-		</button>,
-		shaping
-		<button type="button" class="inline-chip" data-open-project="jithub" style="--chip-accent: #4f46e5">
-			<img class="inline-chip__icon" src={jithubLogo.src} alt="" width="24" height="24" />
-			<span class="inline-chip__label">JitHub</span>
-		</button>,
-		and reimagining
-		<button type="button" class="inline-chip" data-open-project="file-explorer" style="--chip-accent: #0284c7">
-			<span class="inline-chip__icon inline-chip__icon--win" aria-hidden="true">
-				<svg viewBox="0 0 24 24" fill="none">
-					<rect x="2" y="2" width="9.2" height="9.2" fill="#0078D4" />
-					<rect x="12.8" y="2" width="9.2" height="9.2" fill="#0078D4" />
-					<rect x="2" y="12.8" width="9.2" height="9.2" fill="#0078D4" />
-					<rect x="12.8" y="12.8" width="9.2" height="9.2" fill="#0078D4" />
-				</svg>
-			</span>
-			<span class="inline-chip__label">Windows UX</span>
-		</button>
-		<button type="button" class="inline-chip inline-chip--compact" data-open-project="airplane-labs" style="--chip-accent: #372bad" title="Airplane browser &amp; native labs">
-			<img class="inline-chip__icon" src={airplaneIcon.src} alt="" width="22" height="22" />
-			<span class="inline-chip__label">+more</span>
-		</button>.
-	</h1>
-
-	<div class="hero__grid">
-		<div class="hero__bio">
-			<p class="hero__lead">
-				My Windows UX work first hit the press when I was <strong>12 years old</strong> — featured in
-				<a class="swiss-text-wipe" href={EXTERNAL_LINKS.vergeExplorer} target="_blank" rel="noopener noreferrer">The Verge</a>
-				and
-				<a class="swiss-text-wipe" href={EXTERNAL_LINKS.neowinExplorer} target="_blank" rel="noopener noreferrer">Neowin</a>.
-				Since then I’ve worked extensively with <strong>UWP, XAML/WinUI, and Windows App SDK</strong> alongside
-				<strong>Win32, WinRT, C++/WinRT, MSIX containerisation, and Microsoft Store distribution</strong>.
-			</p>
-			<p class="hero__sub">
-				Today I’m building <span class="hand-mark">Scout</span>, a Windows AI agent focused on native OS integration
-				and deterministic computer use — after shipping <strong>Paper</strong> (6,700+ Store acquisitions) and the
-				official <strong>Obsidian OneNote Importer</strong>.
-			</p>
-
-			<div class="hero__actions">
-				<a class="swiss-pill swiss-pill--solid" href="#projects">
-					Explore 3D projects <span aria-hidden="true">↓</span>
-				</a>
-				<a class="swiss-pill" href="#blog">
-					Read the blog <span aria-hidden="true">→</span>
-				</a>
-				<a class="swiss-pill" href="#stack">
-					Native APIs &amp; Press
-				</a>
-			</div>
-		</div>
-
-		<aside class="hero__ledger" aria-label="Verified highlights">
-			<div class="hero__signature-row">
-				<span class="hero__ledger-kicker">VERIFIED OUTPUT // 2021–2026</span>
-				<svg class="hero__signature" viewBox="0 0 246 189" fill="none" aria-label="Jakub handwritten signature">
+			<span class="apple-inline__text">Refract</span>
+		</a><span class="hero__seg" style="--d: 2">,</span>
+		<span class="hero__seg" style="--d: 3">building software</span>
+		<span class="hero__seg" style="--d: 4">
+			<span class="hand-underline">
+				longer than you’d expect
+				<svg class="hand-underline__stroke" viewBox="0 0 280 14" fill="none" aria-hidden="true">
 					<path
-						d="M13.4338 66.7928C19.2651 64.0176 25.9122 62.0749 31.5624 59.1359C35.6226 57.0238 38.9052 54.3934 42.8715 52.2152C45.8196 50.5961 49.4415 49.4232 52.2483 47.9081C56.2501 45.7479 52.1623 54.7889 50.373 57.9579C43.3604 70.3772 34.2911 82.2084 26.4477 94.4021C25.0698 96.5443 23.8692 98.6901 22.6392 100.814M22.6392 100.814C20.6686 104.216 18.6224 107.563 15.6501 110.747C14.8897 111.561 11.4971 117.327 9.34206 117.152C6.15989 116.894 10.014 112.87 11.7289 111.115C15.1562 107.607 18.8052 104.174 22.6392 100.814ZM22.6392 100.814C38.5968 86.8277 57.7601 74.0874 77.4875 62.3026M77.4875 62.3026C81.7301 59.7681 85.9988 57.2778 90.2673 54.8288C108.878 44.1514 127.203 33.325 144.71 21.8818C148.537 19.3802 152.109 16.8328 155.337 14.004C156.349 13.1171 159.921 11.1239 158.235 11.2799C156.39 11.4506 155.225 12.7084 153.803 13.4886C144.285 18.7083 134.948 24.0973 125.786 29.5756C109.064 39.574 90.9918 50.0729 77.4875 62.3026ZM77.4875 62.3026C74.4463 65.0567 71.6369 67.8985 69.1267 70.8422C66.4423 73.9902 59.0974 82.9409 62.6481 86.966C64.2769 88.8123 77.5248 81.6409 78.9014 80.0453C79.4167 79.4479 79.5679 78.2564 80.7199 78.0574C88.9605 76.6339 98.4101 76.9701 106.805 76.2904C116.904 75.4726 127.533 74.6648 137.095 72.241C138.342 71.9249 139.94 71.6435 140.277 70.7686C140.646 69.8126 148.826 68.0568 150.507 67.8236C152.671 67.5232 151.616 68.0864 151.188 70.5477C148.779 84.4088 144.089 98.6743 137.89 111.998C137.432 112.983 136.957 113.97 136.466 114.959M136.466 114.959C125.157 137.724 105.143 161.331 77.8784 177.598C77.2626 177.965 72.9866 180.657 71.2862 180.028C64.8176 177.633 108.326 137.213 109.191 136.442C117.406 129.119 126.5 121.811 136.466 114.959ZM136.466 114.959C163.684 96.2467 197.404 80.9401 237.456 78.0574M62.2902 13.9833C62.4197 12.9662 63.7451 12.2161 64.9393 11.3045M64.9393 11.3045C65.96 10.5253 66.8848 9.62808 66.8848 8.3452C66.8848 7.38632 65.9877 9.73902 64.9393 11.3045Z"
+						d="M3 10.5C64 4.2 142 2.8 202 7.2C232 9.4 258 5.8 277 4.2"
 						stroke="var(--accent-primary)"
-						stroke-width="14"
+						stroke-width="3"
 						stroke-linecap="round"
-						stroke-linejoin="round"
 					/>
 				</svg>
-			</div>
+			</span>
+		</span>
+		<span class="hero__seg" style="--d: 5">— featured in</span>
 
-			<div class="hero__stats">
-				<div class="hero__stat">
-					<strong>6,700+</strong>
-					<span>Paper Store acquisitions</span>
-				</div>
-				<div class="hero__stat">
-					<strong>31,000+</strong>
-					<span>DevToys GitHub stars</span>
-				</div>
-				<div class="hero__stat">
-					<strong>Age 12</strong>
-					<span>First Verge &amp; Neowin press</span>
-				</div>
-				<div class="hero__stat">
-					<strong>WinUI · WinRT</strong>
-					<span>Currently building Scout</span>
-				</div>
-			</div>
-		</aside>
+		<a
+			class="apple-inline hero__seg"
+			href={EXTERNAL_LINKS.vergeExplorer}
+			target="_blank"
+			rel="noopener noreferrer"
+			style="--d: 6; --tilt: -6deg; --inline-accent: #4902F4;"
+			title="The Verge — Best Windows File Explorer design concept"
+		>
+			<span class="squircle squircle--verge" aria-hidden="true">
+				<svg viewBox="0 0 24 24" fill="none">
+					<path d="M5.5 6.5L11.2 18.5H13.1L18.5 6.5H15.2L12.1 13.8L9 6.5H5.5Z" fill="#FFFFFF" />
+					<path d="M5.5 6.5H12.4L11.5 8.8H7.8" fill="#B68EFF" />
+				</svg>
+			</span>
+			<span class="apple-inline__text">The Verge</span>
+		</a><span class="hero__seg" style="--d: 6">,</span>
+
+		<a
+			class="apple-inline hero__seg"
+			href={EXTERNAL_LINKS.neowinTaskMgr}
+			target="_blank"
+			rel="noopener noreferrer"
+			style="--d: 7; --tilt: 5deg; --inline-accent: #1d4ed8;"
+			title="Neowin — File Explorer & Dark Task Manager coverage"
+		>
+			<span class="squircle squircle--neowin" aria-hidden="true">
+				<svg viewBox="0 0 24 24" fill="none">
+					<path d="M6.5 17.5V6.5H9.6L14.4 13.6V6.5H17.5V17.5H14.5L9.6 10.3V17.5H6.5Z" fill="#FFFFFF" />
+				</svg>
+			</span>
+			<span class="apple-inline__text">Neowin</span>
+		</a>
+
+		<span class="hero__seg" style="--d: 8">&amp;</span>
+
+		<a
+			class="apple-inline hero__seg"
+			href={EXTERNAL_LINKS.windowsCentralOffice}
+			target="_blank"
+			rel="noopener noreferrer"
+			style="--d: 9; --tilt: -4.5deg; --inline-accent: #0078d4;"
+			title="Windows Central coverage"
+		>
+			<span class="squircle squircle--wc" aria-hidden="true">
+				<svg viewBox="0 0 24 24" fill="none">
+					<rect x="4" y="4" width="7.2" height="7.2" rx="1" fill="#FFFFFF" />
+					<rect x="12.8" y="4" width="7.2" height="7.2" rx="1" fill="#93C5FD" />
+					<rect x="4" y="12.8" width="7.2" height="7.2" rx="1" fill="#93C5FD" />
+					<rect x="12.8" y="12.8" width="7.2" height="7.2" rx="1" fill="#FFFFFF" />
+				</svg>
+			</span>
+			<span class="apple-inline__text">Windows Central</span>
+		</a><span class="hero__seg" style="--d: 9">,</span>
+
+		<span class="hero__seg" style="--d: 10">shipping</span>
+
+		<button
+			type="button"
+			class="apple-inline hero__seg"
+			data-open-project="paper"
+			style="--d: 11; --tilt: 5deg; --inline-accent: #795b0f;"
+			title="Open Paper (6,700+ Microsoft Store acquisitions)"
+		>
+			<span class="squircle squircle--paper" aria-hidden="true">
+				<svg viewBox="0 0 24 24" fill="none">
+					<rect x="4" y="3" width="12.5" height="18" rx="1.8" fill="#9A7213" />
+					<rect x="4" y="3" width="2.6" height="18" rx="1" fill="#6F5109" />
+					<rect x="9" y="5.2" width="10.5" height="14.5" rx="1.3" transform="rotate(7 9 5.2)" fill="#FFFDF7" />
+					<path d="M12.2 4.5H15V9.2L13.6 8.2L12.2 9.2V4.5Z" fill="#5D4206" />
+					<path d="M11 13.2c1.2-2.2 2.1-3.4 2.7-3.4s-.4 3.4 1.1 3.4c1 0 1.7-1.4 2.7-.8" stroke="#6F5109" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
+				</svg>
+			</span>
+			<span class="apple-inline__text">Paper</span>
+		</button><span class="hero__seg" style="--d: 11">,</span>
+
+		<span class="hero__seg" style="--d: 12">shaping</span>
+
+		<button
+			type="button"
+			class="apple-inline hero__seg"
+			data-open-project="devtoys"
+			style="--d: 13; --tilt: -5.5deg; --inline-accent: #6f44ca;"
+			title="Open DevToys (32,441+ GitHub stars)"
+		>
+			<span class="squircle squircle--devtoys" aria-hidden="true">
+				<img src={devtoysLogo.src} alt="" width="28" height="28" />
+			</span>
+			<span class="apple-inline__text">DevToys</span>
+		</button>
+
+		<span class="hero__seg" style="--d: 14">&amp;</span>
+
+		<button
+			type="button"
+			class="apple-inline hero__seg"
+			data-open-project="jithub"
+			style="--d: 15; --tilt: 4.5deg; --inline-accent: #4f46e5;"
+			title="Open JitHub case study"
+		>
+			<span class="squircle squircle--jithub" aria-hidden="true">
+				<img src={jithubLogo.src} alt="" width="28" height="28" />
+			</span>
+			<span class="apple-inline__text">JitHub</span>
+		</button><span class="hero__seg" style="--d: 15">,</span>
+
+		<span class="hero__seg" style="--d: 16">maintaining</span>
+
+		<button
+			type="button"
+			class="apple-inline hero__seg"
+			data-open-project="obsidian-importer"
+			style="--d: 17; --tilt: -4deg; --inline-accent: #6c31e3;"
+			title="Open Obsidian Importer (2.02M+ downloads)"
+		>
+			<span class="squircle squircle--obsidian" aria-hidden="true">
+				<img src={obsidianMark.src} alt="" width="26" height="26" />
+			</span>
+			<span class="apple-inline__text">Obsidian Importer</span>
+		</button><span class="hero__seg" style="--d: 17">,</span>
+
+		<span class="hero__seg" style="--d: 18">and building</span>
+
+		<button
+			type="button"
+			class="apple-inline hero__seg"
+			data-open-project="scout"
+			style="--d: 19; --tilt: 5deg; --inline-accent: #0055ff;"
+			title="Open Scout case study"
+		>
+			<span class="squircle squircle--scout" aria-hidden="true">
+				<svg viewBox="0 0 24 24" fill="none">
+					<path d="M7.5 6.8L17.8 11.4L12.6 13.3L10.7 18.5L7.5 6.8Z" fill="#FFFFFF" />
+				</svg>
+			</span>
+			<span class="apple-inline__text">Scout</span>
+		</button><span class="hero__seg" style="--d: 19">.</span>
+	</h1>
+
+	<div class="hero__about">
+		<div class="hero__story">
+			<p class="hero__story-lead">
+				I’m <span class="hand-mark">Jakub</span> — an 18-year-old builder from Poland and founder of
+				<a href={EXTERNAL_LINKS.refractSite} target="_blank" rel="noopener noreferrer">Refract</a>.
+				I care deeply about software that feels immediate in the hand: typography, tactile motion,
+				and respecting the operating system underneath.
+			</p>
+			<p class="hero__story-body">
+				My Windows concepts (shared online as <strong>@Alur2020</strong> / <strong>@AlurDesign</strong>,
+				and today under <strong>@jbgsky</strong> &amp; <strong>@p3rid0t</strong>) first landed in
+				international press when I was twelve. Since then I’ve gone deep into <strong>UWP, XAML/WinUI 3,
+				Windows App SDK, Win32, WinRT, C++/WinRT, MSIX containerisation, and Microsoft Store shipping</strong>,
+				alongside SwiftUI experiments and leading a small Godot team during a spring internship in Portugal.
+			</p>
+		</div>
+
+		<div class="hero__actions">
+			<a class="swiss-pill swiss-pill--solid" href="#press">
+				Press coverage <span aria-hidden="true">↓</span>
+			</a>
+			<a class="swiss-pill" href="#projects">
+				3D project stage <span aria-hidden="true">↓</span>
+			</a>
+			<a class="swiss-pill" href="/contact">
+				Write a note <span aria-hidden="true">→</span>
+			</a>
+			<a class="swiss-pill" href={`mailto:${CONTACT_EMAIL}`}>
+				{CONTACT_EMAIL}
+			</a>
+		</div>
 	</div>
+
+	<dl class="impact-grid" aria-label="Verified impact and reach">
+		<div class="impact-cell">
+			<dt>Obsidian Importer</dt>
+			<dd class="impact-num">2.02M+</dd>
+			<dd class="impact-sub">Official downloads · 1,982 GitHub stars · OneNote OAuth + Graph API</dd>
+		</div>
+		<div class="impact-cell">
+			<dt>DevToys</dt>
+			<dd class="impact-num">32,441+</dd>
+			<dd class="impact-sub">GitHub stars · 4.9★ across 3,500+ Store reviews · Co-designer</dd>
+		</div>
+		<div class="impact-cell">
+			<dt>Paper (Refract)</dt>
+			<dd class="impact-num">6,700+</dd>
+			<dd class="impact-sub">Microsoft Store acquisitions · 4k+ files opened recently · C# + RNW</dd>
+		</div>
+		<div class="impact-cell">
+			<dt>Global Press</dt>
+			<dd class="impact-num">10+ outlets</dd>
+			<dd class="impact-sub">The Verge, Neowin, Windows Central, Creative Bloq, HotHardware &amp; more</dd>
+		</div>
+	</dl>
 </section>
 
 <style>
 	.hero {
-		padding-top: var(--space-4);
-		padding-bottom: var(--space-12);
+		padding-top: var(--space-3);
+		padding-bottom: var(--space-8);
 	}
 
-	.hero__top-bar {
+	.hero__topbar {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--space-3);
-		margin-bottom: var(--space-6);
-		padding-bottom: var(--space-4);
+		padding-bottom: var(--space-5);
 		border-bottom: var(--border-width) solid var(--border-default);
+		margin-bottom: clamp(1.8rem, 4.2vw, 3.2rem);
 	}
 
-	.hero__terminal {
-		display: inline-flex;
+	.hero__identity {
+		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.45rem;
-		padding: 0.35rem 0.75rem;
-		background: var(--surface-base);
-		border: var(--border-width) solid var(--border-default);
-		border-radius: var(--radius-none);
-		box-shadow: var(--shadow-clean);
-		font-family: var(--font-mono);
-		font-size: 0.78rem;
-		color: var(--text-primary);
-		max-width: 100%;
-		overflow: hidden;
+		gap: 0.7rem;
 	}
 
-	.hero__prompt {
+	.hero__sig {
+		width: 2.2rem;
+		height: auto;
 		color: var(--accent-primary);
-		font-weight: 700;
 		flex-shrink: 0;
 	}
 
-	.hero__typed {
+	.hero__founder-badge {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.2rem 0.6rem;
+		border-radius: var(--radius-round);
+		border: var(--border-width) solid var(--border-strong);
+		background: var(--surface-base);
+		color: var(--text-primary);
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		font-weight: 700;
+		text-decoration: none;
+		transition: background-color var(--motion-fast), color var(--motion-fast), border-color var(--motion-fast);
+	}
+
+	.hero__founder-badge:hover {
+		background: var(--text-primary);
+		border-color: var(--text-primary);
+		color: var(--surface-base);
+	}
+
+	.hero__typer {
+		position: relative;
+		margin: 0;
+		font-family: var(--font-mono);
+		font-size: 0.79rem;
+		line-height: 1.4;
+		color: var(--text-secondary);
+		max-width: 100%;
+	}
+
+	.hero__typer-ghost {
+		visibility: hidden;
+		user-select: none;
+		display: inline-block;
+	}
+
+	.hero__typer-live {
+		position: absolute;
+		inset: 0;
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
+		color: var(--text-primary);
 	}
 
 	.hero__headline {
-		font-size: clamp(2.1rem, 4.9vw, 4.35rem);
-		line-height: 1.15;
-		letter-spacing: -0.055em;
-		max-width: 28ch;
+		font-size: clamp(2.05rem, 4.6vw, 4.2rem);
+		line-height: 1.18;
+		letter-spacing: -0.052em;
+		max-width: 28.5ch;
+		font-weight: 700;
 		text-wrap: normal;
 	}
 
-	.inline-chip {
-		--chip-accent: var(--accent-primary);
+	.hero__seg {
+		display: inline-block;
+		animation: hero-seg-in 640ms var(--ease-swiss) both;
+		animation-delay: calc(var(--d, 0) * 34ms);
+	}
+
+	@keyframes hero-seg-in {
+		from {
+			opacity: 0;
+			transform: translateY(14px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	/* Rotated Apple-style tappable squircles inline */
+	.apple-inline {
+		--tilt: -5deg;
+		--inline-accent: var(--accent-primary);
 		position: relative;
 		display: inline-flex;
 		align-items: center;
-		gap: 0.38em;
-		vertical-align: 0.06em;
-		padding: 0.08em 0.38em 0.08em 0.16em;
-		margin-inline: 0.04em;
-		border: var(--border-width) solid var(--border-strong);
-		border-radius: var(--radius-round);
-		background: var(--surface-base);
+		gap: 0.24em;
+		padding: 0;
+		margin: 0 0.04em;
+		border: 0;
+		background: transparent;
 		color: var(--text-primary);
-		font-family: inherit;
-		font-size: 0.56em;
+		font: inherit;
 		font-weight: 700;
-		letter-spacing: -0.03em;
-		line-height: 1.1;
-		box-shadow: var(--shadow-clean);
-		overflow: hidden;
-		isolation: isolate;
-		transition: color var(--motion-standard), border-color var(--motion-standard), transform var(--motion-fast), box-shadow var(--motion-fast);
+		letter-spacing: inherit;
+		line-height: 1;
+		text-decoration: none;
+		vertical-align: baseline;
+		cursor: pointer;
 	}
 
-	.inline-chip::before {
+	.apple-inline__text {
+		position: relative;
+		padding-inline: 0.05em;
+		border-bottom: 2px solid color-mix(in srgb, var(--inline-accent) 44%, transparent);
+		transition: color var(--motion-fast), border-color var(--motion-fast);
+		isolation: isolate;
+	}
+
+	.apple-inline__text::before {
 		content: "";
 		position: absolute;
-		inset: 0;
+		inset: 0.06em -0.08em -0.04em;
 		z-index: -1;
-		background: var(--chip-accent);
-		transform: scaleX(0);
-		transform-origin: right center;
-		transition: transform var(--motion-standard);
+		background: var(--inline-accent);
+		transform: scaleY(0);
+		transform-origin: bottom center;
+		transition: transform 240ms var(--ease-swiss);
 	}
 
-	.inline-chip:hover,
-	.inline-chip:focus-visible {
+	.apple-inline:hover .apple-inline__text,
+	.apple-inline:focus-visible .apple-inline__text {
 		color: var(--color-white);
-		border-color: var(--chip-accent);
-		transform: translateY(-2px);
-		box-shadow: var(--shadow-raised);
+		border-bottom-color: transparent;
 	}
 
-	.inline-chip:hover::before,
-	.inline-chip:focus-visible::before {
-		transform: scaleX(1);
-		transform-origin: left center;
+	.apple-inline:hover .apple-inline__text::before,
+	.apple-inline:focus-visible .apple-inline__text::before {
+		transform: scaleY(1);
 	}
 
-	.inline-chip__icon {
-		width: 1.45em;
-		height: 1.45em;
-		border-radius: var(--radius-circle);
-		object-fit: contain;
+	.squircle {
+		position: relative;
+		top: -0.05em;
+		display: inline-grid;
+		place-items: center;
+		width: 0.88em;
+		height: 0.88em;
 		flex-shrink: 0;
-		background: var(--surface-subtle);
+		border-radius: var(--radius-squircle);
+		overflow: hidden;
+		padding: 0.1em;
+		background: var(--surface-base);
+		box-shadow:
+			var(--shadow-icon),
+			inset 0 1px 0 rgb(255 255 255 / 0.45);
+		border: 1px solid rgb(10 11 13 / 0.16);
+		transform: rotate(var(--tilt));
+		transition:
+			transform 360ms var(--ease-spring),
+			box-shadow 260ms var(--ease-swiss);
+		vertical-align: middle;
+	}
+
+	.squircle img,
+	.squircle svg {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+	}
+
+	.apple-inline:hover .squircle,
+	.apple-inline:focus-visible .squircle {
+		transform: rotate(0deg) scale(1.14) translateY(-3px);
+		box-shadow:
+			0 14px 26px rgb(0 0 0 / 0.25),
+			inset 0 1px 0 rgb(255 255 255 / 0.55);
+	}
+
+	.apple-inline:active .squircle {
+		transform: rotate(0deg) scale(0.95);
+	}
+
+	.squircle--refract {
+		background: #14191f;
+		border-color: rgb(255 255 255 / 0.2);
+		padding: 0.04em;
+	}
+
+	.squircle--verge {
+		background: linear-gradient(155deg, #1b0b38 0%, #4902F4 100%);
+		border-color: rgb(255 255 255 / 0.24);
+		padding: 0.13em;
+	}
+
+	.squircle--neowin {
+		background: linear-gradient(155deg, #2563eb 0%, #1d4ed8 100%);
+		border-color: rgb(255 255 255 / 0.24);
+		padding: 0.12em;
+	}
+
+	.squircle--wc {
+		background: linear-gradient(155deg, #0078d4 0%, #004c92 100%);
+		border-color: rgb(255 255 255 / 0.24);
+		padding: 0.16em;
+	}
+
+	.squircle--paper {
+		background: linear-gradient(160deg, #faf4e6 0%, #eadec2 100%);
+		padding: 0.08em;
+	}
+
+	.squircle--devtoys {
+		background: linear-gradient(155deg, #8b6cd6 0%, #5b32b8 100%);
+		padding: 0.09em;
+	}
+
+	.squircle--jithub {
+		background: linear-gradient(155deg, #f6f6ff 0%, #dfe3ff 100%);
+		padding: 0.08em;
+	}
+
+	.squircle--obsidian {
+		background: linear-gradient(155deg, #231942 0%, #140f24 100%);
+		padding: 0.13em;
+	}
+
+	.squircle--scout {
+		background: linear-gradient(145deg, #1d75ff 0%, #0042b8 100%);
+		border-color: rgb(255 255 255 / 0.28);
 		padding: 0.14em;
 	}
 
-	.inline-chip__icon svg {
-		width: 100%;
-		height: 100%;
-	}
-
-	.inline-chip__label {
-		padding-right: 0.12em;
-	}
-
-	.hero__grid {
+	.hero__about {
 		display: grid;
-		grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 0.95fr);
+		grid-template-columns: minmax(0, 1.35fr) auto;
 		gap: var(--space-8);
-		margin-top: var(--space-10);
-		padding-top: var(--space-8);
+		align-items: end;
+		margin-top: clamp(2.2rem, 5vw, 3.6rem);
+		padding-top: var(--space-6);
 		border-top: var(--border-width) solid var(--border-strong);
-		align-items: start;
 	}
 
-	.hero__lead {
-		font-size: clamp(1.06rem, 1.6vw, 1.24rem);
-		line-height: 1.55;
+	.hero__story {
+		max-width: 60ch;
+	}
+
+	.hero__story-lead {
+		font-size: clamp(1.08rem, 1.65vw, 1.26rem);
+		font-weight: 500;
+		line-height: 1.5;
 		color: var(--text-primary);
-		max-width: 58ch;
+		margin-bottom: var(--space-3);
 	}
 
-	.hero__sub {
-		font-size: 1rem;
-		line-height: 1.6;
-		color: var(--text-secondary);
-		max-width: 58ch;
-	}
-
-	/* Bold slide-in underline/background color wipe for inline text links */
-	.swiss-text-wipe {
-		position: relative;
-		display: inline-block;
-		padding-inline: 0.18em;
-		color: var(--accent-primary);
+	.hero__story-lead a {
+		color: var(--text-primary);
 		font-weight: 700;
-		text-decoration: none;
-		border-bottom: 2px solid var(--accent-primary);
-		isolation: isolate;
-		transition: color var(--motion-standard);
 	}
 
-	.swiss-text-wipe::before {
-		content: "";
-		position: absolute;
-		inset: 0;
-		z-index: -1;
-		background: var(--accent-primary);
-		transform: scaleY(0);
-		transform-origin: bottom center;
-		transition: transform var(--motion-fast);
-	}
-
-	.swiss-text-wipe:hover,
-	.swiss-text-wipe:focus-visible {
-		color: var(--color-white);
-	}
-
-	.swiss-text-wipe:hover::before,
-	.swiss-text-wipe:focus-visible::before {
-		transform: scaleY(1);
+	.hero__story-body {
+		font-size: 0.96rem;
+		line-height: 1.62;
+		color: var(--text-secondary);
+		margin: 0;
 	}
 
 	.hero__actions {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.65rem;
-		margin-top: var(--space-6);
+		gap: 0.5rem;
+		justify-content: flex-end;
 	}
 
-	.hero__ledger {
-		background: var(--surface-base);
+	/* Verified Numbers Monolith */
+	.impact-grid {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		margin: clamp(2rem, 4.5vw, 3.25rem) 0 0;
 		border: var(--border-width) solid var(--border-strong);
-		border-radius: var(--radius-none);
-		box-shadow: var(--shadow-raised);
+		background: var(--surface-base);
+		box-shadow: var(--shadow-clean);
 	}
 
-	.hero__signature-row {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--space-3);
-		padding: var(--space-4) var(--space-5);
-		border-bottom: var(--border-width) solid var(--border-default);
-		background: var(--surface-subtle);
-	}
-
-	.hero__ledger-kicker {
-		font-family: var(--font-mono);
-		font-size: 0.72rem;
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		color: var(--text-secondary);
-	}
-
-	.hero__signature {
-		width: 3.1rem;
-		height: auto;
-	}
-
-	.hero__stats {
+	.impact-cell {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-
-	.hero__stat {
-		display: grid;
-		gap: 0.2rem;
-		padding: var(--space-4) var(--space-5);
-		border-bottom: var(--border-width) solid var(--border-default);
+		gap: 0.35rem;
+		padding: var(--space-5) var(--space-5);
 		border-right: var(--border-width) solid var(--border-default);
+		align-content: start;
 	}
 
-	.hero__stat:nth-child(even) {
+	.impact-cell:last-child {
 		border-right: 0;
 	}
 
-	.hero__stat:nth-last-child(-n + 2) {
-		border-bottom: 0;
-	}
-
-	.hero__stat strong {
-		font-size: 1.3rem;
+	.impact-cell dt {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
 		font-weight: 700;
-		letter-spacing: -0.04em;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--text-muted);
+	}
+
+	.impact-num {
+		margin: 0.1rem 0 0;
+		font-size: clamp(1.85rem, 3.3vw, 2.8rem);
+		font-weight: 700;
+		letter-spacing: -0.055em;
+		line-height: 1;
 		color: var(--text-primary);
+		font-variant-numeric: tabular-nums;
 	}
 
-	.hero__stat span {
+	.impact-sub {
+		margin: 0.25rem 0 0;
 		font-size: 0.8rem;
+		line-height: 1.45;
 		color: var(--text-secondary);
-		line-height: 1.35;
 	}
 
-	@media (max-width: 60rem) {
-		.hero__grid {
+	@media (max-width: 64rem) {
+		.hero__about {
 			grid-template-columns: 1fr;
-		}
-	}
-
-	@media (max-width: 36rem) {
-		.hero__headline {
-			font-size: clamp(1.75rem, 7.6vw, 2.5rem);
-			line-height: 1.2;
+			gap: var(--space-5);
 		}
 
-		.hero__stats {
-			grid-template-columns: 1fr;
+		.hero__actions {
+			justify-content: flex-start;
 		}
 
-		.hero__stat {
+		.impact-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.impact-cell:nth-child(even) {
 			border-right: 0;
 		}
 
-		.hero__stat:nth-last-child(-n + 2) {
+		.impact-cell:nth-child(-n + 2) {
+			border-bottom: var(--border-width) solid var(--border-default);
+		}
+	}
+
+	@media (max-width: 38rem) {
+		.hero__headline {
+			font-size: clamp(1.72rem, 7.1vw, 2.32rem);
+			line-height: 1.24;
+		}
+
+		.hero__typer-ghost {
+			display: none;
+		}
+
+		.hero__typer-live {
+			position: static;
+			white-space: normal;
+		}
+
+		.impact-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.impact-cell {
+			border-right: 0;
 			border-bottom: var(--border-width) solid var(--border-default);
 		}
 
-		.hero__stat:last-child {
+		.impact-cell:last-child {
 			border-bottom: 0;
 		}
 	}
 </style>
 
 <script>
-	const setupTerminalTyper = () => {
-		const el = document.querySelector<HTMLElement>('[data-terminal-type]');
+	const setupHeroTyper = () => {
+		const el = document.querySelector<HTMLElement>('[data-hero-typer]');
 		if (!el || el.dataset.ready === 'true') return;
 		el.dataset.ready = 'true';
 
@@ -458,49 +673,57 @@ import airplaneIcon from '../assets/projects/airplane-icon.svg';
 		}
 		if (phrases.length === 0) return;
 
+		const textNode = document.createTextNode(phrases[0]);
+		const cursorEl = document.createElement('span');
+		cursorEl.className = 'term-cursor';
+		cursorEl.setAttribute('aria-hidden', 'true');
+		cursorEl.textContent = '_';
+
+		el.replaceChildren(textNode, cursorEl);
+
 		let phraseIdx = 0;
 		let charIdx = phrases[0].length;
 		let deleting = true;
 
-		const tick = () => {
-			const target = phrases[phraseIdx];
+		const step = () => {
 			if (!el.isConnected) return;
+			const target = phrases[phraseIdx];
 
 			if (deleting) {
 				charIdx = Math.max(0, charIdx - 1);
-				el.textContent = target.slice(0, charIdx);
+				textNode.textContent = target.slice(0, charIdx);
 				if (charIdx === 0) {
 					deleting = false;
 					phraseIdx = (phraseIdx + 1) % phrases.length;
-					window.setTimeout(tick, 320);
+					window.setTimeout(step, 260);
 					return;
 				}
-				window.setTimeout(tick, 22);
+				window.setTimeout(step, 17);
 			} else {
 				charIdx = Math.min(target.length, charIdx + 1);
-				el.textContent = target.slice(0, charIdx);
+				textNode.textContent = target.slice(0, charIdx);
 				if (charIdx === target.length) {
 					deleting = true;
-					window.setTimeout(tick, 2400);
+					window.setTimeout(step, 2500);
 					return;
 				}
-				window.setTimeout(tick, 44);
+				window.setTimeout(step, 32);
 			}
 		};
 
-		window.setTimeout(tick, 2000);
+		window.setTimeout(step, 2100);
 	};
 
-	const setupInlineChips = () => {
-		document.querySelectorAll<HTMLButtonElement>('[data-open-project]').forEach((btn) => {
-			btn.addEventListener('click', () => {
-				const id = btn.dataset.openProject;
+	const setupOpenProjectTriggers = () => {
+		document.querySelectorAll<HTMLElement>('[data-open-project]').forEach((el) => {
+			el.addEventListener('click', () => {
+				const id = el.dataset.openProject;
 				if (!id) return;
 				window.dispatchEvent(new CustomEvent('portfolio:open-project', { detail: { id } }));
 			});
 		});
 	};
 
-	setupTerminalTyper();
-	setupInlineChips();
+	setupHeroTyper();
+	setupOpenProjectTriggers();
 </script>

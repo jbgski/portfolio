@@ -4,22 +4,22 @@ import { PORTFOLIO_PROJECTS } from '../data/projects';
 import ProjectCardVisual from './ProjectCardVisual.astro';
 
 const cardLayouts = [
-	{ tx: '0%', ty: '0%', tz: '24px' },
-	{ tx: '0%', ty: '-8%', tz: '54px' },
-	{ tx: '0%', ty: '6%', tz: '32px' },
-	{ tx: '0%', ty: '-4%', tz: '62px' },
-	{ tx: '0%', ty: '4%', tz: '42px' },
-	{ tx: '0%', ty: '-6%', tz: '20px' },
-	{ tx: '0%', ty: '8%', tz: '50px' },
-	{ tx: '0%', ty: '-2%', tz: '34px' },
+	{ ty: '0%', tz: '24px' },
+	{ ty: '-7%', tz: '54px' },
+	{ ty: '5%', tz: '30px' },
+	{ ty: '-4%', tz: '60px' },
+	{ ty: '4%', tz: '42px' },
+	{ ty: '-6%', tz: '20px' },
+	{ ty: '7%', tz: '50px' },
+	{ ty: '-2%', tz: '34px' },
 ];
 ---
 
 <section id="projects" class="projects-band" aria-labelledby="projects-heading">
 	<div class="projects-band__header">
 		<div>
-			<p class="swiss-kicker">01 // SELECTED WORK (TAP ANY CARD TO FLIP)</p>
-			<h2 id="projects-heading">Floating archive of shipped products &amp; concepts.</h2>
+			<p class="swiss-label">Selected Work · Tap Any Card To Turn Over</p>
+			<h2 id="projects-heading">Shipped products &amp; native Windows experiments.</h2>
 		</div>
 
 		<div class="projects-band__controls" role="group" aria-label="View layout">
@@ -33,7 +33,6 @@ const cardLayouts = [
 	</div>
 
 	<div class="stage-viewport" data-stage-viewport data-mode="3d">
-		<div class="stage-ambient" aria-hidden="true"></div>
 		<div class="stage-plane" data-stage-plane>
 			{
 				PORTFOLIO_PROJECTS.map((project, idx) => {
@@ -44,19 +43,19 @@ const cardLayouts = [
 							class="card-3d"
 							data-card-id={project.id}
 							style={`--card-accent: ${project.accent}; --card-tz: ${layout.tz}; --card-ty: ${layout.ty};`}
-							aria-label={`Open ${project.title} — ${project.category}`}
+							aria-label={`Open ${project.title} case study`}
 						>
 							<span class="card-3d__media">
 								<ProjectCardVisual project={project} size="card" />
 							</span>
 							<span class="card-3d__footer">
 								<span class="card-3d__meta">
-									<span class="card-3d__index">{project.index}</span>
-									<span class="card-3d__period">{project.period}</span>
+									<span>{project.index}</span>
+									<span>{project.period}</span>
 								</span>
 								<span class="card-3d__title-row">
 									<strong class="card-3d__title">{project.title}</strong>
-									<span class="card-3d__flip-badge">Flip ↻</span>
+									<span class="card-3d__arrow" aria-hidden="true">↗</span>
 								</span>
 								<span class="card-3d__sub">{project.category}</span>
 							</span>
@@ -68,18 +67,18 @@ const cardLayouts = [
 	</div>
 </section>
 
-<!-- Full-screen 3D flip-and-expand overlay -->
+<!-- Zero-re-flip WAAPI 3D Turn-Over Overlay -->
 <div class="flip-overlay" data-flip-overlay hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="flip-active-title">
 	<div class="flip-backdrop" data-flip-close></div>
-	<div class="flip-shell" data-flip-shell>
+	<div class="flip-rotor" data-flip-rotor>
 		<div class="flip-face flip-face--front" data-flip-front aria-hidden="true">
 			<div class="flip-front-clone" data-flip-front-clone></div>
 		</div>
 
 		<div class="flip-face flip-face--back" data-flip-back>
 			<div class="flip-topbar">
-				<button type="button" class="swiss-pill swiss-pill--sm" data-flip-close>
-					<span aria-hidden="true">←</span> Flip back to 3D stage
+				<button type="button" class="swiss-pill swiss-pill--sm" data-flip-close data-flip-close-primary>
+					<span aria-hidden="true">←</span> Back to work
 				</button>
 
 				<div class="flip-topbar__nav">
@@ -95,8 +94,8 @@ const cardLayouts = [
 						<article class="case-study" data-case-id={project.id} hidden style={`--case-accent: ${project.accent};`}>
 							<header class="case-hero">
 								<div class="case-hero__meta">
-									<span class="case-index">{project.index} // {project.category}</span>
-									<span class="case-period">{project.period}</span>
+									<span>{project.index} · {project.category}</span>
+									<span>{project.period}</span>
 								</div>
 								<h2 id={project.id === 'paper' ? 'flip-active-title' : undefined} class="case-title" data-case-title>
 									{project.title}
@@ -115,12 +114,12 @@ const cardLayouts = [
 
 							<div class="case-body-grid">
 								<div class="case-visual-col">
-									<div class="case-stage-frame" data-gallery-main-wrap>
+									<div class="case-stage-frame">
 										{project.gallery.length > 0 ? (
-											<div class="case-gallery-views" data-gallery-views>
+											<div class="case-gallery-views">
 												{project.gallery.map((g, gi) => (
 													<figure class:list={['case-gallery-figure', { 'is-active': gi === 0 }]} data-gallery-slide={gi}>
-														<Image src={g.image} alt={g.caption} loading="lazy" quality={90} />
+														<Image src={g.image} alt={g.caption} loading="lazy" quality={92} />
 														<figcaption>{g.caption}</figcaption>
 													</figure>
 												))}
@@ -152,7 +151,7 @@ const cardLayouts = [
 
 								<div class="case-copy-col">
 									<div class="case-role-bar">
-										<span>ROLE</span>
+										<span class="swiss-label">Role</span>
 										<strong>{project.role}</strong>
 									</div>
 
@@ -164,7 +163,7 @@ const cardLayouts = [
 									</div>
 
 									<div class="case-stack-section">
-										<h3>Architecture &amp; Tools</h3>
+										<h3 class="swiss-label">Stack</h3>
 										<div class="case-stack-pills">
 											{project.stack.map((tech) => (
 												<span class="case-stack-pill">{tech}</span>
@@ -172,18 +171,22 @@ const cardLayouts = [
 										</div>
 									</div>
 
-									{project.links.length > 0 && (
-										<div class="case-links-section">
-											<h3>Verified Links &amp; Press</h3>
-											<div class="case-links">
-												{project.links.map((link) => (
-													<a class="swiss-pill" href={link.href} target="_blank" rel="noopener noreferrer">
-														{link.label} <span aria-hidden="true">↗</span>
-													</a>
-												))}
-											</div>
+									<div class="case-links-section">
+										<h3 class="swiss-label">Verified Links &amp; Coverage</h3>
+										<div class="case-links">
+											{project.links.map((link) => (
+												<a class="swiss-pill swiss-pill--sm" href={link.href} target="_blank" rel="noopener noreferrer">
+													{link.label} <span aria-hidden="true">↗</span>
+												</a>
+											))}
+											<a
+												class="swiss-pill swiss-pill--sm swiss-pill--solid"
+												href={`/contact?topic=${encodeURIComponent(project.shortTitle)}`}
+											>
+												Ask about {project.shortTitle} <span aria-hidden="true">→</span>
+											</a>
 										</div>
-									)}
+									</div>
 								</div>
 							</div>
 						</article>
@@ -196,8 +199,8 @@ const cardLayouts = [
 
 <style>
 	.projects-band {
-		margin-top: var(--space-4);
-		padding-top: var(--space-10);
+		margin-top: var(--space-10);
+		padding-top: var(--space-12);
 		border-top: var(--border-width) solid var(--border-strong);
 	}
 
@@ -211,14 +214,14 @@ const cardLayouts = [
 	}
 
 	.projects-band__header h2 {
-		margin-top: var(--space-3);
+		margin-top: var(--space-2);
 		font-size: clamp(1.8rem, 3.6vw, 2.85rem);
 		max-width: 24ch;
 	}
 
 	.projects-band__controls {
 		display: inline-flex;
-		gap: 0.4rem;
+		gap: 0.35rem;
 		padding: 0.25rem;
 		border: var(--border-width) solid var(--border-default);
 		border-radius: var(--radius-round);
@@ -231,44 +234,33 @@ const cardLayouts = [
 		color: var(--surface-base);
 	}
 
-	/* 3D perspective container inspired by reference image */
 	.stage-viewport {
 		position: relative;
 		overflow: hidden;
 		border: var(--border-width) solid var(--border-strong);
 		border-radius: var(--radius-none);
-		background: #1a1019;
+		background: #170f17;
 		background-image:
-			radial-gradient(ellipse 75% 65% at 62% 38%, rgb(138 56 88 / 0.42), transparent 72%),
-			radial-gradient(ellipse 65% 65% at 22% 78%, rgb(25 58 118 / 0.35), transparent 70%),
-			linear-gradient(155deg, #25131f 0%, #14121d 55%, #0d1118 100%);
+			radial-gradient(ellipse 72% 60% at 62% 36%, rgb(134 52 84 / 0.38), transparent 72%),
+			radial-gradient(ellipse 60% 60% at 24% 80%, rgb(24 58 118 / 0.32), transparent 72%),
+			linear-gradient(155deg, #24131f 0%, #14121c 56%, #0c1017 100%);
 		box-shadow: var(--shadow-raised);
-		padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 3.5vw, 3rem);
-		perspective: 1600px;
-	}
-
-	.stage-ambient {
-		position: absolute;
-		inset: 0;
-		pointer-events: none;
-		background-image:
-			linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
-			linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
-		background-size: 48px 48px;
+		padding: clamp(3rem, 6vw, 5.2rem) clamp(1.75rem, 4.5vw, 3.8rem);
+		perspective: 1700px;
 	}
 
 	.stage-viewport[data-mode="3d"] .stage-plane {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: clamp(1.2rem, 2.5vw, 2.2rem);
+		gap: clamp(1.3rem, 2.4vw, 2.1rem);
 		transform-style: preserve-3d;
 		transform:
-			rotateX(calc(34deg + var(--tilt-y, 0deg)))
-			rotateY(calc(-10deg + var(--tilt-x, 0deg)))
-			rotateZ(-16deg)
-			scale(0.96);
+			rotateX(calc(32deg + var(--tilt-y, 0deg)))
+			rotateY(calc(-9deg + var(--tilt-x, 0deg)))
+			rotateZ(-15deg)
+			scale(0.93);
 		transition: transform 420ms var(--ease-swiss);
-		padding-block: clamp(2rem, 5vw, 4rem);
+		padding-block: clamp(1.5rem, 4vw, 3rem);
 	}
 
 	.stage-viewport[data-mode="grid"] .stage-plane {
@@ -288,7 +280,7 @@ const cardLayouts = [
 		flex-direction: column;
 		text-align: left;
 		padding: 0;
-		border: 1px solid rgb(255 255 255 / 0.18);
+		border: 1px solid rgb(255 255 255 / 0.16);
 		border-radius: var(--radius-none);
 		background: var(--surface-base);
 		color: var(--text-primary);
@@ -304,13 +296,14 @@ const cardLayouts = [
 	.stage-viewport[data-mode="grid"] .card-3d {
 		transform: none;
 		box-shadow: var(--shadow-raised);
+		border-color: var(--border-default);
 	}
 
 	.card-3d:hover,
 	.card-3d:focus-visible {
 		border-color: var(--card-accent);
-		box-shadow: 24px 40px 56px rgb(0 0 0 / 0.62), 0 0 0 2px var(--card-accent);
-		transform: translate3d(0, calc(var(--card-ty) - 8px), calc(var(--card-tz) + 38px));
+		box-shadow: 24px 40px 58px rgb(0 0 0 / 0.65), 0 0 0 2px var(--card-accent);
+		transform: translate3d(0, calc(var(--card-ty) - 10px), calc(var(--card-tz) + 42px));
 		z-index: 6;
 	}
 
@@ -331,7 +324,7 @@ const cardLayouts = [
 	.card-3d__footer {
 		position: relative;
 		display: grid;
-		gap: 0.28rem;
+		gap: 0.25rem;
 		padding: 0.85rem 1rem 0.95rem;
 		background: var(--surface-base);
 		overflow: hidden;
@@ -359,10 +352,8 @@ const cardLayouts = [
 	.card-3d:focus-visible .card-3d__footer,
 	.card-3d:hover .card-3d__sub,
 	.card-3d:focus-visible .card-3d__sub,
-	.card-3d:hover .card-3d__period,
-	.card-3d:focus-visible .card-3d__period,
-	.card-3d:hover .card-3d__index,
-	.card-3d:focus-visible .card-3d__index {
+	.card-3d:hover .card-3d__meta,
+	.card-3d:focus-visible .card-3d__meta {
 		color: var(--color-white);
 	}
 
@@ -372,8 +363,9 @@ const cardLayouts = [
 		align-items: center;
 		font-family: var(--font-mono);
 		font-size: 0.68rem;
-		font-weight: 700;
+		font-weight: 600;
 		color: var(--text-muted);
+		transition: color var(--motion-standard);
 	}
 
 	.card-3d__title-row {
@@ -390,23 +382,26 @@ const cardLayouts = [
 		line-height: 1.15;
 	}
 
-	.card-3d__flip-badge {
-		padding: 0.18rem 0.55rem;
-		border-radius: var(--radius-round);
-		border: 1px solid currentColor;
+	.card-3d__arrow {
 		font-family: var(--font-mono);
-		font-size: 0.66rem;
-		font-weight: 700;
-		white-space: nowrap;
-		flex-shrink: 0;
+		font-size: 0.85rem;
+		opacity: 0.65;
+		transition: transform var(--motion-fast), opacity var(--motion-fast);
+	}
+
+	.card-3d:hover .card-3d__arrow,
+	.card-3d:focus-visible .card-3d__arrow {
+		opacity: 1;
+		transform: translate(2px, -2px);
 	}
 
 	.card-3d__sub {
 		font-size: 0.78rem;
 		color: var(--text-secondary);
+		transition: color var(--motion-standard);
 	}
 
-	/* Fullscreen 3D Turn-Over Overlay */
+	/* WAAPI-driven Overlay (NO CSS transitions on transform = NEVER re-flips) */
 	.flip-overlay[hidden] {
 		display: none;
 	}
@@ -421,26 +416,22 @@ const cardLayouts = [
 	.flip-backdrop {
 		position: absolute;
 		inset: 0;
-		background: rgb(10 14 22 / 0.72);
-		backdrop-filter: blur(8px);
+		background: rgb(8 9 12 / 0.76);
+		backdrop-filter: blur(10px);
 		opacity: 0;
-		transition: opacity 360ms ease;
+		transition: opacity 280ms ease;
 	}
 
 	.flip-overlay[data-open="true"] .flip-backdrop {
 		opacity: 1;
 	}
 
-	.flip-shell {
+	.flip-rotor {
 		position: fixed;
+		inset: 0;
 		transform-style: preserve-3d;
-		transition:
-			top var(--motion-flip),
-			left var(--motion-flip),
-			width var(--motion-flip),
-			height var(--motion-flip),
-			transform var(--motion-flip);
-		will-change: transform, top, left, width, height;
+		will-change: transform;
+		pointer-events: auto;
 	}
 
 	.flip-face {
@@ -456,6 +447,7 @@ const cardLayouts = [
 		border: 1px solid var(--border-strong);
 		box-shadow: var(--shadow-dialog);
 		pointer-events: none;
+		transform: rotateY(0deg);
 	}
 
 	.flip-front-clone {
@@ -475,17 +467,14 @@ const cardLayouts = [
 		transform: rotateY(180deg);
 		display: flex;
 		flex-direction: column;
-		border: var(--border-width) solid var(--border-strong);
 		box-shadow: var(--shadow-dialog);
 	}
 
-	/* Once settled, clear 3D layers for crystal-clear typography and scrolling */
-	.flip-overlay[data-settled="true"] .flip-shell {
-		inset: 0 !important;
-		width: 100vw !important;
-		height: 100dvh !important;
+	/* Settled state clears preserve-3d synchronously in the exact final WAAPI frame */
+	.flip-overlay[data-settled="true"] .flip-rotor {
+		transform-style: flat !important;
 		transform: none !important;
-		transform-style: flat;
+		will-change: auto;
 	}
 
 	.flip-overlay[data-settled="true"] .flip-face--front {
@@ -494,7 +483,6 @@ const cardLayouts = [
 
 	.flip-overlay[data-settled="true"] .flip-face--back {
 		transform: none;
-		border: 0;
 	}
 
 	.flip-topbar {
@@ -503,7 +491,7 @@ const cardLayouts = [
 		justify-content: space-between;
 		gap: var(--space-4);
 		padding: var(--space-3) var(--page-gutter);
-		border-bottom: var(--border-width) solid var(--border-strong);
+		border-bottom: var(--border-width) solid var(--border-default);
 		background: var(--surface-base);
 		flex-shrink: 0;
 	}
@@ -511,13 +499,13 @@ const cardLayouts = [
 	.flip-topbar__nav {
 		display: flex;
 		align-items: center;
-		gap: 0.5rem;
+		gap: 0.45rem;
 	}
 
 	.flip-topbar__counter {
 		font-family: var(--font-mono);
-		font-size: 0.78rem;
-		font-weight: 700;
+		font-size: 0.76rem;
+		font-weight: 600;
 		color: var(--text-secondary);
 		margin-right: 0.3rem;
 	}
@@ -528,7 +516,7 @@ const cardLayouts = [
 		width: 2.25rem;
 		height: 2.25rem;
 		border-radius: var(--radius-circle);
-		border: var(--border-width) solid var(--border-strong);
+		border: var(--border-width) solid var(--border-ink);
 		background: var(--surface-base);
 		color: var(--text-primary);
 		font-weight: 700;
@@ -564,7 +552,7 @@ const cardLayouts = [
 		justify-content: space-between;
 		gap: var(--space-3);
 		font-family: var(--font-mono);
-		font-size: 0.78rem;
+		font-size: 0.76rem;
 		font-weight: 700;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
@@ -573,15 +561,15 @@ const cardLayouts = [
 
 	.case-title {
 		margin-top: var(--space-3);
-		font-size: clamp(2.2rem, 5.5vw, 4.4rem);
-		letter-spacing: -0.06em;
+		font-size: clamp(2.2rem, 5.2vw, 4.25rem);
+		letter-spacing: -0.055em;
 	}
 
 	.case-tagline {
 		margin: var(--space-4) 0 0;
-		font-size: clamp(1.1rem, 2vw, 1.45rem);
+		font-size: clamp(1.08rem, 2vw, 1.4rem);
 		color: var(--text-secondary);
-		max-width: 52ch;
+		max-width: 54ch;
 		line-height: 1.45;
 	}
 
@@ -605,7 +593,7 @@ const cardLayouts = [
 	}
 
 	.case-metric strong {
-		font-size: clamp(1.25rem, 2.5vw, 1.8rem);
+		font-size: clamp(1.2rem, 2.4vw, 1.75rem);
 		letter-spacing: -0.04em;
 		color: var(--case-accent);
 	}
@@ -637,6 +625,12 @@ const cardLayouts = [
 
 	.case-gallery-figure.is-active {
 		display: block;
+		animation: slide-fade-in 240ms var(--ease-swiss);
+	}
+
+	@keyframes slide-fade-in {
+		from { opacity: 0; transform: translateY(4px); }
+		to { opacity: 1; transform: translateY(0); }
 	}
 
 	.case-gallery-figure img {
@@ -714,14 +708,6 @@ const cardLayouts = [
 		margin-bottom: var(--space-6);
 	}
 
-	.case-role-bar span {
-		font-family: var(--font-mono);
-		font-size: 0.72rem;
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		color: var(--text-muted);
-	}
-
 	.case-prose {
 		font-family: var(--font-serif);
 		font-size: 1.08rem;
@@ -732,7 +718,7 @@ const cardLayouts = [
 	.case-summary {
 		font-family: var(--font-sans);
 		font-weight: 600;
-		font-size: 1.15rem;
+		font-size: 1.12rem;
 		line-height: 1.5;
 	}
 
@@ -745,11 +731,6 @@ const cardLayouts = [
 
 	.case-stack-section h3,
 	.case-links-section h3 {
-		font-family: var(--font-mono);
-		font-size: 0.74rem;
-		text-transform: uppercase;
-		letter-spacing: 0.1em;
-		color: var(--text-muted);
 		margin-bottom: var(--space-3);
 	}
 
@@ -778,7 +759,7 @@ const cardLayouts = [
 	@media (max-width: 68rem) {
 		.stage-viewport[data-mode="3d"] .stage-plane {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-			transform: rotateX(26deg) rotateY(-6deg) rotateZ(-10deg) scale(0.95);
+			transform: rotateX(24deg) rotateY(-5deg) rotateZ(-9deg) scale(0.94);
 		}
 
 		.case-body-grid {
@@ -817,31 +798,31 @@ const cardLayouts = [
 		const viewport = document.querySelector<HTMLElement>('[data-stage-viewport]');
 		const plane = document.querySelector<HTMLElement>('[data-stage-plane]');
 		const overlay = document.querySelector<HTMLElement>('[data-flip-overlay]');
-		const shell = document.querySelector<HTMLElement>('[data-flip-shell]');
+		const rotor = document.querySelector<HTMLElement>('[data-flip-rotor]');
 		const frontClone = document.querySelector<HTMLElement>('[data-flip-front-clone]');
 		const counterEl = document.querySelector<HTMLElement>('[data-flip-counter]');
 		const scrollEl = document.querySelector<HTMLElement>('[data-flip-scroll]');
-		if (!viewport || !plane || !overlay || !shell || !frontClone || !counterEl || !scrollEl) return;
+		const closePrimaryBtn = document.querySelector<HTMLButtonElement>('[data-flip-close-primary]');
+		if (!viewport || !plane || !overlay || !rotor || !frontClone || !counterEl || !scrollEl) return;
 
 		const cards = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-card-id]'));
 		const cases = Array.from(document.querySelectorAll<HTMLElement>('[data-case-id]'));
-		const order = cards.map((c) => c.dataset.cardId || '');
+		const order = cards.map((c) => c.dataset.cardId || '').filter(Boolean);
 		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 		let activeId: string | null = null;
-		let settleTimer = 0;
-		let closeTimer = 0;
 		let lastTriggerEl: HTMLElement | null = null;
+		let currentAnim: Animation | null = null;
+		let animToken = 0;
 
-		// Subtle 3D parallax tilt over the stage
 		if (!reducedMotion) {
 			viewport.addEventListener('pointermove', (e) => {
 				if (viewport.dataset.mode !== '3d' || window.innerWidth <= 704) return;
 				const rect = viewport.getBoundingClientRect();
 				const nx = (e.clientX - rect.left) / rect.width - 0.5;
 				const ny = (e.clientY - rect.top) / rect.height - 0.5;
-				plane.style.setProperty('--tilt-x', `${(nx * 6).toFixed(2)}deg`);
-				plane.style.setProperty('--tilt-y', `${(-ny * 5).toFixed(2)}deg`);
+				plane.style.setProperty('--tilt-x', `${(nx * 5).toFixed(2)}deg`);
+				plane.style.setProperty('--tilt-y', `${(-ny * 4.5).toFixed(2)}deg`);
 			});
 			viewport.addEventListener('pointerleave', () => {
 				plane.style.setProperty('--tilt-x', '0deg');
@@ -849,7 +830,6 @@ const cardLayouts = [
 			});
 		}
 
-		// Mode switcher (3D vs Flat Grid)
 		document.querySelectorAll<HTMLButtonElement>('[data-view-mode]').forEach((btn) => {
 			btn.addEventListener('click', () => {
 				const mode = btn.dataset.viewMode || '3d';
@@ -862,12 +842,33 @@ const cardLayouts = [
 			});
 		});
 
+		const syncFrontClone = (id: string) => {
+			frontClone.innerHTML = '';
+			const card = cards.find((c) => c.dataset.cardId === id);
+			if (!card) return;
+			const media = card.querySelector('.card-3d__media')?.cloneNode(true);
+			const footer = card.querySelector('.card-3d__footer')?.cloneNode(true);
+			if (media) frontClone.appendChild(media);
+			if (footer) frontClone.appendChild(footer);
+		};
+
+		const resetGallerySlides = (article: HTMLElement) => {
+			const slides = article.querySelectorAll<HTMLElement>('[data-gallery-slide]');
+			const thumbs = article.querySelectorAll<HTMLButtonElement>('[data-thumb-idx]');
+			slides.forEach((s, i) => s.classList.toggle('is-active', i === 0));
+			thumbs.forEach((t, i) => {
+				t.classList.toggle('is-active', i === 0);
+				t.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+			});
+		};
+
 		const showCaseContent = (id: string) => {
 			const idx = order.indexOf(id);
 			counterEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(order.length).padStart(2, '0')}`;
 			cases.forEach((article) => {
 				const isMatch = article.dataset.caseId === id;
 				article.hidden = !isMatch;
+				if (isMatch) resetGallerySlides(article);
 				const h2 = article.querySelector<HTMLElement>('[data-case-title]');
 				if (h2) {
 					if (isMatch) h2.id = 'flip-active-title';
@@ -877,15 +878,36 @@ const cardLayouts = [
 			scrollEl.scrollTop = 0;
 		};
 
+		const cardDeltaFromViewportCenter = (card: HTMLElement) => {
+			const rect = card.getBoundingClientRect();
+			const vw = Math.max(1, window.innerWidth);
+			const vh = Math.max(1, window.innerHeight);
+			const dx = rect.left + rect.width / 2 - vw / 2;
+			const dy = rect.top + rect.height / 2 - vh / 2;
+			const sx = Math.max(0.14, Math.min(1, rect.width / vw));
+			const sy = Math.max(0.14, Math.min(1, rect.height / vh));
+			return { dx, dy, sx, sy };
+		};
+
+		const settleInstant = () => {
+			rotor.style.transformStyle = 'flat';
+			rotor.style.transform = 'none';
+			overlay.dataset.settled = 'true';
+		};
+
 		const openProject = (id: string, sourceCard?: HTMLElement | null, pushHash = true) => {
 			const card = sourceCard ?? cards.find((c) => c.dataset.cardId === id) ?? null;
 			if (!order.includes(id)) return;
 
-			window.clearTimeout(settleTimer);
-			window.clearTimeout(closeTimer);
+			animToken += 1;
+			const myToken = animToken;
+			currentAnim?.cancel();
+			currentAnim = null;
+
 			activeId = id;
 			lastTriggerEl = card;
 			showCaseContent(id);
+			syncFrontClone(id);
 
 			if (pushHash) {
 				const targetHash = `#project/${id}`;
@@ -894,109 +916,110 @@ const cardLayouts = [
 				}
 			}
 
-			// Clone the tapped card appearance onto the front face for the 3D turn-over
-			frontClone.innerHTML = '';
-			if (card) {
-				const media = card.querySelector('.card-3d__media')?.cloneNode(true);
-				const footer = card.querySelector('.card-3d__footer')?.cloneNode(true);
-				if (media) frontClone.appendChild(media);
-				if (footer) frontClone.appendChild(footer);
-			}
-
 			document.documentElement.style.overflow = 'hidden';
 			overlay.hidden = false;
 			overlay.setAttribute('aria-hidden', 'false');
-			overlay.removeAttribute('data-settled');
-			overlay.setAttribute('data-open', 'true');
+			delete overlay.dataset.settled;
+			overlay.dataset.open = 'true';
+			rotor.style.transformStyle = 'preserve-3d';
+			rotor.style.transform = '';
 
 			if (reducedMotion || !card) {
-				shell.style.top = '0px';
-				shell.style.left = '0px';
-				shell.style.width = '100vw';
-				shell.style.height = '100dvh';
-				shell.style.transform = 'rotateY(180deg)';
-				overlay.setAttribute('data-settled', 'true');
+				settleInstant();
+				closePrimaryBtn?.focus({ preventScroll: true });
 				return;
 			}
 
-			const rect = card.getBoundingClientRect();
-			const startW = Math.max(240, rect.width);
-			const startH = Math.max(180, rect.height);
-			shell.style.transition = 'none';
-			shell.style.top = `${rect.top}px`;
-			shell.style.left = `${rect.left}px`;
-			shell.style.width = `${startW}px`;
-			shell.style.height = `${startH}px`;
-			shell.style.transform = 'rotateY(0deg)';
-			shell.getBoundingClientRect();
+			const { dx, dy, sx, sy } = cardDeltaFromViewportCenter(card);
+			const midSx = (sx + 0.9) / 2;
+			const midSy = (sy + 0.9) / 2;
 
-			shell.style.transition = '';
-			requestAnimationFrame(() => {
-				shell.style.top = '0px';
-				shell.style.left = '0px';
-				shell.style.width = `${window.innerWidth}px`;
-				shell.style.height = `${window.innerHeight}px`;
-				shell.style.transform = 'rotateY(180deg)';
-			});
+			currentAnim = rotor.animate(
+				[
+					{ transform: `translate3d(${dx}px, ${dy}px, 0px) scale(${sx}, ${sy}) rotateY(0deg)` },
+					{ transform: `translate3d(${dx * 0.28}px, ${dy * 0.28}px, 80px) scale(${midSx}, ${midSy}) rotateY(90deg)`, offset: 0.48 },
+					{ transform: 'translate3d(0px, 0px, 0px) scale(1, 1) rotateY(180deg)' },
+				],
+				{
+					duration: 580,
+					easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+					fill: 'forwards',
+				},
+			);
 
-			settleTimer = window.setTimeout(() => {
-				if (activeId === id) {
-					overlay.setAttribute('data-settled', 'true');
-				}
-			}, 700);
+			currentAnim.finished
+				.then(() => {
+					if (myToken !== animToken || activeId !== id) return;
+					settleInstant();
+					currentAnim?.cancel();
+					currentAnim = null;
+					closePrimaryBtn?.focus({ preventScroll: true });
+				})
+				.catch(() => {});
 		};
 
 		const closeProject = (updateUrl = true) => {
 			if (!activeId) return;
 			const closingId = activeId;
 			activeId = null;
-			window.clearTimeout(settleTimer);
-			window.clearTimeout(closeTimer);
+
+			animToken += 1;
+			const myToken = animToken;
+			currentAnim?.cancel();
+			currentAnim = null;
 
 			if (updateUrl && window.location.hash.startsWith('#project/')) {
 				history.pushState(null, '', `${window.location.pathname}${window.location.search}`);
 			}
 
 			const card = cards.find((c) => c.dataset.cardId === closingId) ?? lastTriggerEl;
+			syncFrontClone(closingId);
 
-			if (reducedMotion || !card) {
-				overlay.removeAttribute('data-open');
-				overlay.removeAttribute('data-settled');
+			const finishClose = () => {
+				if (myToken !== animToken) return;
+				delete overlay.dataset.open;
+				delete overlay.dataset.settled;
 				overlay.hidden = true;
 				overlay.setAttribute('aria-hidden', 'true');
+				rotor.style.transform = '';
 				document.documentElement.style.overflow = '';
-				card?.focus();
+				card?.focus({ preventScroll: true });
+			};
+
+			if (reducedMotion || !card) {
+				finishClose();
 				return;
 			}
 
-			const rect = card.getBoundingClientRect();
-			overlay.removeAttribute('data-settled');
-			shell.style.transition = 'none';
-			shell.style.top = '0px';
-			shell.style.left = '0px';
-			shell.style.width = `${window.innerWidth}px`;
-			shell.style.height = `${window.innerHeight}px`;
-			shell.style.transform = 'rotateY(180deg)';
-			shell.getBoundingClientRect();
+			// Prepare preserve-3d synchronously from flat back face without transition jump
+			delete overlay.dataset.settled;
+			rotor.style.transformStyle = 'preserve-3d';
+			delete overlay.dataset.open;
 
-			shell.style.transition = '';
-			overlay.removeAttribute('data-open');
-			requestAnimationFrame(() => {
-				shell.style.top = `${rect.top}px`;
-				shell.style.left = `${rect.left}px`;
-				shell.style.width = `${Math.max(240, rect.width)}px`;
-				shell.style.height = `${Math.max(180, rect.height)}px`;
-				shell.style.transform = 'rotateY(0deg)';
-			});
+			const { dx, dy, sx, sy } = cardDeltaFromViewportCenter(card);
+			const midSx = (sx + 0.9) / 2;
+			const midSy = (sy + 0.9) / 2;
 
-			closeTimer = window.setTimeout(() => {
-				if (!activeId) {
-					overlay.hidden = true;
-					overlay.setAttribute('aria-hidden', 'true');
-					document.documentElement.style.overflow = '';
-					card?.focus();
-				}
-			}, 680);
+			currentAnim = rotor.animate(
+				[
+					{ transform: 'translate3d(0px, 0px, 0px) scale(1, 1) rotateY(180deg)' },
+					{ transform: `translate3d(${dx * 0.28}px, ${dy * 0.28}px, 80px) scale(${midSx}, ${midSy}) rotateY(90deg)`, offset: 0.52 },
+					{ transform: `translate3d(${dx}px, ${dy}px, 0px) scale(${sx}, ${sy}) rotateY(0deg)` },
+				],
+				{
+					duration: 500,
+					easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+					fill: 'forwards',
+				},
+			);
+
+			currentAnim.finished
+				.then(() => {
+					currentAnim?.cancel();
+					currentAnim = null;
+					finishClose();
+				})
+				.catch(() => {});
 		};
 
 		cards.forEach((card) => {
@@ -1017,13 +1040,14 @@ const cardLayouts = [
 			const nextId = order[next];
 			activeId = nextId;
 			showCaseContent(nextId);
+			syncFrontClone(nextId);
+			lastTriggerEl = cards.find((c) => c.dataset.cardId === nextId) ?? lastTriggerEl;
 			history.replaceState({ projectId: nextId }, '', `#project/${nextId}`);
 		};
 
 		document.querySelector('[data-flip-prev]')?.addEventListener('click', () => stepProject(-1));
 		document.querySelector('[data-flip-next]')?.addEventListener('click', () => stepProject(1));
 
-		// Gallery thumbnail switching inside each case study
 		cases.forEach((article) => {
 			const slides = article.querySelectorAll<HTMLElement>('[data-gallery-slide]');
 			const thumbs = article.querySelectorAll<HTMLButtonElement>('[data-thumb-idx]');
@@ -1052,7 +1076,7 @@ const cardLayouts = [
 			if (!detail?.id) return;
 			const card = cards.find((c) => c.dataset.cardId === detail.id) ?? null;
 			card?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-			window.setTimeout(() => openProject(detail.id!, card), 240);
+			window.setTimeout(() => openProject(detail.id!, card), 340);
 		});
 
 		const syncFromHash = () => {
