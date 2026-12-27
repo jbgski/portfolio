@@ -22,13 +22,14 @@ const year = new Date().getFullYear();
 				</div>
 				<h2>Let’s build something worth shipping.</h2>
 				<p class="footer-note">
-					Open to thoughtful product roles, native Windows systems work, and conversations with founders &amp; teams.
+					Open to thoughtful product roles, native Windows systems engineering, and conversations with teams &amp; founders.
 				</p>
 			</div>
 
 			<div class="footer-actions">
-				<a class="swiss-pill swiss-pill--solid" href="/contact">
-					Write a message <span aria-hidden="true">→</span>
+				<a class="arrow-runway footer-runway" href="/contact">
+					<span class="arrow-runway__glyph" aria-hidden="true">→</span>
+					<span class="arrow-runway__label">Open interactive composer</span>
 				</a>
 				<button
 					type="button"
@@ -71,10 +72,9 @@ const year = new Date().getFullYear();
 	}
 
 	.footer-main {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: flex-end;
-		justify-content: space-between;
+		display: grid;
+		grid-template-columns: minmax(0, 1.3fr) minmax(16rem, 0.9fr);
+		align-items: end;
 		gap: var(--space-8);
 		padding-block: clamp(2.8rem, 6vw, 4.5rem);
 	}
@@ -110,10 +110,13 @@ const year = new Date().getFullYear();
 	}
 
 	.footer-actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.55rem;
-		align-items: center;
+		display: grid;
+		gap: 0.75rem;
+		justify-items: stretch;
+	}
+
+	.footer-runway {
+		min-height: 3rem;
 	}
 
 	.footer-bottom {
@@ -170,6 +173,12 @@ const year = new Date().getFullYear();
 		background: var(--text-primary);
 		border-color: var(--text-primary);
 		color: var(--surface-base);
+	}
+
+	@media (max-width: 56rem) {
+		.footer-main {
+			grid-template-columns: 1fr;
+		}
 	}
 
 	@media (max-width: 42rem) {

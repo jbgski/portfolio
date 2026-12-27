@@ -3,7 +3,72 @@ import { CONTACT_EMAIL, EXTERNAL_LINKS } from '../consts';
 import refractMark from '../assets/brand/refract-mark.png';
 import devtoysLogo from '../assets/icons/devtoys-logo.svg';
 import jithubLogo from '../assets/icons/jithub-logo.png';
+import obsidianLogo from '../assets/icons/obsidian-logo.svg';
 import obsidianMark from '../assets/icons/obsidian-mark.svg';
+
+const highlightLogos = [
+	{
+		id: 'verge',
+		name: 'The Verge',
+		stat: '“Best File Explorer concept” · Age 12',
+		href: EXTERNAL_LINKS.vergeExplorer,
+		external: true,
+		accent: '#4902F4',
+	},
+	{
+		id: 'windowscentral',
+		name: 'Windows Central',
+		stat: 'Office 3D icons scoop · @jbgski',
+		href: EXTERNAL_LINKS.windowsCentralOffice,
+		external: true,
+		accent: '#0078D4',
+	},
+	{
+		id: 'neowin',
+		name: 'Neowin',
+		stat: '2x features · 1,500+ day-one votes',
+		href: EXTERNAL_LINKS.neowinTaskMgr,
+		external: true,
+		accent: '#1D4ED8',
+	},
+	{
+		id: 'creativebloq',
+		name: 'Creative Bloq',
+		stat: 'Design debate feature · Apr 2025',
+		href: EXTERNAL_LINKS.creativeBloqOffice,
+		external: true,
+		accent: '#E11D48',
+	},
+	{
+		id: 'obsidian',
+		name: 'Obsidian',
+		stat: '2,020,248+ Importer downloads',
+		projectId: 'obsidian-importer',
+		accent: '#6C31E3',
+	},
+	{
+		id: 'devtoys',
+		name: 'DevToys',
+		stat: '32,441+ GitHub stars · Co-designer',
+		projectId: 'devtoys',
+		accent: '#6F44CA',
+	},
+	{
+		id: 'msstore',
+		name: 'Microsoft Store',
+		stat: '6,700+ Paper installs · 4.9★ DevToys',
+		projectId: 'paper',
+		accent: '#0067B8',
+	},
+	{
+		id: 'refract',
+		name: 'Refract',
+		stat: 'Founder · refract.fyi',
+		href: EXTERNAL_LINKS.refractSite,
+		external: true,
+		accent: '#18181b',
+	},
+];
 ---
 
 <section class="hero" aria-labelledby="hero-headline">
@@ -24,61 +89,59 @@ import obsidianMark from '../assets/icons/obsidian-mark.svg';
 			</a>
 		</div>
 
-		<p class="hero__typer" aria-live="off">
-			<span class="hero__typer-ghost" aria-hidden="true">Featured in The Verge, Neowin, Windows Central &amp; Creative Bloq._</span>
-			<span
-				class="hero__typer-live"
-				data-hero-typer
-				data-phrases={JSON.stringify([
-					'Building Scout — native Windows computer use.',
-					'Featured in The Verge, Neowin, Windows Central & Creative Bloq.',
-					'Maintained Obsidian Importer (2.02M+ downloads).',
-					'Founder of Refract — shipped Paper to 6,700+ Store users.',
-				])}
-			>
-				Building Scout — native Windows computer use.<span class="term-cursor" aria-hidden="true">_</span>
-			</span>
-		</p>
+		<div class="hero__status">
+			<span class="hero__live-dot" aria-hidden="true"></span>
+			<p class="hero__typer" aria-live="off">
+				<span
+					class="hero__typer-live"
+					data-hero-typer
+					data-phrases={JSON.stringify([
+						'Building Scout for Windows computer use',
+						'Featured in The Verge, Neowin & Windows Central',
+						'Obsidian Importer — 2,020,248+ downloads',
+						'Founder of Refract — Paper has 6,700+ Store installs',
+					])}
+				>
+					Building Scout for Windows computer use
+				</span>
+				<span class="term-cursor" aria-hidden="true">_</span>
+			</p>
+		</div>
 	</div>
 
 	<h1 id="hero-headline" class="hero__headline">
-		<span class="hero__seg" style="--d: 0">Eighteen,</span>
-		<span class="hero__seg" style="--d: 1">founder of</span>
+		Eighteen, founder of{' '}
 		<a
-			class="apple-inline hero__seg"
+			class="apple-inline"
 			href={EXTERNAL_LINKS.refractSite}
 			target="_blank"
 			rel="noopener noreferrer"
-			style="--d: 2; --tilt: -6deg; --inline-accent: #111827;"
+			style="--tilt: -6deg; --inline-accent: #18181b;"
 			title="The Refract Co. (refract.fyi)"
 		>
 			<span class="squircle squircle--refract" aria-hidden="true">
 				<img src={refractMark.src} alt="" width="28" height="28" />
 			</span>
 			<span class="apple-inline__text">Refract</span>
-		</a><span class="hero__seg" style="--d: 2">,</span>
-		<span class="hero__seg" style="--d: 3">building software</span>
-		<span class="hero__seg" style="--d: 4">
-			<span class="hand-underline">
-				longer than you’d expect
-				<svg class="hand-underline__stroke" viewBox="0 0 280 14" fill="none" aria-hidden="true">
-					<path
-						d="M3 10.5C64 4.2 142 2.8 202 7.2C232 9.4 258 5.8 277 4.2"
-						stroke="var(--accent-primary)"
-						stroke-width="3"
-						stroke-linecap="round"
-					/>
-				</svg>
-			</span>
-		</span>
-		<span class="hero__seg" style="--d: 5">— featured in</span>
-
+		</a>, building software{' '}
+		<span class="hand-underline">
+			longer than you’d expect
+			<svg class="hand-underline__stroke" viewBox="0 0 280 14" fill="none" aria-hidden="true">
+				<path
+					d="M3 10.5C64 4.2 142 2.8 202 7.2C232 9.4 258 5.8 277 4.2"
+					stroke="var(--accent-primary)"
+					stroke-width="3"
+					stroke-linecap="round"
+				/>
+			</svg>
+		</span>{' '}
+		— featured in{' '}
 		<a
-			class="apple-inline hero__seg"
+			class="apple-inline"
 			href={EXTERNAL_LINKS.vergeExplorer}
 			target="_blank"
 			rel="noopener noreferrer"
-			style="--d: 6; --tilt: -6deg; --inline-accent: #4902F4;"
+			style="--tilt: -5.5deg; --inline-accent: #4902F4;"
 			title="The Verge — Best Windows File Explorer design concept"
 		>
 			<span class="squircle squircle--verge" aria-hidden="true">
@@ -88,14 +151,13 @@ import obsidianMark from '../assets/icons/obsidian-mark.svg';
 				</svg>
 			</span>
 			<span class="apple-inline__text">The Verge</span>
-		</a><span class="hero__seg" style="--d: 6">,</span>
-
+		</a>,{' '}
 		<a
-			class="apple-inline hero__seg"
+			class="apple-inline"
 			href={EXTERNAL_LINKS.neowinTaskMgr}
 			target="_blank"
 			rel="noopener noreferrer"
-			style="--d: 7; --tilt: 5deg; --inline-accent: #1d4ed8;"
+			style="--tilt: 5deg; --inline-accent: #1d4ed8;"
 			title="Neowin — File Explorer & Dark Task Manager coverage"
 		>
 			<span class="squircle squircle--neowin" aria-hidden="true">
@@ -104,16 +166,14 @@ import obsidianMark from '../assets/icons/obsidian-mark.svg';
 				</svg>
 			</span>
 			<span class="apple-inline__text">Neowin</span>
-		</a>
-
-		<span class="hero__seg" style="--d: 8">&amp;</span>
-
+		</a>{' '}
+		&amp;{' '}
 		<a
-			class="apple-inline hero__seg"
+			class="apple-inline"
 			href={EXTERNAL_LINKS.windowsCentralOffice}
 			target="_blank"
 			rel="noopener noreferrer"
-			style="--d: 9; --tilt: -4.5deg; --inline-accent: #0078d4;"
+			style="--tilt: -4.5deg; --inline-accent: #0078d4;"
 			title="Windows Central coverage"
 		>
 			<span class="squircle squircle--wc" aria-hidden="true">
@@ -125,15 +185,12 @@ import obsidianMark from '../assets/icons/obsidian-mark.svg';
 				</svg>
 			</span>
 			<span class="apple-inline__text">Windows Central</span>
-		</a><span class="hero__seg" style="--d: 9">,</span>
-
-		<span class="hero__seg" style="--d: 10">shipping</span>
-
+		</a>, shipping{' '}
 		<button
 			type="button"
-			class="apple-inline hero__seg"
+			class="apple-inline"
 			data-open-project="paper"
-			style="--d: 11; --tilt: 5deg; --inline-accent: #795b0f;"
+			style="--tilt: 5deg; --inline-accent: #795b0f;"
 			title="Open Paper (6,700+ Microsoft Store acquisitions)"
 		>
 			<span class="squircle squircle--paper" aria-hidden="true">
@@ -146,60 +203,49 @@ import obsidianMark from '../assets/icons/obsidian-mark.svg';
 				</svg>
 			</span>
 			<span class="apple-inline__text">Paper</span>
-		</button><span class="hero__seg" style="--d: 11">,</span>
-
-		<span class="hero__seg" style="--d: 12">shaping</span>
-
+		</button>, shaping{' '}
 		<button
 			type="button"
-			class="apple-inline hero__seg"
+			class="apple-inline"
 			data-open-project="devtoys"
-			style="--d: 13; --tilt: -5.5deg; --inline-accent: #6f44ca;"
+			style="--tilt: -5.5deg; --inline-accent: #6f44ca;"
 			title="Open DevToys (32,441+ GitHub stars)"
 		>
 			<span class="squircle squircle--devtoys" aria-hidden="true">
 				<img src={devtoysLogo.src} alt="" width="28" height="28" />
 			</span>
 			<span class="apple-inline__text">DevToys</span>
-		</button>
-
-		<span class="hero__seg" style="--d: 14">&amp;</span>
-
+		</button>{' '}
+		&amp;{' '}
 		<button
 			type="button"
-			class="apple-inline hero__seg"
+			class="apple-inline"
 			data-open-project="jithub"
-			style="--d: 15; --tilt: 4.5deg; --inline-accent: #4f46e5;"
+			style="--tilt: 4.5deg; --inline-accent: #4f46e5;"
 			title="Open JitHub case study"
 		>
 			<span class="squircle squircle--jithub" aria-hidden="true">
 				<img src={jithubLogo.src} alt="" width="28" height="28" />
 			</span>
 			<span class="apple-inline__text">JitHub</span>
-		</button><span class="hero__seg" style="--d: 15">,</span>
-
-		<span class="hero__seg" style="--d: 16">maintaining</span>
-
+		</button>, maintaining{' '}
 		<button
 			type="button"
-			class="apple-inline hero__seg"
+			class="apple-inline"
 			data-open-project="obsidian-importer"
-			style="--d: 17; --tilt: -4deg; --inline-accent: #6c31e3;"
+			style="--tilt: -4deg; --inline-accent: #6c31e3;"
 			title="Open Obsidian Importer (2.02M+ downloads)"
 		>
 			<span class="squircle squircle--obsidian" aria-hidden="true">
 				<img src={obsidianMark.src} alt="" width="26" height="26" />
 			</span>
 			<span class="apple-inline__text">Obsidian Importer</span>
-		</button><span class="hero__seg" style="--d: 17">,</span>
-
-		<span class="hero__seg" style="--d: 18">and building</span>
-
+		</button>, and building{' '}
 		<button
 			type="button"
-			class="apple-inline hero__seg"
+			class="apple-inline"
 			data-open-project="scout"
-			style="--d: 19; --tilt: 5deg; --inline-accent: #0055ff;"
+			style="--tilt: 5deg; --inline-accent: #0055ff;"
 			title="Open Scout case study"
 		>
 			<span class="squircle squircle--scout" aria-hidden="true">
@@ -208,32 +254,30 @@ import obsidianMark from '../assets/icons/obsidian-mark.svg';
 				</svg>
 			</span>
 			<span class="apple-inline__text">Scout</span>
-		</button><span class="hero__seg" style="--d: 19">.</span>
+		</button>.
 	</h1>
 
 	<div class="hero__about">
 		<div class="hero__story">
 			<p class="hero__story-lead">
-				I’m <span class="hand-mark">Jakub</span> — an 18-year-old builder from Poland and founder of
+				I’m <span class="hand-mark">Jakub</span> — an 18-year-old builder from Poland and founder of{' '}
 				<a href={EXTERNAL_LINKS.refractSite} target="_blank" rel="noopener noreferrer">Refract</a>.
-				I care deeply about software that feels immediate in the hand: typography, tactile motion,
-				and respecting the operating system underneath.
+				I care about how software feels in the hand: calm typography, fast cold starts, and respecting the operating system underneath.
 			</p>
 			<p class="hero__story-body">
-				My Windows concepts (shared online as <strong>@Alur2020</strong> / <strong>@AlurDesign</strong>,
-				and today under <strong>@jbgsky</strong> &amp; <strong>@p3rid0t</strong>) first landed in
-				international press when I was twelve. Since then I’ve gone deep into <strong>UWP, XAML/WinUI 3,
-				Windows App SDK, Win32, WinRT, C++/WinRT, MSIX containerisation, and Microsoft Store shipping</strong>,
-				alongside SwiftUI experiments and leading a small Godot team during a spring internship in Portugal.
+				At twelve I shared Windows UX redesigns online as <strong>@Alur2020</strong> &amp; <strong>@AlurDesign</strong> and woke up to
+				headlines in The Verge and Neowin. Today I work across <strong>UWP, XAML/WinUI 3, Windows App SDK, Win32, WinRT,
+				C++/WinRT, MSIX packaging, and TypeScript</strong> (shipping as <strong>@p3rid0t</strong> &amp; <strong>@jbgsky</strong>),
+				build SwiftUI experiments, and recently led a small Godot team during a spring internship in Portugal.
 			</p>
 		</div>
 
 		<div class="hero__actions">
-			<a class="swiss-pill swiss-pill--solid" href="#press">
-				Press coverage <span aria-hidden="true">↓</span>
+			<a class="swiss-pill swiss-pill--solid" href="#projects">
+				View 3D work <span aria-hidden="true">↓</span>
 			</a>
-			<a class="swiss-pill" href="#projects">
-				3D project stage <span aria-hidden="true">↓</span>
+			<a class="swiss-pill" href="#press">
+				Read press <span aria-hidden="true">↓</span>
 			</a>
 			<a class="swiss-pill" href="/contact">
 				Write a note <span aria-hidden="true">→</span>
@@ -241,6 +285,111 @@ import obsidianMark from '../assets/icons/obsidian-mark.svg';
 			<a class="swiss-pill" href={`mailto:${CONTACT_EMAIL}`}>
 				{CONTACT_EMAIL}
 			</a>
+		</div>
+	</div>
+
+	<!-- Restored 8-Tile Professional Highlight Logo Grid with Swiss Brand Color Wipe -->
+	<div class="highlight-wall" aria-label="Featured outlets and products">
+		<div class="highlight-wall__head">
+			<p class="swiss-label">Recognized By &amp; Shipped Across</p>
+			<span class="swiss-label">Hover any mark</span>
+		</div>
+
+		<div class="highlight-grid">
+			{
+				highlightLogos.map((item) => {
+					const inner = (
+						<>
+							<span class="highlight-cell__logo">
+								{item.id === 'verge' && (
+									<svg class="logo-svg logo-svg--verge" viewBox="0 0 512 115" fill="none" aria-label="The Verge">
+										<path d="m 384.32567,29.253807 -0.50203,15.079058 c -17.60747,-1.206856 -22.63771,3.318025 -22.63771,18.094539 v 1.9067 H 346.09524 V 30.158118 h 15.09069 v 9.751269 c 4.52821,-7.940984 10.66556,-11.559892 23.13974,-10.65558 z M 25.152821,90.575756 H 40.243516 V 32.267624 H 25.152821 v 58.30647 z m 74.75197,-61.220547 c -10.564151,0 -17.002382,4.724362 -20.423472,9.950749 V 7.1380751 H 0 V 21.21142 h 65.396338 v 43.122684 h 14.385864 c 0,-12.364462 7.144724,-21.106693 15.896929,-21.106693 7.547009,0 10.966439,3.718648 10.966439,17.088825 v 30.25952 h 15.09069 V 54.888705 c 0,-17.088824 -8.7522,-25.533496 -21.831469,-25.533496 z M 159.26352,79.01254 c -9.15449,0 -15.09069,-5.528933 -16.09641,-14.676773 h -14.18638 c 1.408,16.084772 11.97215,27.445183 30.18305,27.445183 14.08498,0 22.03262,-6.333504 26.15854,-15.88363 l -12.77839,-5.630335 c -1.91169,5.730076 -5.43252,8.745555 -13.28041,8.745555 z m -0.60343,-49.35811 a 31.960091,31.960091 0 0 0 -15.49298,3.618907 l 7.2428,10.253295 c 2.71626,-1.406337 5.63533,-2.111168 8.75387,-2.011428 8.45132,0 12.77672,5.530595 13.38015,12.766748 h -14.58867 v 10.053815 h 28.77506 c 0.20114,-1.50774 0.30254,-2.91574 0.30254,-4.421817 0.0997,-21.916251 -14.38753,-30.25952 -28.37277,-30.25952 z m 149.4042,49.35811 c -9.15449,0 -15.09069,-5.528933 -16.09641,-14.676773 H 277.7815 c 1.408,16.084772 11.97215,27.445183 30.18305,27.445183 14.08498,0 22.03262,-6.333504 26.15854,-15.88363 L 321.3447,70.266985 c -2.01142,5.730076 -5.53225,8.745555 -13.28041,8.745555 z m -0.50202,-49.35811 a 31.960091,31.960091 0 0 0 -15.49465,3.618907 l 7.24447,10.253295 c 2.71626,-1.406337 5.63366,-2.111168 8.7522,-2.011428 8.45132,0 12.77839,5.530595 13.38182,12.766748 h -14.58867 v 10.053815 h 28.77505 c 0.20114,-1.50774 0.30088,-2.91574 0.30088,-4.421817 0.10141,-21.916251 -14.38752,-30.25952 -28.3711,-30.25952 z M 484.4316,79.01254 c -9.15449,0 -15.0907,-5.528933 -16.09641,-14.676773 h -14.18638 c 1.408,16.084772 11.97215,27.445183 30.18305,27.445183 14.08498,0 22.03261,-6.333504 26.15853,-15.88363 l -12.77838,-5.630335 c -2.01143,5.730076 -5.53226,8.745555 -13.28041,8.745555 z m -0.80457,-49.35811 a 31.958429,31.958429 0 0 0 -15.49298,3.618907 l 7.2428,10.253295 c 2.71792,-1.406337 5.63532,-2.111168 8.75387,-2.011428 8.45132,0 12.77672,5.530595 13.38015,12.766748 h -14.58701 v 10.053815 h 28.77339 c 0.20114,-1.50774 0.30255,-2.91574 0.30255,-4.421817 0.0997,-21.916251 -14.38753,-30.25952 -28.37277,-30.25952 z M 194.77935,0 221.92199,64.334104 h 16.50036 L 217.71794,13.169034 H 244.4799 V 0.10140256 L 194.77935,0.00166234 Z M 275.26638,0.09974022 244.17736,78.81306 239.54941,90.575756 h 15.79553 L 292.67105,0.10140256 H 275.26638 Z M 414.00669,89.167757 c 6.43823,0 11.77101,-1.810285 15.49298,-4.925505 l -6.03594,-9.550126 c -1.91169,0.804571 -4.02452,1.105454 -6.13735,1.105454 -8.25018,0 -12.97953,-4.925504 -14.58867,-11.460151 H 387.9479 c 2.01309,13.973605 12.07355,24.830328 26.05879,24.830328 z M 432.61822,38.60279 c -3.41943,-5.42753 -10.36301,-9.348983 -20.02119,-9.348983 -9.45703,-0.09974 -18.20924,5.026907 -22.83719,13.370176 l 12.57558,8.042386 c 2.31398,-4.825764 6.84218,-8.042386 13.7841,-8.042386 9.85932,0 16.4987,7.640101 16.4987,16.686539 0,1.710545 -0.20115,3.419427 -0.70317,5.026907 h 15.79552 V 30.25952 h -15.09235 z m -14.58701,64.23603 c -9.75958,0 -13.38181,-4.724366 -14.08664,-10.253298 H 389.5587 c 0.30088,10.555838 7.34421,22.115728 28.77339,22.115728 14.48727,0 23.94431,-7.23781 27.86908,-18.094535 l -13.58295,-4.724362 c -1.91169,7.036673 -7.14306,10.956467 -14.58701,10.956467 z" fill="currentColor" />
+									</svg>
+								)}
+								{item.id === 'windowscentral' && (
+									<span class="logo-lockup">
+										<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+											<rect x="2" y="2" width="9" height="9" fill="currentColor" />
+											<rect x="13" y="2" width="9" height="9" fill="currentColor" opacity="0.65" />
+											<rect x="2" y="13" width="9" height="9" fill="currentColor" opacity="0.65" />
+											<rect x="13" y="13" width="9" height="9" fill="currentColor" />
+										</svg>
+										<span>Windows Central</span>
+									</span>
+								)}
+								{item.id === 'neowin' && (
+									<span class="logo-lockup">
+										<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+											<path d="M3 19V5H7.6L16.4 15.2V5H21V19H16.4L7.6 8.8V19H3Z" fill="currentColor" />
+										</svg>
+										<span>Neowin</span>
+									</span>
+								)}
+								{item.id === 'creativebloq' && (
+									<span class="logo-lockup logo-lockup--editorial">
+										<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+											<path d="M4 4H20V8.2H8.5V15.8H20V20H4V4Z" fill="currentColor" />
+											<rect x="13.5" y="10" width="6.5" height="4" fill="currentColor" />
+										</svg>
+										<span>CREATIVE BLOQ</span>
+									</span>
+								)}
+								{item.id === 'obsidian' && (
+									<img class="logo-obsidian-wordmark" src={obsidianLogo.src} alt="Obsidian" width="128" height="22" />
+								)}
+								{item.id === 'devtoys' && (
+									<span class="logo-lockup">
+										<img src={devtoysLogo.src} alt="" width="24" height="24" />
+										<span>DevToys</span>
+									</span>
+								)}
+								{item.id === 'msstore' && (
+									<span class="logo-lockup">
+										<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+											<path d="M8 6V5C8 3.3 9.3 2 11 2H13C14.7 2 16 3.3 16 5V6H20.5C21.3 6 22 6.7 22 7.5V20.5C22 21.3 21.3 22 20.5 22H3.5C2.7 22 2 21.3 2 20.5V7.5C2 6.7 2.7 6 3.5 6H8ZM10 6H14V5C14 4.4 13.6 4 13 4H11C10.4 4 10 4.4 10 5V6ZM7.5 10.2V13.6H11.4V10.2H7.5ZM12.6 10.2V13.6H16.5V10.2H12.6ZM7.5 14.8V18.2H11.4V14.8H7.5ZM12.6 14.8V18.2H16.5V14.8H12.6Z" fill="currentColor" />
+										</svg>
+										<span>Microsoft Store</span>
+									</span>
+								)}
+								{item.id === 'refract' && (
+									<span class="logo-lockup">
+										<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+											<path d="M12 3L21 20H3L12 3ZM12 9.4L8.2 16.8H15.8L12 9.4Z" fill="currentColor" />
+										</svg>
+										<span>The Refract Co.</span>
+									</span>
+								)}
+							</span>
+
+							<span class="highlight-cell__bottom">
+								<span class="highlight-cell__stat">{item.stat}</span>
+								<span class="highlight-cell__arrow" aria-hidden="true">{item.external ? '↗' : '↻'}</span>
+							</span>
+						</>
+					);
+
+					return item.projectId ? (
+						<button
+							type="button"
+							class="highlight-cell"
+							data-open-project={item.projectId}
+							style={`--cell-accent: ${item.accent};`}
+						>
+							{inner}
+						</button>
+					) : (
+						<a
+							class="highlight-cell"
+							href={item.href}
+							target="_blank"
+							rel="noopener noreferrer"
+							style={`--cell-accent: ${item.accent};`}
+						>
+							{inner}
+						</a>
+					);
+				})
+			}
 		</div>
 	</div>
 
@@ -258,7 +407,7 @@ import obsidianMark from '../assets/icons/obsidian-mark.svg';
 		<div class="impact-cell">
 			<dt>Paper (Refract)</dt>
 			<dd class="impact-num">6,700+</dd>
-			<dd class="impact-sub">Microsoft Store acquisitions · 4k+ files opened recently · C# + RNW</dd>
+			<dd class="impact-sub">Microsoft Store acquisitions · 4k+ files opened · C# + RNW</dd>
 		</div>
 		<div class="impact-cell">
 			<dt>Global Press</dt>
@@ -271,7 +420,7 @@ import obsidianMark from '../assets/icons/obsidian-mark.svg';
 <style>
 	.hero {
 		padding-top: var(--space-3);
-		padding-bottom: var(--space-8);
+		padding-bottom: var(--space-10);
 	}
 
 	.hero__topbar {
@@ -279,7 +428,7 @@ import obsidianMark from '../assets/icons/obsidian-mark.svg';
 		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
-		gap: var(--space-3);
+		gap: var(--space-4);
 		padding-bottom: var(--space-5);
 		border-bottom: var(--border-width) solid var(--border-default);
 		margin-bottom: clamp(1.8rem, 4.2vw, 3.2rem);
@@ -302,7 +451,7 @@ import obsidianMark from '../assets/icons/obsidian-mark.svg';
 	.hero__founder-badge {
 		display: inline-flex;
 		align-items: center;
-		padding: 0.2rem 0.6rem;
+		padding: 0.22rem 0.65rem;
 		border-radius: var(--radius-round);
 		border: var(--border-width) solid var(--border-strong);
 		background: var(--surface-base);
@@ -320,50 +469,48 @@ import obsidianMark from '../assets/icons/obsidian-mark.svg';
 		color: var(--surface-base);
 	}
 
+	.hero__status {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+		min-width: 0;
+	}
+
+	.hero__live-dot {
+		width: 0.48rem;
+		height: 0.48rem;
+		border-radius: 50%;
+		background: #22c55e;
+		box-shadow: 0 0 0 3px rgb(34 197 94 / 0.2);
+		flex-shrink: 0;
+	}
+
 	.hero__typer {
-		position: relative;
 		margin: 0;
 		font-family: var(--font-mono);
-		font-size: 0.79rem;
+		font-size: 0.8rem;
 		line-height: 1.4;
-		color: var(--text-secondary);
-		max-width: 100%;
-	}
-
-	.hero__typer-ghost {
-		visibility: hidden;
-		user-select: none;
-		display: inline-block;
-	}
-
-	.hero__typer-live {
-		position: absolute;
-		inset: 0;
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
 		color: var(--text-primary);
+		display: inline-flex;
+		align-items: center;
+		min-height: 1.4em;
 	}
 
 	.hero__headline {
-		font-size: clamp(2.05rem, 4.6vw, 4.2rem);
-		line-height: 1.18;
-		letter-spacing: -0.052em;
-		max-width: 28.5ch;
+		font-size: clamp(2.05rem, 4.55vw, 4.15rem);
+		line-height: 1.2;
+		letter-spacing: -0.04em;
+		word-spacing: 0.04em;
+		max-width: 27ch;
 		font-weight: 700;
 		text-wrap: normal;
+		animation: hero-headline-in 560ms var(--ease-swiss) both;
 	}
 
-	.hero__seg {
-		display: inline-block;
-		animation: hero-seg-in 640ms var(--ease-swiss) both;
-		animation-delay: calc(var(--d, 0) * 34ms);
-	}
-
-	@keyframes hero-seg-in {
+	@keyframes hero-headline-in {
 		from {
 			opacity: 0;
-			transform: translateY(14px);
+			transform: translateY(12px);
 		}
 		to {
 			opacity: 1;
@@ -371,17 +518,23 @@ import obsidianMark from '../assets/icons/obsidian-mark.svg';
 		}
 	}
 
-	/* Rotated Apple-style tappable squircles inline */
+	.hand-underline__stroke {
+		bottom: -0.08em;
+		height: 0.2em;
+	}
+
+	/* Rotated Apple-style tappable squircles cleanly integrated with normal text spacing */
 	.apple-inline {
 		--tilt: -5deg;
 		--inline-accent: var(--accent-primary);
 		position: relative;
 		display: inline-flex;
 		align-items: center;
-		gap: 0.24em;
-		padding: 0;
-		margin: 0 0.04em;
+		gap: 0.22em;
+		padding: 0.04em 0.14em 0.04em 0.06em;
+		margin: 0 0.06em;
 		border: 0;
+		border-radius: 0.2em;
 		background: transparent;
 		color: var(--text-primary);
 		font: inherit;
@@ -391,20 +544,15 @@ import obsidianMark from '../assets/icons/obsidian-mark.svg';
 		text-decoration: none;
 		vertical-align: baseline;
 		cursor: pointer;
-	}
-
-	.apple-inline__text {
-		position: relative;
-		padding-inline: 0.05em;
-		border-bottom: 2px solid color-mix(in srgb, var(--inline-accent) 44%, transparent);
-		transition: color var(--motion-fast), border-color var(--motion-fast);
+		overflow: hidden;
 		isolation: isolate;
+		transition: color 220ms var(--ease-swiss);
 	}
 
-	.apple-inline__text::before {
+	.apple-inline::before {
 		content: "";
 		position: absolute;
-		inset: 0.06em -0.08em -0.04em;
+		inset: 0;
 		z-index: -1;
 		background: var(--inline-accent);
 		transform: scaleY(0);
@@ -412,24 +560,23 @@ import obsidianMark from '../assets/icons/obsidian-mark.svg';
 		transition: transform 240ms var(--ease-swiss);
 	}
 
-	.apple-inline:hover .apple-inline__text,
-	.apple-inline:focus-visible .apple-inline__text {
-		color: var(--color-white);
-		border-bottom-color: transparent;
+	.apple-inline:hover,
+	.apple-inline:focus-visible {
+		color: #ffffff;
 	}
 
-	.apple-inline:hover .apple-inline__text::before,
-	.apple-inline:focus-visible .apple-inline__text::before {
+	.apple-inline:hover::before,
+	.apple-inline:focus-visible::before {
 		transform: scaleY(1);
 	}
 
 	.squircle {
 		position: relative;
-		top: -0.05em;
+		top: -0.04em;
 		display: inline-grid;
 		place-items: center;
-		width: 0.88em;
-		height: 0.88em;
+		width: 0.86em;
+		height: 0.86em;
 		flex-shrink: 0;
 		border-radius: var(--radius-squircle);
 		overflow: hidden;
@@ -438,12 +585,11 @@ import obsidianMark from '../assets/icons/obsidian-mark.svg';
 		box-shadow:
 			var(--shadow-icon),
 			inset 0 1px 0 rgb(255 255 255 / 0.45);
-		border: 1px solid rgb(10 11 13 / 0.16);
+		border: 1px solid rgb(10 11 13 / 0.18);
 		transform: rotate(var(--tilt));
 		transition:
 			transform 360ms var(--ease-spring),
 			box-shadow 260ms var(--ease-swiss);
-		vertical-align: middle;
 	}
 
 	.squircle img,
@@ -455,9 +601,9 @@ import obsidianMark from '../assets/icons/obsidian-mark.svg';
 
 	.apple-inline:hover .squircle,
 	.apple-inline:focus-visible .squircle {
-		transform: rotate(0deg) scale(1.14) translateY(-3px);
+		transform: rotate(0deg) scale(1.12) translateY(-2px);
 		box-shadow:
-			0 14px 26px rgb(0 0 0 / 0.25),
+			0 12px 24px rgb(0 0 0 / 0.25),
 			inset 0 1px 0 rgb(255 255 255 / 0.55);
 	}
 
@@ -467,7 +613,7 @@ import obsidianMark from '../assets/icons/obsidian-mark.svg';
 
 	.squircle--refract {
 		background: #14191f;
-		border-color: rgb(255 255 255 / 0.2);
+		border-color: rgb(255 255 255 / 0.22);
 		padding: 0.04em;
 	}
 
@@ -556,11 +702,170 @@ import obsidianMark from '../assets/icons/obsidian-mark.svg';
 		justify-content: flex-end;
 	}
 
+	/* Restored Highlight Logo Grid with Swiss Color Wipe */
+	.highlight-wall {
+		margin-top: clamp(2.2rem, 4.8vw, 3.5rem);
+	}
+
+	.highlight-wall__head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-3);
+		margin-bottom: var(--space-3);
+	}
+
+	.highlight-grid {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		border: var(--border-width) solid var(--border-strong);
+		background: var(--surface-base);
+		box-shadow: var(--shadow-clean);
+	}
+
+	.highlight-cell {
+		--cell-accent: var(--accent-primary);
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: var(--space-5);
+		padding: var(--space-5);
+		border: 0;
+		border-right: var(--border-width) solid var(--border-default);
+		border-bottom: var(--border-width) solid var(--border-default);
+		background: transparent;
+		color: var(--text-primary);
+		text-align: left;
+		text-decoration: none;
+		overflow: hidden;
+		isolation: isolate;
+		transition: color var(--motion-standard);
+	}
+
+	.highlight-cell:nth-child(4n) {
+		border-right: 0;
+	}
+
+	.highlight-cell:nth-child(n + 5) {
+		border-bottom: 0;
+	}
+
+	.highlight-cell::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: var(--cell-accent);
+		transform: scaleX(0);
+		transform-origin: right center;
+		transition: transform var(--motion-standard);
+	}
+
+	.highlight-cell:hover,
+	.highlight-cell:focus-visible {
+		color: #ffffff;
+	}
+
+	.highlight-cell:hover::before,
+	.highlight-cell:focus-visible::before {
+		transform: scaleX(1);
+		transform-origin: left center;
+	}
+
+	.highlight-cell__logo {
+		display: inline-flex;
+		align-items: center;
+		min-height: 1.8rem;
+	}
+
+	.logo-svg--verge {
+		width: 6.4rem;
+		height: auto;
+	}
+
+	.logo-lockup {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-weight: 700;
+		font-size: 0.98rem;
+		letter-spacing: -0.025em;
+	}
+
+	.logo-lockup svg,
+	.logo-lockup img {
+		width: 1.35rem;
+		height: 1.35rem;
+		object-fit: contain;
+		flex-shrink: 0;
+	}
+
+	.logo-lockup--editorial span {
+		font-size: 0.84rem;
+		letter-spacing: 0.04em;
+	}
+
+	/* Obsidian official wordmark uses white glyphs; invert neatly in light mode and keep white on hover */
+	:global(:root:not([data-theme="dark"])) .logo-obsidian-wordmark {
+		filter: invert(1);
+	}
+
+	.highlight-cell:hover .logo-obsidian-wordmark,
+	.highlight-cell:focus-visible .logo-obsidian-wordmark {
+		filter: none;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:global(:root:not([data-theme="light"])) .logo-obsidian-wordmark {
+			filter: none;
+		}
+	}
+
+	.logo-obsidian-wordmark {
+		width: 7rem;
+		height: auto;
+		transition: filter var(--motion-standard);
+	}
+
+	.highlight-cell__bottom {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+	}
+
+	.highlight-cell__stat {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		line-height: 1.35;
+		color: var(--text-muted);
+		transition: color var(--motion-standard);
+	}
+
+	.highlight-cell__arrow {
+		font-family: var(--font-mono);
+		font-size: 0.85rem;
+		opacity: 0.55;
+		transition: transform var(--motion-fast), opacity var(--motion-fast);
+	}
+
+	.highlight-cell:hover .highlight-cell__stat,
+	.highlight-cell:focus-visible .highlight-cell__stat {
+		color: rgb(255 255 255 / 0.88);
+	}
+
+	.highlight-cell:hover .highlight-cell__arrow,
+	.highlight-cell:focus-visible .highlight-cell__arrow {
+		opacity: 1;
+		transform: translate(2px, -2px);
+	}
+
 	/* Verified Numbers Monolith */
 	.impact-grid {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
-		margin: clamp(2rem, 4.5vw, 3.25rem) 0 0;
+		margin: var(--space-5) 0 0;
 		border: var(--border-width) solid var(--border-strong);
 		background: var(--surface-base);
 		box-shadow: var(--shadow-clean);
@@ -569,7 +874,7 @@ import obsidianMark from '../assets/icons/obsidian-mark.svg';
 	.impact-cell {
 		display: grid;
 		gap: 0.35rem;
-		padding: var(--space-5) var(--space-5);
+		padding: var(--space-5);
 		border-right: var(--border-width) solid var(--border-default);
 		align-content: start;
 	}
@@ -614,12 +919,27 @@ import obsidianMark from '../assets/icons/obsidian-mark.svg';
 			justify-content: flex-start;
 		}
 
+		.highlight-grid,
 		.impact-grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 
-		.impact-cell:nth-child(even) {
+		.highlight-cell:nth-child(4n),
+		.impact-cell:nth-child(4n) {
+			border-right: var(--border-width) solid var(--border-default);
+		}
+
+		.highlight-cell:nth-child(2n),
+		.impact-cell:nth-child(2n) {
 			border-right: 0;
+		}
+
+		.highlight-cell:nth-child(n + 5) {
+			border-bottom: var(--border-width) solid var(--border-default);
+		}
+
+		.highlight-cell:nth-last-child(-n + 2) {
+			border-bottom: 0;
 		}
 
 		.impact-cell:nth-child(-n + 2) {
@@ -629,30 +949,24 @@ import obsidianMark from '../assets/icons/obsidian-mark.svg';
 
 	@media (max-width: 38rem) {
 		.hero__headline {
-			font-size: clamp(1.72rem, 7.1vw, 2.32rem);
-			line-height: 1.24;
+			font-size: clamp(1.75rem, 7vw, 2.35rem);
+			line-height: 1.25;
 		}
 
-		.hero__typer-ghost {
-			display: none;
-		}
-
-		.hero__typer-live {
-			position: static;
-			white-space: normal;
-		}
-
+		.highlight-grid,
 		.impact-grid {
 			grid-template-columns: 1fr;
 		}
 
+		.highlight-cell,
 		.impact-cell {
-			border-right: 0;
-			border-bottom: var(--border-width) solid var(--border-default);
+			border-right: 0 !important;
+			border-bottom: var(--border-width) solid var(--border-default) !important;
 		}
 
+		.highlight-cell:last-child,
 		.impact-cell:last-child {
-			border-bottom: 0;
+			border-bottom: 0 !important;
 		}
 	}
 </style>
@@ -673,45 +987,37 @@ import obsidianMark from '../assets/icons/obsidian-mark.svg';
 		}
 		if (phrases.length === 0) return;
 
-		const textNode = document.createTextNode(phrases[0]);
-		const cursorEl = document.createElement('span');
-		cursorEl.className = 'term-cursor';
-		cursorEl.setAttribute('aria-hidden', 'true');
-		cursorEl.textContent = '_';
-
-		el.replaceChildren(textNode, cursorEl);
-
 		let phraseIdx = 0;
 		let charIdx = phrases[0].length;
 		let deleting = true;
 
-		const step = () => {
+		const tick = () => {
 			if (!el.isConnected) return;
 			const target = phrases[phraseIdx];
 
 			if (deleting) {
 				charIdx = Math.max(0, charIdx - 1);
-				textNode.textContent = target.slice(0, charIdx);
+				el.textContent = target.slice(0, charIdx);
 				if (charIdx === 0) {
 					deleting = false;
 					phraseIdx = (phraseIdx + 1) % phrases.length;
-					window.setTimeout(step, 260);
+					window.setTimeout(tick, 70);
 					return;
 				}
-				window.setTimeout(step, 17);
+				window.setTimeout(tick, 14);
 			} else {
 				charIdx = Math.min(target.length, charIdx + 1);
-				textNode.textContent = target.slice(0, charIdx);
+				el.textContent = target.slice(0, charIdx);
 				if (charIdx === target.length) {
 					deleting = true;
-					window.setTimeout(step, 2500);
+					window.setTimeout(tick, 2800);
 					return;
 				}
-				window.setTimeout(step, 32);
+				window.setTimeout(tick, 28);
 			}
 		};
 
-		window.setTimeout(step, 2100);
+		window.setTimeout(tick, 2400);
 	};
 
 	const setupOpenProjectTriggers = () => {

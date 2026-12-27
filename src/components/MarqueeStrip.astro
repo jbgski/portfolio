@@ -1,0 +1,120 @@
+---
+import { EXTERNAL_LINKS } from '../consts';
+
+const items = [
+	{ text: 'THE VERGE — “BEST FILE EXPLORER CONCEPT”', href: EXTERNAL_LINKS.vergeExplorer },
+	{ text: '2,020,248+ OBSIDIAN IMPORTER DOWNLOADS', href: EXTERNAL_LINKS.obsidianRepo },
+	{ text: '32,441+ DEVTOYS GITHUB STARS', href: EXTERNAL_LINKS.devtoysRepo },
+	{ text: '6,700+ PAPER MICROSOFT STORE ACQUISITIONS', href: EXTERNAL_LINKS.paperStore },
+	{ text: 'WINDOWS CENTRAL · CREATIVE BLOQ · WINDOWS LATEST', href: EXTERNAL_LINKS.windowsCentralOffice },
+	{ text: 'NEOWIN · HOTHARDWARE · GENBETA · TUDOCELULAR', href: EXTERNAL_LINKS.neowinTaskMgr },
+	{ text: 'FOUNDER OF REFRACT — REFRACT.FYI', href: EXTERNAL_LINKS.refractSite },
+	{ text: 'BUILDING SCOUT ON WINUI 3 · WIN32 · UIA', href: '/#project/scout' },
+];
+---
+
+<div class="marquee-band" aria-label="Highlights ticker">
+	<div class="marquee-track">
+		<div class="marquee-group">
+			{
+				items.map((item) => (
+					<a
+						class="marquee-item"
+						href={item.href}
+						target={item.href.startsWith('http') ? '_blank' : undefined}
+						rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+					>
+						<span class="marquee-dot" aria-hidden="true">◆</span>
+						<span>{item.text}</span>
+					</a>
+				))
+			}
+		</div>
+		<div class="marquee-group" aria-hidden="true">
+			{
+				items.map((item) => (
+					<a
+						class="marquee-item"
+						href={item.href}
+						tabindex="-1"
+						target={item.href.startsWith('http') ? '_blank' : undefined}
+						rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+					>
+						<span class="marquee-dot" aria-hidden="true">◆</span>
+						<span>{item.text}</span>
+					</a>
+				))
+			}
+		</div>
+	</div>
+</div>
+
+<style>
+	.marquee-band {
+		width: 100vw;
+		margin-left: calc(50% - 50vw);
+		overflow: hidden;
+		border-top: var(--border-width) solid var(--border-strong);
+		border-bottom: var(--border-width) solid var(--border-strong);
+		background: var(--surface-base);
+		padding-block: 0.9rem;
+		-webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+		mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+	}
+
+	.marquee-track {
+		display: flex;
+		width: max-content;
+		will-change: transform;
+		animation: marquee-scroll 38s linear infinite;
+	}
+
+	.marquee-group {
+		display: flex;
+		align-items: center;
+	}
+
+	.marquee-item {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.85rem;
+		padding-right: 2.2rem;
+		color: var(--text-primary);
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-decoration: none;
+		white-space: nowrap;
+		transition: color var(--motion-fast);
+	}
+
+	.marquee-item:hover {
+		color: var(--accent-primary);
+	}
+
+	.marquee-dot {
+		color: var(--accent-primary);
+		font-size: 0.65rem;
+	}
+
+	@keyframes marquee-scroll {
+		from {
+			transform: translate3d(0, 0, 0);
+		}
+		to {
+			transform: translate3d(-50%, 0, 0);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.marquee-band {
+			-webkit-mask-image: none;
+			mask-image: none;
+			overflow-x: auto;
+		}
+		.marquee-track {
+			animation: none;
+		}
+	}
+</style>

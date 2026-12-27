@@ -33,36 +33,38 @@ const cardLayouts = [
 	</div>
 
 	<div class="stage-viewport" data-stage-viewport data-mode="3d">
-		<div class="stage-plane" data-stage-plane>
-			{
-				PORTFOLIO_PROJECTS.map((project, idx) => {
-					const layout = cardLayouts[idx % cardLayouts.length];
-					return (
-						<button
-							type="button"
-							class="card-3d"
-							data-card-id={project.id}
-							style={`--card-accent: ${project.accent}; --card-tz: ${layout.tz}; --card-ty: ${layout.ty};`}
-							aria-label={`Open ${project.title} case study`}
-						>
-							<span class="card-3d__media">
-								<ProjectCardVisual project={project} size="card" />
-							</span>
-							<span class="card-3d__footer">
-								<span class="card-3d__meta">
-									<span>{project.index}</span>
-									<span>{project.period}</span>
+		<div class="stage-inner">
+			<div class="stage-plane" data-stage-plane>
+				{
+					PORTFOLIO_PROJECTS.map((project, idx) => {
+						const layout = cardLayouts[idx % cardLayouts.length];
+						return (
+							<button
+								type="button"
+								class="card-3d"
+								data-card-id={project.id}
+								style={`--card-accent: ${project.accent}; --card-tz: ${layout.tz}; --card-ty: ${layout.ty};`}
+								aria-label={`Open ${project.title} case study`}
+							>
+								<span class="card-3d__media">
+									<ProjectCardVisual project={project} size="card" />
 								</span>
-								<span class="card-3d__title-row">
-									<strong class="card-3d__title">{project.title}</strong>
-									<span class="card-3d__arrow" aria-hidden="true">↗</span>
+								<span class="card-3d__footer">
+									<span class="card-3d__meta">
+										<span>{project.index}</span>
+										<span>{project.period}</span>
+									</span>
+									<span class="card-3d__title-row">
+										<strong class="card-3d__title">{project.title}</strong>
+										<span class="card-3d__arrow" aria-hidden="true">↗</span>
+									</span>
+									<span class="card-3d__sub">{project.category}</span>
 								</span>
-								<span class="card-3d__sub">{project.category}</span>
-							</span>
-						</button>
-					);
-				})
-			}
+							</button>
+						);
+					})
+				}
+			</div>
 		</div>
 	</div>
 </section>
@@ -236,8 +238,11 @@ const cardLayouts = [
 
 	.stage-viewport {
 		position: relative;
+		width: 100vw;
+		margin-left: calc(50% - 50vw);
 		overflow: hidden;
-		border: var(--border-width) solid var(--border-strong);
+		border-top: var(--border-width) solid var(--border-strong);
+		border-bottom: var(--border-width) solid var(--border-strong);
 		border-radius: var(--radius-none);
 		background: #170f17;
 		background-image:
@@ -245,8 +250,13 @@ const cardLayouts = [
 			radial-gradient(ellipse 60% 60% at 24% 80%, rgb(24 58 118 / 0.32), transparent 72%),
 			linear-gradient(155deg, #24131f 0%, #14121c 56%, #0c1017 100%);
 		box-shadow: var(--shadow-raised);
-		padding: clamp(3rem, 6vw, 5.2rem) clamp(1.75rem, 4.5vw, 3.8rem);
-		perspective: 1700px;
+		padding: clamp(3.5rem, 6.5vw, 5.8rem) clamp(1.5rem, 4.5vw, 4.5rem);
+		perspective: 1900px;
+	}
+
+	.stage-inner {
+		width: min(100%, 96rem);
+		margin-inline: auto;
 	}
 
 	.stage-viewport[data-mode="3d"] .stage-plane {

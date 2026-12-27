@@ -22,19 +22,28 @@ const posts = (await getCollection('blog'))
 		</div>
 	</div>
 
-	<ul class="blog-ledger">
+	<ul class="blog-list">
 		{
 			posts.map((post) => (
 				<li>
-					<a class="blog-row" href={`/blog/${post.id}/`}>
-						<span class="blog-row__date">
-							<FormattedDate date={post.data.pubDate} />
-						</span>
-						<div class="blog-row__copy">
-							<h3>{post.data.title}</h3>
-							<p>{post.data.description}</p>
+					<a class="blog-entry" href={`/blog/${post.id}/`}>
+						<div class="blog-entry__top">
+							<span class="blog-entry__date">
+								<FormattedDate date={post.data.pubDate} />
+								{post.data.readingTime && <> · {post.data.readingTime}</>}
+							</span>
+							{post.data.tags && post.data.tags.length > 0 && (
+								<span class="blog-entry__tag">{post.data.tags[0]}</span>
+							)}
 						</div>
-						<span class="blog-row__cta" aria-hidden="true">→</span>
+
+						<h3>{post.data.title}</h3>
+						<p>{post.data.description}</p>
+
+						<span class="arrow-runway" aria-hidden="true">
+							<span class="arrow-runway__glyph">→</span>
+							<span class="arrow-runway__label">Read article</span>
+						</span>
 					</a>
 				</li>
 			))
@@ -69,118 +78,66 @@ const posts = (await getCollection('blog'))
 		align-items: center;
 	}
 
-	.blog-ledger {
+	.blog-list {
 		margin: 0;
 		padding: 0;
 		list-style: none;
+		display: grid;
+		gap: var(--space-4);
+	}
+
+	.blog-entry {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3);
+		padding: clamp(1.25rem, 3vw, 2rem);
 		border: var(--border-width) solid var(--border-strong);
 		background: var(--surface-base);
-		box-shadow: var(--shadow-clean);
-	}
-
-	.blog-ledger li + li {
-		border-top: var(--border-width) solid var(--border-default);
-	}
-
-	.blog-row {
-		position: relative;
-		display: grid;
-		grid-template-columns: 9rem minmax(0, 1fr) 2.25rem;
-		gap: var(--space-5);
-		align-items: center;
-		padding: var(--space-6) var(--space-5);
 		color: var(--text-primary);
 		text-decoration: none;
-		overflow: hidden;
-		isolation: isolate;
-		transition: color var(--motion-standard);
+		box-shadow: var(--shadow-clean);
+		transition: border-color var(--motion-fast), box-shadow var(--motion-fast), transform var(--motion-fast);
 	}
 
-	.blog-row::before {
-		content: "";
-		position: absolute;
-		inset: 0;
-		z-index: -1;
-		background: var(--text-primary);
-		transform: scaleX(0);
-		transform-origin: right center;
-		transition: transform var(--motion-standard);
+	.blog-entry:hover,
+	.blog-entry:focus-visible {
+		border-color: var(--accent-primary);
+		box-shadow: var(--shadow-raised);
+		transform: translateY(-2px);
 	}
 
-	.blog-row:hover,
-	.blog-row:focus-visible {
-		color: var(--surface-base);
+	.blog-entry__top {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
 	}
 
-	.blog-row:hover::before,
-	.blog-row:focus-visible::before {
-		transform: scaleX(1);
-		transform-origin: left center;
-	}
-
-	.blog-row__date {
+	.blog-entry__date,
+	.blog-entry__tag {
 		font-family: var(--font-mono);
-		font-size: 0.78rem;
+		font-size: 0.75rem;
 		font-weight: 600;
 		color: var(--text-muted);
-		transition: color var(--motion-standard);
 	}
 
-	.blog-row__copy h3 {
-		font-size: clamp(1.12rem, 2.1vw, 1.45rem);
-		letter-spacing: -0.03em;
-		color: inherit;
+	.blog-entry__tag {
+		color: var(--accent-primary);
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
 	}
 
-	.blog-row__copy p {
-		margin: 0.35rem 0 0;
+	.blog-entry h3 {
+		font-size: clamp(1.25rem, 2.3vw, 1.7rem);
+		letter-spacing: -0.035em;
+		line-height: 1.12;
+	}
+
+	.blog-entry p {
+		margin: 0 0 var(--space-2);
 		color: var(--text-secondary);
-		font-size: 0.94rem;
-		transition: color var(--motion-standard);
-	}
-
-	.blog-row__cta {
-		display: inline-grid;
-		place-items: center;
-		width: 2.15rem;
-		height: 2.15rem;
-		border-radius: var(--radius-circle);
-		border: var(--border-width) solid var(--border-default);
-		font-family: var(--font-mono);
-		font-size: 0.9rem;
-		transition: border-color var(--motion-standard), transform var(--motion-fast);
-	}
-
-	.blog-row:hover .blog-row__date,
-	.blog-row:hover .blog-row__copy p,
-	.blog-row:focus-visible .blog-row__date,
-	.blog-row:focus-visible .blog-row__copy p {
-		color: color-mix(in srgb, var(--surface-base) 76%, transparent);
-	}
-
-	.blog-row:hover .blog-row__cta,
-	.blog-row:focus-visible .blog-row__cta {
-		border-color: var(--surface-base);
-		transform: translateX(3px);
-	}
-
-	@media (max-width: 48rem) {
-		.blog-row {
-			grid-template-columns: minmax(0, 1fr) auto;
-			gap: 0.45rem var(--space-4);
-		}
-
-		.blog-row__date {
-			grid-column: 1;
-		}
-
-		.blog-row__copy {
-			grid-column: 1 / -1;
-		}
-
-		.blog-row__cta {
-			grid-column: 2;
-			grid-row: 1;
-		}
+		font-size: 0.96rem;
+		max-width: 62ch;
 	}
 </style>

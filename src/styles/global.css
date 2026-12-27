@@ -361,6 +361,91 @@ pre {
 	font-size: 0.8rem;
 }
 
+/* Signature elongated hairline arrow runway control */
+.arrow-runway {
+	--runway-bg: var(--accent-primary);
+	--runway-fg: var(--color-white);
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-4);
+	width: 100%;
+	min-height: 2.75rem;
+	padding: 0.55rem 1.25rem;
+	border: var(--border-width) solid var(--border-strong);
+	border-radius: var(--radius-round);
+	background: color-mix(in srgb, var(--surface-canvas) 65%, transparent);
+	color: var(--text-primary);
+	text-decoration: none;
+	overflow: hidden;
+	isolation: isolate;
+	transition:
+		color var(--motion-standard),
+		border-color var(--motion-standard);
+}
+
+.arrow-runway::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: var(--runway-bg);
+	transform: scaleX(0);
+	transform-origin: left center;
+	transition: transform 360ms var(--ease-swiss);
+}
+
+.arrow-runway__glyph {
+	display: inline-flex;
+	align-items: center;
+	font-family: var(--font-mono);
+	font-size: 1rem;
+	font-weight: 700;
+	line-height: 1;
+	transition: transform 420ms var(--ease-swiss);
+}
+
+.arrow-runway__label {
+	font-family: var(--font-mono);
+	font-size: 0.72rem;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+	transition: color var(--motion-standard), transform 360ms var(--ease-swiss);
+}
+
+a:hover .arrow-runway,
+a:focus-visible .arrow-runway,
+.arrow-runway:hover,
+.arrow-runway:focus-visible {
+	color: var(--runway-fg);
+	border-color: var(--runway-bg);
+}
+
+a:hover .arrow-runway::before,
+a:focus-visible .arrow-runway::before,
+.arrow-runway:hover::before,
+.arrow-runway:focus-visible::before {
+	transform: scaleX(1);
+}
+
+a:hover .arrow-runway .arrow-runway__glyph,
+a:focus-visible .arrow-runway .arrow-runway__glyph,
+.arrow-runway:hover .arrow-runway__glyph,
+.arrow-runway:focus-visible .arrow-runway__glyph {
+	transform: translateX(1.35rem);
+}
+
+a:hover .arrow-runway .arrow-runway__label,
+a:focus-visible .arrow-runway .arrow-runway__label,
+.arrow-runway:hover .arrow-runway__label,
+.arrow-runway:focus-visible .arrow-runway__label {
+	color: rgb(255 255 255 / 0.9);
+	transform: translateX(-0.25rem);
+}
+
 /* Handwritten marker & underline */
 .hand-mark {
 	position: relative;
