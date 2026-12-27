@@ -1,0 +1,345 @@
+---
+import { EXTERNAL_LINKS } from '../consts';
+
+const capabilities = [
+	{
+		code: '01',
+		title: 'Windows UI & Native APIs',
+		items: ['UWP & XAML / WinUI 3', 'Windows App SDK', 'Win32 & WinRT / C++/WinRT', 'UI Automation (Computer Use)'],
+		note: 'Building Scout — a Windows AI agent grounded in native OS trees and deterministic Win32 control.',
+	},
+	{
+		code: '02',
+		title: 'Packaging & Store Shipping',
+		items: ['MSIX Packaging & Containerisation', 'Microsoft Store Distribution', 'React Native Windows + C# Interop', 'DirectX + Direct2D / Game Bar'],
+		note: 'Shipped Paper to 6,700+ Store acquisitions alongside freelance C++/WinRT Direct2D widgets.',
+	},
+	{
+		code: '03',
+		title: 'Open Source, Web & Mobile',
+		items: ['TypeScript / JS & OAuth 2.0', 'Microsoft Graph REST API', 'SwiftUI (Swift Student Challenge 2026)', 'Godot Engine (Spring 2026 Internship)'],
+		note: 'Built and maintained the official Obsidian OneNote Importer plus cross-platform product experiments.',
+	},
+];
+
+const pressRows = [
+	{
+		year: '2021 · Age 12',
+		outlet: 'The Verge',
+		title: '"This is the best Windows File Explorer design concept I’ve ever seen"',
+		href: EXTERNAL_LINKS.vergeExplorer,
+	},
+	{
+		year: '2021 · Age 12',
+		outlet: 'Neowin',
+		title: 'Mouth-watering user concept of Windows 10 File Explorer',
+		href: EXTERNAL_LINKS.neowinExplorer,
+	},
+	{
+		year: '2021 · Age 12',
+		outlet: 'Neowin',
+		title: 'New Windows 11 concept shows what Task Manager with dark mode could look like',
+		href: EXTERNAL_LINKS.neowinTaskMgr,
+	},
+	{
+		year: '2021 · Age 13',
+		outlet: 'Nerocui / JitHub',
+		title: 'Announcing JitHub — UWP GitHub client UI/UX designed by 13-year-old Jakub',
+		href: EXTERNAL_LINKS.jithubBlog,
+	},
+	{
+		year: '2021–2024',
+		outlet: 'DevToys',
+		title: 'Initial design collaboration & shipped app icon — 31,000+ GitHub stars',
+		href: EXTERNAL_LINKS.devtoysDesigners,
+	},
+	{
+		year: '2023–2024',
+		outlet: 'Obsidian',
+		title: 'Official Obsidian Importer for OneNote (OAuth + Graph API: #11, #105, #177)',
+		href: EXTERNAL_LINKS.obsidianIssue11,
+	},
+];
+---
+
+<section id="stack" class="stack-section" aria-labelledby="stack-heading">
+	<div class="stack-section__header">
+		<div>
+			<p class="swiss-kicker">02 // ARCHITECTURE &amp; RECOGNITION</p>
+			<h2 id="stack-heading">From native Win32 &amp; WinUI internals to press-covered design.</h2>
+		</div>
+	</div>
+
+	<div class="cap-grid">
+		{
+			capabilities.map((cap) => (
+				<article class="cap-card">
+					<div class="cap-card__head">
+						<span class="cap-card__code">{cap.code}</span>
+						<h3>{cap.title}</h3>
+					</div>
+					<ul class="cap-card__list">
+						{cap.items.map((item) => (
+							<li>{item}</li>
+						))}
+					</ul>
+					<p class="cap-card__note">{cap.note}</p>
+				</article>
+			))
+		}
+	</div>
+
+	<div class="press-ledger">
+		<div class="press-ledger__bar">
+			<span class="swiss-kicker">PRESS, OPEN SOURCE &amp; MILESTONES</span>
+			<span class="press-ledger__hint">Hover to inspect · Opens source ↗</span>
+		</div>
+
+		<ul class="press-list">
+			{
+				pressRows.map((row) => (
+					<li>
+						<a class="press-row" href={row.href} target="_blank" rel="noopener noreferrer">
+							<span class="press-row__year">{row.year}</span>
+							<span class="press-row__outlet">{row.outlet}</span>
+							<span class="press-row__title">{row.title}</span>
+							<span class="press-row__arrow" aria-hidden="true">↗</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.stack-section {
+		padding-top: var(--space-16);
+	}
+
+	.stack-section__header h2 {
+		margin-top: var(--space-3);
+		font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+		max-width: 24ch;
+	}
+
+	.cap-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		margin-top: var(--space-8);
+		border: var(--border-width) solid var(--border-strong);
+		background: var(--surface-base);
+		box-shadow: var(--shadow-clean);
+	}
+
+	.cap-card {
+		display: flex;
+		flex-direction: column;
+		padding: var(--space-6);
+		border-right: var(--border-width) solid var(--border-default);
+	}
+
+	.cap-card:last-child {
+		border-right: 0;
+	}
+
+	.cap-card__head {
+		display: grid;
+		gap: 0.45rem;
+		padding-bottom: var(--space-4);
+		border-bottom: var(--border-width) solid var(--border-default);
+	}
+
+	.cap-card__code {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 700;
+		color: var(--accent-primary);
+	}
+
+	.cap-card h3 {
+		font-size: 1.25rem;
+		letter-spacing: -0.03em;
+	}
+
+	.cap-card__list {
+		margin: var(--space-5) 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		gap: 0.55rem;
+	}
+
+	.cap-card__list li {
+		display: flex;
+		align-items: baseline;
+		gap: 0.55rem;
+		font-family: var(--font-mono);
+		font-size: 0.84rem;
+		color: var(--text-primary);
+	}
+
+	.cap-card__list li::before {
+		content: "—";
+		color: var(--accent-primary);
+		font-weight: 700;
+	}
+
+	.cap-card__note {
+		margin: auto 0 0;
+		padding-top: var(--space-4);
+		border-top: var(--border-width) dashed var(--border-default);
+		font-size: 0.9rem;
+		color: var(--text-secondary);
+		line-height: 1.5;
+	}
+
+	.press-ledger {
+		margin-top: var(--space-10);
+		border: var(--border-width) solid var(--border-strong);
+		background: var(--surface-base);
+		box-shadow: var(--shadow-clean);
+	}
+
+	.press-ledger__bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-3);
+		padding: var(--space-4) var(--space-5);
+		border-bottom: var(--border-width) solid var(--border-strong);
+		background: var(--surface-subtle);
+	}
+
+	.press-ledger__hint {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		color: var(--text-muted);
+	}
+
+	.press-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.press-list li + li {
+		border-top: var(--border-width) solid var(--border-default);
+	}
+
+	/* Bold slide-in / slide-out color sweep across each press row */
+	.press-row {
+		position: relative;
+		display: grid;
+		grid-template-columns: 9.5rem 10rem minmax(0, 1fr) 2.25rem;
+		gap: var(--space-4);
+		align-items: center;
+		padding: var(--space-4) var(--space-5);
+		color: var(--text-primary);
+		text-decoration: none;
+		overflow: hidden;
+		isolation: isolate;
+		transition: color var(--motion-standard);
+	}
+
+	.press-row::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: var(--accent-primary);
+		transform: scaleX(0);
+		transform-origin: right center;
+		transition: transform var(--motion-standard);
+	}
+
+	.press-row:hover,
+	.press-row:focus-visible {
+		color: var(--color-white);
+	}
+
+	.press-row:hover::before,
+	.press-row:focus-visible::before {
+		transform: scaleX(1);
+		transform-origin: left center;
+	}
+
+	.press-row__year {
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		font-weight: 600;
+		color: var(--text-muted);
+		transition: color var(--motion-standard);
+	}
+
+	.press-row__outlet {
+		font-weight: 700;
+		font-size: 0.94rem;
+		letter-spacing: -0.02em;
+	}
+
+	.press-row__title {
+		color: var(--text-secondary);
+		font-size: 0.95rem;
+		transition: color var(--motion-standard);
+	}
+
+	.press-row__arrow {
+		display: inline-grid;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		border-radius: var(--radius-circle);
+		border: var(--border-width) solid var(--border-default);
+		font-size: 0.85rem;
+		transition: border-color var(--motion-standard), transform var(--motion-fast);
+	}
+
+	.press-row:hover .press-row__year,
+	.press-row:hover .press-row__title,
+	.press-row:focus-visible .press-row__year,
+	.press-row:focus-visible .press-row__title {
+		color: rgb(255 255 255 / 0.88);
+	}
+
+	.press-row:hover .press-row__arrow,
+	.press-row:focus-visible .press-row__arrow {
+		border-color: var(--color-white);
+		transform: translate(2px, -2px);
+	}
+
+	@media (max-width: 60rem) {
+		.cap-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.cap-card {
+			border-right: 0;
+			border-bottom: var(--border-width) solid var(--border-default);
+		}
+
+		.cap-card:last-child {
+			border-bottom: 0;
+		}
+
+		.press-row {
+			grid-template-columns: minmax(0, 1fr) auto;
+			gap: 0.35rem 1rem;
+		}
+
+		.press-row__year,
+		.press-row__outlet {
+			grid-column: 1;
+		}
+
+		.press-row__title {
+			grid-column: 1 / -1;
+		}
+
+		.press-row__arrow {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+		}
+	}
+</style>

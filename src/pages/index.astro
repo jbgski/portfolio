@@ -1,26 +1,27 @@
 ---
-import BaseHead from "../components/BaseHead.astro";
-import Footer from "../components/Footer.astro";
-import Header from "../components/Header.astro";
-import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
+import BaseHead from '../components/BaseHead.astro';
+import BlogPreview from '../components/BlogPreview.astro';
+import FloatingProjects3D from '../components/FloatingProjects3D.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import HeroIntro from '../components/HeroIntro.astro';
+import TechMatrix from '../components/TechMatrix.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 ---
 
 <!doctype html>
 <html lang="en">
-  <head>
-    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-  </head>
-  <body>
-    <Header />
-    <main>
-      <h1>🧑‍🚀 Hello, World!</h1>
-      <button>Tap me for a surprise</button>
-    </main>
-    <Footer />
-    <script>
-      document.querySelector("button")?.addEventListener("click", () => {
-        alert("Hello!");
-      });
-    </script>
-  </body>
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<Header active="home" />
+		<main>
+			<HeroIntro />
+			<FloatingProjects3D />
+			<TechMatrix />
+			<BlogPreview />
+		</main>
+		<Footer />
+	</body>
 </html>

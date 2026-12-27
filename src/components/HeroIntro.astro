@@ -1,0 +1,506 @@
+---
+import { EXTERNAL_LINKS } from '../consts';
+import devtoysLogo from '../assets/icons/devtoys-logo.svg';
+import jithubLogo from '../assets/icons/jithub-logo.png';
+import obsidianMark from '../assets/icons/obsidian-mark.svg';
+import airplaneIcon from '../assets/projects/airplane-icon.svg';
+---
+
+<section class="hero" aria-labelledby="hero-headline">
+	<div class="hero__top-bar">
+		<p class="swiss-kicker">00 // PORTFOLIO — JAKUB</p>
+		<div class="hero__terminal" aria-label="Active focus status">
+			<span class="hero__prompt">~/jakub $</span>
+			<span
+				class="hero__typed"
+				data-terminal-type
+				data-phrases={JSON.stringify([
+					'scout --winui --win32 --computer-use',
+					'paper --store 6700+ --react-native-windows',
+					'obsidian-importer --onenote --oauth --graph-api',
+					'winrt · xaml · uwp · msix-packaging',
+				])}
+			>
+				scout --winui --win32 --computer-use
+			</span>
+			<span class="term-cursor" aria-hidden="true">_</span>
+		</div>
+	</div>
+
+	<h1 id="hero-headline" class="hero__headline">
+		I’m an
+		<span class="hand-mark">18 y/o product builder</span>
+		making things for
+		<span class="hand-underline">
+			longer than you’d expect
+			<svg class="hand-underline__stroke" viewBox="0 0 280 14" fill="none" aria-hidden="true">
+				<path
+					d="M3 10.5C58 4.2 136 2.8 196 7.5C228 10 256 6.2 277 4.2"
+					stroke="var(--accent-primary)"
+					stroke-width="3.2"
+					stroke-linecap="round"
+				/>
+			</svg>
+		</span>
+		— shipping
+		<button type="button" class="inline-chip" data-open-project="paper" style="--chip-accent: #795b0f">
+			<span class="inline-chip__icon inline-chip__icon--paper" aria-hidden="true">
+				<svg viewBox="0 0 24 24" fill="none">
+					<rect x="3" y="2" width="13" height="19" rx="1.5" fill="#C1921C" />
+					<rect x="3" y="2" width="2.5" height="19" fill="#795B0F" />
+					<rect x="9" y="5" width="11" height="15" rx="1.2" transform="rotate(8 9 5)" fill="#FFFDF7" />
+					<path d="M11.5 13.5c1.5-2 2.4-4 3.5-4s.5 3.6 1.5 3.6 1.8-2.2 3-1.4" stroke="#795B0F" stroke-width="1.5" stroke-linecap="round" />
+				</svg>
+			</span>
+			<span class="inline-chip__label">Paper</span>
+		</button>,
+		building
+		<button type="button" class="inline-chip" data-open-project="scout" style="--chip-accent: #005fb8">
+			<span class="inline-chip__icon inline-chip__icon--scout" aria-hidden="true">
+				<svg viewBox="0 0 24 24" fill="none">
+					<rect x="2" y="2" width="20" height="20" rx="5" fill="#005FB8" />
+					<path d="M8 7.5L17.5 12L12.5 13.8L10.7 18.8L8 7.5Z" fill="#FFFFFF" />
+				</svg>
+			</span>
+			<span class="inline-chip__label">Scout</span>
+		</button>,
+		maintaining
+		<button type="button" class="inline-chip" data-open-project="obsidian-importer" style="--chip-accent: #6c31e3">
+			<img class="inline-chip__icon" src={obsidianMark.src} alt="" width="24" height="24" />
+			<span class="inline-chip__label">Obsidian Importer</span>
+		</button>,
+		co-designing
+		<button type="button" class="inline-chip" data-open-project="devtoys" style="--chip-accent: #6f44ca">
+			<img class="inline-chip__icon" src={devtoysLogo.src} alt="" width="24" height="24" />
+			<span class="inline-chip__label">DevToys</span>
+		</button>,
+		shaping
+		<button type="button" class="inline-chip" data-open-project="jithub" style="--chip-accent: #4f46e5">
+			<img class="inline-chip__icon" src={jithubLogo.src} alt="" width="24" height="24" />
+			<span class="inline-chip__label">JitHub</span>
+		</button>,
+		and reimagining
+		<button type="button" class="inline-chip" data-open-project="file-explorer" style="--chip-accent: #0284c7">
+			<span class="inline-chip__icon inline-chip__icon--win" aria-hidden="true">
+				<svg viewBox="0 0 24 24" fill="none">
+					<rect x="2" y="2" width="9.2" height="9.2" fill="#0078D4" />
+					<rect x="12.8" y="2" width="9.2" height="9.2" fill="#0078D4" />
+					<rect x="2" y="12.8" width="9.2" height="9.2" fill="#0078D4" />
+					<rect x="12.8" y="12.8" width="9.2" height="9.2" fill="#0078D4" />
+				</svg>
+			</span>
+			<span class="inline-chip__label">Windows UX</span>
+		</button>
+		<button type="button" class="inline-chip inline-chip--compact" data-open-project="airplane-labs" style="--chip-accent: #372bad" title="Airplane browser &amp; native labs">
+			<img class="inline-chip__icon" src={airplaneIcon.src} alt="" width="22" height="22" />
+			<span class="inline-chip__label">+more</span>
+		</button>.
+	</h1>
+
+	<div class="hero__grid">
+		<div class="hero__bio">
+			<p class="hero__lead">
+				My Windows UX work first hit the press when I was <strong>12 years old</strong> — featured in
+				<a class="swiss-text-wipe" href={EXTERNAL_LINKS.vergeExplorer} target="_blank" rel="noopener noreferrer">The Verge</a>
+				and
+				<a class="swiss-text-wipe" href={EXTERNAL_LINKS.neowinExplorer} target="_blank" rel="noopener noreferrer">Neowin</a>.
+				Since then I’ve worked extensively with <strong>UWP, XAML/WinUI, and Windows App SDK</strong> alongside
+				<strong>Win32, WinRT, C++/WinRT, MSIX containerisation, and Microsoft Store distribution</strong>.
+			</p>
+			<p class="hero__sub">
+				Today I’m building <span class="hand-mark">Scout</span>, a Windows AI agent focused on native OS integration
+				and deterministic computer use — after shipping <strong>Paper</strong> (6,700+ Store acquisitions) and the
+				official <strong>Obsidian OneNote Importer</strong>.
+			</p>
+
+			<div class="hero__actions">
+				<a class="swiss-pill swiss-pill--solid" href="#projects">
+					Explore 3D projects <span aria-hidden="true">↓</span>
+				</a>
+				<a class="swiss-pill" href="#blog">
+					Read the blog <span aria-hidden="true">→</span>
+				</a>
+				<a class="swiss-pill" href="#stack">
+					Native APIs &amp; Press
+				</a>
+			</div>
+		</div>
+
+		<aside class="hero__ledger" aria-label="Verified highlights">
+			<div class="hero__signature-row">
+				<span class="hero__ledger-kicker">VERIFIED OUTPUT // 2021–2026</span>
+				<svg class="hero__signature" viewBox="0 0 246 189" fill="none" aria-label="Jakub handwritten signature">
+					<path
+						d="M13.4338 66.7928C19.2651 64.0176 25.9122 62.0749 31.5624 59.1359C35.6226 57.0238 38.9052 54.3934 42.8715 52.2152C45.8196 50.5961 49.4415 49.4232 52.2483 47.9081C56.2501 45.7479 52.1623 54.7889 50.373 57.9579C43.3604 70.3772 34.2911 82.2084 26.4477 94.4021C25.0698 96.5443 23.8692 98.6901 22.6392 100.814M22.6392 100.814C20.6686 104.216 18.6224 107.563 15.6501 110.747C14.8897 111.561 11.4971 117.327 9.34206 117.152C6.15989 116.894 10.014 112.87 11.7289 111.115C15.1562 107.607 18.8052 104.174 22.6392 100.814ZM22.6392 100.814C38.5968 86.8277 57.7601 74.0874 77.4875 62.3026M77.4875 62.3026C81.7301 59.7681 85.9988 57.2778 90.2673 54.8288C108.878 44.1514 127.203 33.325 144.71 21.8818C148.537 19.3802 152.109 16.8328 155.337 14.004C156.349 13.1171 159.921 11.1239 158.235 11.2799C156.39 11.4506 155.225 12.7084 153.803 13.4886C144.285 18.7083 134.948 24.0973 125.786 29.5756C109.064 39.574 90.9918 50.0729 77.4875 62.3026ZM77.4875 62.3026C74.4463 65.0567 71.6369 67.8985 69.1267 70.8422C66.4423 73.9902 59.0974 82.9409 62.6481 86.966C64.2769 88.8123 77.5248 81.6409 78.9014 80.0453C79.4167 79.4479 79.5679 78.2564 80.7199 78.0574C88.9605 76.6339 98.4101 76.9701 106.805 76.2904C116.904 75.4726 127.533 74.6648 137.095 72.241C138.342 71.9249 139.94 71.6435 140.277 70.7686C140.646 69.8126 148.826 68.0568 150.507 67.8236C152.671 67.5232 151.616 68.0864 151.188 70.5477C148.779 84.4088 144.089 98.6743 137.89 111.998C137.432 112.983 136.957 113.97 136.466 114.959M136.466 114.959C125.157 137.724 105.143 161.331 77.8784 177.598C77.2626 177.965 72.9866 180.657 71.2862 180.028C64.8176 177.633 108.326 137.213 109.191 136.442C117.406 129.119 126.5 121.811 136.466 114.959ZM136.466 114.959C163.684 96.2467 197.404 80.9401 237.456 78.0574M62.2902 13.9833C62.4197 12.9662 63.7451 12.2161 64.9393 11.3045M64.9393 11.3045C65.96 10.5253 66.8848 9.62808 66.8848 8.3452C66.8848 7.38632 65.9877 9.73902 64.9393 11.3045Z"
+						stroke="var(--accent-primary)"
+						stroke-width="14"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+					/>
+				</svg>
+			</div>
+
+			<div class="hero__stats">
+				<div class="hero__stat">
+					<strong>6,700+</strong>
+					<span>Paper Store acquisitions</span>
+				</div>
+				<div class="hero__stat">
+					<strong>31,000+</strong>
+					<span>DevToys GitHub stars</span>
+				</div>
+				<div class="hero__stat">
+					<strong>Age 12</strong>
+					<span>First Verge &amp; Neowin press</span>
+				</div>
+				<div class="hero__stat">
+					<strong>WinUI · WinRT</strong>
+					<span>Currently building Scout</span>
+				</div>
+			</div>
+		</aside>
+	</div>
+</section>
+
+<style>
+	.hero {
+		padding-top: var(--space-4);
+		padding-bottom: var(--space-12);
+	}
+
+	.hero__top-bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-3);
+		margin-bottom: var(--space-6);
+		padding-bottom: var(--space-4);
+		border-bottom: var(--border-width) solid var(--border-default);
+	}
+
+	.hero__terminal {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.35rem 0.75rem;
+		background: var(--surface-base);
+		border: var(--border-width) solid var(--border-default);
+		border-radius: var(--radius-none);
+		box-shadow: var(--shadow-clean);
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		color: var(--text-primary);
+		max-width: 100%;
+		overflow: hidden;
+	}
+
+	.hero__prompt {
+		color: var(--accent-primary);
+		font-weight: 700;
+		flex-shrink: 0;
+	}
+
+	.hero__typed {
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.hero__headline {
+		font-size: clamp(2.1rem, 4.9vw, 4.35rem);
+		line-height: 1.15;
+		letter-spacing: -0.055em;
+		max-width: 28ch;
+		text-wrap: normal;
+	}
+
+	.inline-chip {
+		--chip-accent: var(--accent-primary);
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.38em;
+		vertical-align: 0.06em;
+		padding: 0.08em 0.38em 0.08em 0.16em;
+		margin-inline: 0.04em;
+		border: var(--border-width) solid var(--border-strong);
+		border-radius: var(--radius-round);
+		background: var(--surface-base);
+		color: var(--text-primary);
+		font-family: inherit;
+		font-size: 0.56em;
+		font-weight: 700;
+		letter-spacing: -0.03em;
+		line-height: 1.1;
+		box-shadow: var(--shadow-clean);
+		overflow: hidden;
+		isolation: isolate;
+		transition: color var(--motion-standard), border-color var(--motion-standard), transform var(--motion-fast), box-shadow var(--motion-fast);
+	}
+
+	.inline-chip::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: var(--chip-accent);
+		transform: scaleX(0);
+		transform-origin: right center;
+		transition: transform var(--motion-standard);
+	}
+
+	.inline-chip:hover,
+	.inline-chip:focus-visible {
+		color: var(--color-white);
+		border-color: var(--chip-accent);
+		transform: translateY(-2px);
+		box-shadow: var(--shadow-raised);
+	}
+
+	.inline-chip:hover::before,
+	.inline-chip:focus-visible::before {
+		transform: scaleX(1);
+		transform-origin: left center;
+	}
+
+	.inline-chip__icon {
+		width: 1.45em;
+		height: 1.45em;
+		border-radius: var(--radius-circle);
+		object-fit: contain;
+		flex-shrink: 0;
+		background: var(--surface-subtle);
+		padding: 0.14em;
+	}
+
+	.inline-chip__icon svg {
+		width: 100%;
+		height: 100%;
+	}
+
+	.inline-chip__label {
+		padding-right: 0.12em;
+	}
+
+	.hero__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 0.95fr);
+		gap: var(--space-8);
+		margin-top: var(--space-10);
+		padding-top: var(--space-8);
+		border-top: var(--border-width) solid var(--border-strong);
+		align-items: start;
+	}
+
+	.hero__lead {
+		font-size: clamp(1.06rem, 1.6vw, 1.24rem);
+		line-height: 1.55;
+		color: var(--text-primary);
+		max-width: 58ch;
+	}
+
+	.hero__sub {
+		font-size: 1rem;
+		line-height: 1.6;
+		color: var(--text-secondary);
+		max-width: 58ch;
+	}
+
+	/* Bold slide-in underline/background color wipe for inline text links */
+	.swiss-text-wipe {
+		position: relative;
+		display: inline-block;
+		padding-inline: 0.18em;
+		color: var(--accent-primary);
+		font-weight: 700;
+		text-decoration: none;
+		border-bottom: 2px solid var(--accent-primary);
+		isolation: isolate;
+		transition: color var(--motion-standard);
+	}
+
+	.swiss-text-wipe::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: var(--accent-primary);
+		transform: scaleY(0);
+		transform-origin: bottom center;
+		transition: transform var(--motion-fast);
+	}
+
+	.swiss-text-wipe:hover,
+	.swiss-text-wipe:focus-visible {
+		color: var(--color-white);
+	}
+
+	.swiss-text-wipe:hover::before,
+	.swiss-text-wipe:focus-visible::before {
+		transform: scaleY(1);
+	}
+
+	.hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.65rem;
+		margin-top: var(--space-6);
+	}
+
+	.hero__ledger {
+		background: var(--surface-base);
+		border: var(--border-width) solid var(--border-strong);
+		border-radius: var(--radius-none);
+		box-shadow: var(--shadow-raised);
+	}
+
+	.hero__signature-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-3);
+		padding: var(--space-4) var(--space-5);
+		border-bottom: var(--border-width) solid var(--border-default);
+		background: var(--surface-subtle);
+	}
+
+	.hero__ledger-kicker {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		color: var(--text-secondary);
+	}
+
+	.hero__signature {
+		width: 3.1rem;
+		height: auto;
+	}
+
+	.hero__stats {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.hero__stat {
+		display: grid;
+		gap: 0.2rem;
+		padding: var(--space-4) var(--space-5);
+		border-bottom: var(--border-width) solid var(--border-default);
+		border-right: var(--border-width) solid var(--border-default);
+	}
+
+	.hero__stat:nth-child(even) {
+		border-right: 0;
+	}
+
+	.hero__stat:nth-last-child(-n + 2) {
+		border-bottom: 0;
+	}
+
+	.hero__stat strong {
+		font-size: 1.3rem;
+		font-weight: 700;
+		letter-spacing: -0.04em;
+		color: var(--text-primary);
+	}
+
+	.hero__stat span {
+		font-size: 0.8rem;
+		color: var(--text-secondary);
+		line-height: 1.35;
+	}
+
+	@media (max-width: 60rem) {
+		.hero__grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 36rem) {
+		.hero__headline {
+			font-size: clamp(1.75rem, 7.6vw, 2.5rem);
+			line-height: 1.2;
+		}
+
+		.hero__stats {
+			grid-template-columns: 1fr;
+		}
+
+		.hero__stat {
+			border-right: 0;
+		}
+
+		.hero__stat:nth-last-child(-n + 2) {
+			border-bottom: var(--border-width) solid var(--border-default);
+		}
+
+		.hero__stat:last-child {
+			border-bottom: 0;
+		}
+	}
+</style>
+
+<script>
+	const setupTerminalTyper = () => {
+		const el = document.querySelector<HTMLElement>('[data-terminal-type]');
+		if (!el || el.dataset.ready === 'true') return;
+		el.dataset.ready = 'true';
+
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+		let phrases: string[] = [];
+		try {
+			phrases = JSON.parse(el.dataset.phrases || '[]');
+		} catch {
+			return;
+		}
+		if (phrases.length === 0) return;
+
+		let phraseIdx = 0;
+		let charIdx = phrases[0].length;
+		let deleting = true;
+
+		const tick = () => {
+			const target = phrases[phraseIdx];
+			if (!el.isConnected) return;
+
+			if (deleting) {
+				charIdx = Math.max(0, charIdx - 1);
+				el.textContent = target.slice(0, charIdx);
+				if (charIdx === 0) {
+					deleting = false;
+					phraseIdx = (phraseIdx + 1) % phrases.length;
+					window.setTimeout(tick, 320);
+					return;
+				}
+				window.setTimeout(tick, 22);
+			} else {
+				charIdx = Math.min(target.length, charIdx + 1);
+				el.textContent = target.slice(0, charIdx);
+				if (charIdx === target.length) {
+					deleting = true;
+					window.setTimeout(tick, 2400);
+					return;
+				}
+				window.setTimeout(tick, 44);
+			}
+		};
+
+		window.setTimeout(tick, 2000);
+	};
+
+	const setupInlineChips = () => {
+		document.querySelectorAll<HTMLButtonElement>('[data-open-project]').forEach((btn) => {
+			btn.addEventListener('click', () => {
+				const id = btn.dataset.openProject;
+				if (!id) return;
+				window.dispatchEvent(new CustomEvent('portfolio:open-project', { detail: { id } }));
+			});
+		});
+	};
+
+	setupTerminalTyper();
+	setupInlineChips();
+</script>

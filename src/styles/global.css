@@ -1,0 +1,439 @@
+@font-face {
+	font-family: "IBM Plex Sans";
+	src: url("/fonts/ibm-plex-sans-regular.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "IBM Plex Sans";
+	src: url("/fonts/ibm-plex-sans-semibold.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "IBM Plex Sans";
+	src: url("/fonts/ibm-plex-sans-bold.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "IBM Plex Mono";
+	src: url("/fonts/ibm-plex-mono-regular.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "IBM Plex Mono";
+	src: url("/fonts/ibm-plex-mono-medium.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "IBM Plex Mono";
+	src: url("/fonts/ibm-plex-mono-bold.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "IBM Plex Mono";
+	src: url("/fonts/ibm-plex-mono-bold-italic.woff2") format("woff2");
+	font-style: italic;
+	font-weight: 700;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Source Serif Pro";
+	src: url("/fonts/source-serif-pro-regular.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Source Serif Pro";
+	src: url("/fonts/source-serif-pro-semibold.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Source Serif Pro";
+	src: url("/fonts/source-serif-pro-bold.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+}
+
+:root {
+	/* Primitives inherited from D:\www + Figma Swiss portfolio palette */
+	--color-white: #ffffff;
+	--color-black: #0e1116;
+	--color-stone-25: #f8f8f6;
+	--color-stone-50: #f0f1ee;
+	--color-stone-100: #e5e5e1;
+	--color-stone-200: #d1d2cd;
+	--color-stone-400: #787a75;
+	--color-stone-600: #454743;
+	--color-stone-800: #242522;
+	--color-slate-950: #0b0e14;
+	--color-slate-900: #141820;
+	--color-slate-800: #1d232d;
+	--color-slate-700: #2d3540;
+	--color-slate-300: #bcc5d0;
+	--color-slate-100: #edf1f5;
+	--color-blue-700: #005fb8;
+	--color-blue-600: #1559c7;
+	--color-blue-500: #4f95ff;
+	--color-cyan-400: #5ee7ff;
+	--color-violet-600: #6c31e3;
+	--color-violet-400: #a98aff;
+	--color-green-500: #16a34a;
+	--color-amber-500: #bd7d19;
+	--color-marker: #fde047;
+	--color-marker-soft: rgba(253, 224, 71, 0.42);
+	--color-paper-25: #fffdf7;
+	--color-paper-50: #f4ecd9;
+	--color-paper-200: #d8c8a4;
+	--color-paper-700: #795b0f;
+
+	--font-sans: "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	--font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+	--font-serif: "Source Serif Pro", Georgia, serif;
+
+	--space-1: 0.25rem;
+	--space-2: 0.5rem;
+	--space-3: 0.75rem;
+	--space-4: 1rem;
+	--space-5: 1.25rem;
+	--space-6: 1.5rem;
+	--space-8: 2rem;
+	--space-10: 2.5rem;
+	--space-12: 3rem;
+	--space-16: 4rem;
+	--space-20: 5rem;
+
+	/* Sharp + round geometric balance */
+	--radius-none: 0px;
+	--radius-round: 999px;
+	--radius-circle: 50%;
+
+	--border-width: 1px;
+	--page-gutter: clamp(1rem, 3.2vw, 2.25rem);
+	--page-width: 78rem;
+	--reading-width: 46rem;
+	--header-height: 4.25rem;
+
+	--ease-swiss: cubic-bezier(0.22, 1, 0.36, 1);
+	--motion-fast: 180ms var(--ease-swiss);
+	--motion-standard: 340ms var(--ease-swiss);
+	--motion-flip: 680ms cubic-bezier(0.2, 0.85, 0.24, 1);
+
+	color-scheme: light;
+	--surface-canvas: var(--color-slate-100);
+	--surface-base: var(--color-white);
+	--surface-subtle: var(--color-stone-50);
+	--surface-strong: var(--color-slate-900);
+	--surface-stage: #11151d;
+	--text-primary: var(--color-slate-900);
+	--text-secondary: var(--color-stone-600);
+	--text-muted: var(--color-stone-400);
+	--text-on-strong: var(--color-white);
+	--accent-primary: var(--color-blue-700);
+	--accent-secondary: var(--color-violet-600);
+	--border-default: var(--color-stone-200);
+	--border-strong: var(--color-slate-900);
+	--focus-ring: var(--color-blue-500);
+	--shadow-color: 14 17 22;
+	--shadow-clean: 0 4px 14px rgb(var(--shadow-color) / 0.06), 0 1px 3px rgb(var(--shadow-color) / 0.05);
+	--shadow-raised: 0 16px 38px rgb(var(--shadow-color) / 0.12), 0 4px 12px rgb(var(--shadow-color) / 0.06);
+	--shadow-3d: 18px 28px 44px rgb(0 0 0 / 0.42), 4px 8px 14px rgb(0 0 0 / 0.26);
+	--shadow-dialog: 0 28px 72px rgb(var(--shadow-color) / 0.28);
+}
+
+:root[data-theme="dark"] {
+	color-scheme: dark;
+	--surface-canvas: var(--color-slate-950);
+	--surface-base: var(--color-slate-900);
+	--surface-subtle: var(--color-slate-800);
+	--surface-strong: var(--color-white);
+	--surface-stage: #090b10;
+	--text-primary: var(--color-stone-25);
+	--text-secondary: var(--color-slate-300);
+	--text-muted: #8b95a5;
+	--text-on-strong: var(--color-slate-950);
+	--accent-primary: var(--color-blue-500);
+	--accent-secondary: var(--color-violet-400);
+	--border-default: var(--color-slate-700);
+	--border-strong: var(--color-stone-25);
+	--color-marker-soft: rgba(250, 204, 21, 0.28);
+	--shadow-color: 0 0 0;
+	--shadow-clean: 0 4px 16px rgb(0 0 0 / 0.35), 0 1px 3px rgb(0 0 0 / 0.25);
+	--shadow-raised: 0 18px 44px rgb(0 0 0 / 0.55), 0 4px 14px rgb(0 0 0 / 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		color-scheme: dark;
+		--surface-canvas: var(--color-slate-950);
+		--surface-base: var(--color-slate-900);
+		--surface-subtle: var(--color-slate-800);
+		--surface-strong: var(--color-white);
+		--surface-stage: #090b10;
+		--text-primary: var(--color-stone-25);
+		--text-secondary: var(--color-slate-300);
+		--text-muted: #8b95a5;
+		--text-on-strong: var(--color-slate-950);
+		--accent-primary: var(--color-blue-500);
+		--accent-secondary: var(--color-violet-400);
+		--border-default: var(--color-slate-700);
+		--border-strong: var(--color-stone-25);
+		--color-marker-soft: rgba(250, 204, 21, 0.28);
+		--shadow-color: 0 0 0;
+		--shadow-clean: 0 4px 16px rgb(0 0 0 / 0.35), 0 1px 3px rgb(0 0 0 / 0.25);
+		--shadow-raised: 0 18px 44px rgb(0 0 0 / 0.55), 0 4px 14px rgb(0 0 0 / 0.35);
+	}
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	background: var(--surface-canvas);
+	overflow-x: clip;
+	scroll-behavior: smooth;
+}
+
+body {
+	min-width: 20rem;
+	margin: 0;
+	background: var(--surface-canvas);
+	color: var(--text-primary);
+	font-family: var(--font-sans);
+	font-size: 1rem;
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+/* Handwritten-style highlighter selection */
+::selection {
+	background: var(--color-marker);
+	color: var(--color-slate-900);
+}
+
+main {
+	width: min(calc(100% - (var(--page-gutter) * 2)), var(--page-width));
+	margin-inline: auto;
+	padding-block: calc(var(--header-height) + var(--space-8)) var(--space-16);
+}
+
+h1,
+h2,
+h3,
+h4 {
+	margin: 0;
+	color: var(--text-primary);
+	font-family: var(--font-sans);
+	font-weight: 700;
+	letter-spacing: -0.055em;
+	line-height: 1.02;
+	text-wrap: balance;
+}
+
+p {
+	margin: 0 0 var(--space-4);
+}
+
+a {
+	color: var(--accent-primary);
+	text-decoration-thickness: 1.5px;
+	text-underline-offset: 0.18em;
+}
+
+button {
+	font: inherit;
+	cursor: pointer;
+}
+
+:focus-visible {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 3px;
+}
+
+img,
+svg {
+	max-width: 100%;
+	display: block;
+}
+
+code,
+kbd,
+pre {
+	font-family: var(--font-mono);
+}
+
+/* Swiss metadata kicker */
+.swiss-kicker {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	margin: 0;
+	color: var(--text-secondary);
+	font-family: var(--font-mono);
+	font-size: 0.74rem;
+	font-weight: 700;
+	letter-spacing: 0.11em;
+	text-transform: uppercase;
+}
+
+.swiss-kicker::before {
+	content: "";
+	display: inline-block;
+	width: 0.5rem;
+	height: 0.5rem;
+	border-radius: var(--radius-circle);
+	background: var(--accent-primary);
+	flex-shrink: 0;
+}
+
+/* Bold Swiss color-slide hover animation (slide-in / slide-out) */
+.swiss-pill,
+.swiss-wipe-link {
+	--wipe-bg: var(--accent-primary);
+	--wipe-fg: var(--color-white);
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.45rem;
+	overflow: hidden;
+	isolation: isolate;
+	border: var(--border-width) solid var(--border-strong);
+	border-radius: var(--radius-round);
+	padding: 0.55rem 1.05rem;
+	background: var(--surface-base);
+	color: var(--text-primary);
+	font-family: var(--font-sans);
+	font-size: 0.875rem;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	box-shadow: var(--shadow-clean);
+	transition: color var(--motion-standard), border-color var(--motion-standard), transform var(--motion-fast), box-shadow var(--motion-fast);
+}
+
+.swiss-pill::before,
+.swiss-wipe-link::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: var(--wipe-bg);
+	transform: scaleX(0);
+	transform-origin: right center;
+	transition: transform var(--motion-standard);
+}
+
+.swiss-pill:hover,
+.swiss-pill:focus-visible,
+.swiss-wipe-link:hover,
+.swiss-wipe-link:focus-visible {
+	color: var(--wipe-fg);
+	border-color: var(--wipe-bg);
+	box-shadow: var(--shadow-raised);
+}
+
+.swiss-pill:hover::before,
+.swiss-pill:focus-visible::before,
+.swiss-wipe-link:hover::before,
+.swiss-wipe-link:focus-visible::before {
+	transform: scaleX(1);
+	transform-origin: left center;
+}
+
+.swiss-pill--solid {
+	--wipe-bg: var(--text-primary);
+	--wipe-fg: var(--surface-base);
+	background: var(--accent-primary);
+	border-color: var(--accent-primary);
+	color: var(--color-white);
+}
+
+.swiss-pill--sm {
+	padding: 0.38rem 0.82rem;
+	font-size: 0.8rem;
+}
+
+/* Handwritten marker highlight */
+.hand-mark {
+	position: relative;
+	display: inline;
+	padding-inline: 0.14em;
+	background: linear-gradient(
+		104deg,
+		transparent 0%,
+		var(--color-marker-soft) 3%,
+		var(--color-marker-soft) 95%,
+		transparent 100%
+	);
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
+}
+
+/* Hand-drawn underline SVG helper */
+.hand-underline {
+	position: relative;
+	display: inline-block;
+}
+
+.hand-underline__stroke {
+	position: absolute;
+	left: -2%;
+	bottom: -0.14em;
+	width: 104%;
+	height: 0.28em;
+	pointer-events: none;
+	overflow: visible;
+}
+
+/* Terminal typing effect with _ cursor */
+.term-cursor {
+	display: inline-block;
+	font-family: var(--font-mono);
+	font-weight: 700;
+	color: var(--accent-primary);
+	animation: term-blink 1s steps(1, end) infinite;
+}
+
+@keyframes term-blink {
+	0%, 49% { opacity: 1; }
+	50%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+	}
+}

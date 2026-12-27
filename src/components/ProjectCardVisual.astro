@@ -1,0 +1,559 @@
+---
+import { Image } from 'astro:assets';
+import type { PortfolioProject } from '../data/projects';
+
+import tmBg from '../assets/projects/taskmgr/bg.png';
+import tmCpuMain from '../assets/projects/taskmgr/cpu-main.svg';
+import tmCpuMini from '../assets/projects/taskmgr/cpu-mini.svg';
+import tmDiskMini from '../assets/projects/taskmgr/disk-mini.svg';
+import tmGpuMini from '../assets/projects/taskmgr/gpu-mini.svg';
+import tmMemMini from '../assets/projects/taskmgr/mem-mini.svg';
+import tmWifiMini from '../assets/projects/taskmgr/wifi-mini.svg';
+
+interface Props {
+	project: PortfolioProject;
+	size?: 'card' | 'full';
+}
+
+const { project, size = 'card' } = Astro.props;
+---
+
+{
+	project.customVisual === 'taskmgr' ? (
+		<div class:list={['tm-preview', `tm-preview--${size}`]}>
+			<img class="tm-preview__bg" src={tmBg.src} alt="" loading="lazy" />
+			<div class="tm-window">
+				<div class="tm-titlebar">
+					<span class="tm-titlebar__app">Task Manager</span>
+					<div class="tm-tabs" aria-hidden="true">
+						<span class="is-active">Performance</span>
+						<span>Processes</span>
+						<span>Startup</span>
+						<span>Users</span>
+						<span>Services</span>
+					</div>
+				</div>
+				<div class="tm-body">
+					<div class="tm-sidebar" aria-hidden="true">
+						<div class="tm-nav-item is-active">
+							<img src={tmCpuMini.src} alt="" />
+							<div>
+								<strong>CPU</strong>
+								<small>6% 1.94 GHz</small>
+							</div>
+						</div>
+						<div class="tm-nav-item">
+							<img src={tmMemMini.src} alt="" />
+							<div>
+								<strong>Memory</strong>
+								<small>2.5/15.9 GB (16%)</small>
+							</div>
+						</div>
+						<div class="tm-nav-item">
+							<img src={tmDiskMini.src} alt="" />
+							<div>
+								<strong>Disk 0 (SSD)</strong>
+								<small>8%</small>
+							</div>
+						</div>
+						<div class="tm-nav-item">
+							<img src={tmWifiMini.src} alt="" />
+							<div>
+								<strong>Wi-Fi</strong>
+								<small>R: 3.0 Mbps</small>
+							</div>
+						</div>
+						<div class="tm-nav-item">
+							<img src={tmGpuMini.src} alt="" />
+							<div>
+								<strong>GPU</strong>
+								<small>RTX 3070 · 4%</small>
+							</div>
+						</div>
+					</div>
+					<div class="tm-main">
+						<div class="tm-main__head">
+							<strong>CPU</strong>
+							<span>Intel® Core™ i7-11700 @ 4.90 GHz</span>
+						</div>
+						<div class="tm-graph">
+							<div class="tm-graph__grid"></div>
+							<img class="tm-graph__wave" src={tmCpuMain.src} alt="CPU utilization waveform" />
+						</div>
+						<div class="tm-stats" aria-hidden="true">
+							<div><span>Utilization</span><strong>6%</strong></div>
+							<div><span>Speed</span><strong>1.94 GHz</strong></div>
+							<div><span>Processes</span><strong>168</strong></div>
+							<div><span>Threads</span><strong>1851</strong></div>
+							<div><span>Handles</span><strong>86231</strong></div>
+							<div><span>Up time</span><strong>0:01:21:12</strong></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	) : project.customVisual === 'scout' ? (
+		<div class:list={['scout-preview', `scout-preview--${size}`]}>
+			<div class="scout-grid-bg" aria-hidden="true"></div>
+			<div class="scout-window">
+				<div class="scout-chrome">
+					<span class="scout-chrome__title">
+						<span class="scout-dot"></span>
+						Scout // Native Windows Computer Use
+					</span>
+					<span class="scout-chrome__badge">WINUI 3 + WIN32</span>
+				</div>
+				<div class="scout-split">
+					<div class="scout-trace">
+						<div class="scout-trace__row is-done">
+							<span>01</span>
+							<code>UIA.FindWindow("Explorer.exe")</code>
+							<em>12ms</em>
+						</div>
+						<div class="scout-trace__row is-done">
+							<span>02</span>
+							<code>Win32.SetForegroundWindow(hwnd)</code>
+							<em>3ms</em>
+						</div>
+						<div class="scout-trace__row is-done">
+							<span>03</span>
+							<code>Tree.Resolve("TabViewItem[Home]")</code>
+							<em>8ms</em>
+						</div>
+						<div class="scout-trace__row is-live">
+							<span>04</span>
+							<code>Agent.ExecuteAction()_</code>
+							<em>LIVE</em>
+						</div>
+					</div>
+					<div class="scout-target" aria-hidden="true">
+						<div class="scout-target__box">
+							<span class="scout-target__tag">UIA BoundingRect · [148, 92]</span>
+							<div class="scout-target__bars">
+								<i></i><i></i><i></i>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	) : project.coverImage ? (
+		<Image
+			src={project.coverImage}
+			alt={project.coverAlt}
+			class="project-visual-img"
+			loading={size === 'card' ? 'eager' : 'lazy'}
+			quality={88}
+		/>
+	) : null
+}
+
+<style>
+	.project-visual-img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center;
+		display: block;
+	}
+
+	/* Dark Task Manager faithful Figma recreation */
+	.tm-preview {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		overflow: hidden;
+		display: grid;
+		place-items: center;
+		padding: 6%;
+		background: #0d1321;
+	}
+
+	.tm-preview__bg {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		filter: saturate(1.05) brightness(0.86);
+	}
+
+	.tm-window {
+		position: relative;
+		z-index: 1;
+		width: 100%;
+		height: 100%;
+		background: rgb(28 30 34 / 0.88);
+		backdrop-filter: blur(18px);
+		border: 1px solid rgb(255 255 255 / 0.14);
+		border-radius: 6px;
+		box-shadow: 0 18px 36px rgb(0 0 0 / 0.55);
+		color: #f4f7fb;
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+		font-family: var(--font-sans);
+	}
+
+	.tm-titlebar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+		padding: 0.45rem 0.75rem;
+		border-bottom: 1px solid rgb(255 255 255 / 0.08);
+		font-size: 0.68rem;
+	}
+
+	.tm-titlebar__app {
+		font-weight: 600;
+		white-space: nowrap;
+	}
+
+	.tm-tabs {
+		display: flex;
+		gap: 0.65rem;
+		color: rgb(255 255 255 / 0.62);
+		overflow: hidden;
+	}
+
+	.tm-tabs .is-active {
+		color: #ffffff;
+		font-weight: 600;
+		border-bottom: 2px solid #4ab6f4;
+		padding-bottom: 2px;
+	}
+
+	.tm-body {
+		flex: 1;
+		display: grid;
+		grid-template-columns: 36% 64%;
+		min-height: 0;
+	}
+
+	.tm-sidebar {
+		padding: 0.45rem;
+		display: grid;
+		gap: 0.25rem;
+		border-right: 1px solid rgb(255 255 255 / 0.07);
+		align-content: start;
+	}
+
+	.tm-nav-item {
+		display: grid;
+		grid-template-columns: 2.2rem minmax(0, 1fr);
+		gap: 0.4rem;
+		align-items: center;
+		padding: 0.26rem 0.35rem;
+		border-radius: 3px;
+		font-size: 0.6rem;
+		line-height: 1.2;
+	}
+
+	.tm-nav-item.is-active {
+		background: rgb(255 255 255 / 0.08);
+		border-left: 2px solid #4ab6f4;
+	}
+
+	.tm-nav-item img {
+		width: 100%;
+		height: 1.35rem;
+		object-fit: cover;
+		border: 1px solid rgb(255 255 255 / 0.2);
+		border-radius: 2px;
+		background: #14171c;
+	}
+
+	.tm-nav-item strong {
+		display: block;
+		font-size: 0.62rem;
+	}
+
+	.tm-nav-item small {
+		display: block;
+		color: rgb(255 255 255 / 0.65);
+		font-size: 0.54rem;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.tm-main {
+		padding: 0.6rem 0.75rem;
+		background: #15171b;
+		display: flex;
+		flex-direction: column;
+		gap: 0.45rem;
+		min-height: 0;
+	}
+
+	.tm-main__head {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 0.5rem;
+		font-size: 0.78rem;
+	}
+
+	.tm-main__head span {
+		font-size: 0.58rem;
+		color: rgb(255 255 255 / 0.62);
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.tm-graph {
+		position: relative;
+		flex: 1;
+		min-height: 4.5rem;
+		border: 1.5px solid #4ab6f4;
+		border-radius: 3px;
+		overflow: hidden;
+		background: #111419;
+	}
+
+	.tm-graph__grid {
+		position: absolute;
+		inset: 0;
+		background-image:
+			linear-gradient(to right, rgb(74 182 244 / 0.14) 1px, transparent 1px),
+			linear-gradient(to bottom, rgb(74 182 244 / 0.14) 1px, transparent 1px);
+		background-size: 20px 20px;
+	}
+
+	.tm-graph__wave {
+		position: absolute;
+		inset: auto 0 0 0;
+		width: 100%;
+		height: 36%;
+		object-fit: cover;
+	}
+
+	.tm-stats {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 0.3rem 0.5rem;
+		font-size: 0.58rem;
+	}
+
+	.tm-stats span {
+		display: block;
+		color: rgb(255 255 255 / 0.58);
+	}
+
+	.tm-stats strong {
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+	}
+
+	/* Scout Windows AI Agent preview */
+	.scout-preview {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		background: linear-gradient(135deg, #0b162a 0%, #101d36 55%, #0a0f1a 100%);
+		display: grid;
+		place-items: center;
+		padding: 6%;
+		overflow: hidden;
+	}
+
+	.scout-grid-bg {
+		position: absolute;
+		inset: 0;
+		background-image:
+			linear-gradient(to right, rgb(94 231 255 / 0.08) 1px, transparent 1px),
+			linear-gradient(to bottom, rgb(94 231 255 / 0.08) 1px, transparent 1px);
+		background-size: 24px 24px;
+	}
+
+	.scout-window {
+		position: relative;
+		z-index: 1;
+		width: 100%;
+		height: 100%;
+		background: rgb(16 22 33 / 0.92);
+		border: 1px solid rgb(96 165 250 / 0.32);
+		box-shadow: 0 18px 36px rgb(0 0 0 / 0.5);
+		display: flex;
+		flex-direction: column;
+		color: #e2e8f0;
+		overflow: hidden;
+	}
+
+	.scout-chrome {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0.5rem 0.75rem;
+		border-bottom: 1px solid rgb(255 255 255 / 0.09);
+		font-family: var(--font-mono);
+		font-size: 0.64rem;
+	}
+
+	.scout-chrome__title {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		font-weight: 700;
+	}
+
+	.scout-dot {
+		width: 0.5rem;
+		height: 0.5rem;
+		border-radius: 50%;
+		background: #38bdf8;
+		box-shadow: 0 0 10px #38bdf8;
+	}
+
+	.scout-chrome__badge {
+		padding: 0.14rem 0.45rem;
+		border-radius: 999px;
+		background: rgb(56 189 248 / 0.16);
+		color: #7dd3fc;
+		font-size: 0.56rem;
+		font-weight: 700;
+	}
+
+	.scout-split {
+		flex: 1;
+		display: grid;
+		grid-template-columns: 1.35fr 0.85fr;
+		min-height: 0;
+	}
+
+	.scout-trace {
+		padding: 0.65rem 0.75rem;
+		display: grid;
+		gap: 0.4rem;
+		align-content: center;
+		font-family: var(--font-mono);
+		font-size: 0.62rem;
+	}
+
+	.scout-trace__row {
+		display: grid;
+		grid-template-columns: 1.4rem minmax(0, 1fr) auto;
+		gap: 0.4rem;
+		align-items: center;
+		padding: 0.32rem 0.45rem;
+		background: rgb(255 255 255 / 0.04);
+		border-left: 2px solid #22c55e;
+	}
+
+	.scout-trace__row.is-live {
+		border-left-color: #38bdf8;
+		background: rgb(56 189 248 / 0.12);
+	}
+
+	.scout-trace__row span {
+		color: rgb(255 255 255 / 0.5);
+	}
+
+	.scout-trace__row code {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.scout-trace__row em {
+		font-style: normal;
+		color: #7dd3fc;
+		font-size: 0.56rem;
+	}
+
+	.scout-target {
+		padding: 0.65rem;
+		border-left: 1px solid rgb(255 255 255 / 0.08);
+		display: grid;
+		place-items: center;
+	}
+
+	.scout-target__box {
+		width: 100%;
+		height: 100%;
+		border: 1.5px dashed #38bdf8;
+		background: rgb(56 189 248 / 0.06);
+		padding: 0.5rem;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+	}
+
+	.scout-target__tag {
+		font-family: var(--font-mono);
+		font-size: 0.55rem;
+		color: #7dd3fc;
+	}
+
+	.scout-target__bars {
+		display: grid;
+		gap: 0.32rem;
+	}
+
+	.scout-target__bars i {
+		display: block;
+		height: 0.42rem;
+		background: rgb(255 255 255 / 0.2);
+	}
+
+	.scout-target__bars i:nth-child(2) {
+		width: 72%;
+	}
+
+	.scout-target__bars i:nth-child(3) {
+		width: 54%;
+	}
+
+	.tm-preview--full .tm-titlebar {
+		font-size: 0.85rem;
+		padding: 0.65rem 1rem;
+	}
+
+	.tm-preview--full .tm-nav-item strong {
+		font-size: 0.8rem;
+	}
+
+	.tm-preview--full .tm-nav-item small {
+		font-size: 0.72rem;
+	}
+
+	.tm-preview--full .tm-main__head {
+		font-size: 1.05rem;
+	}
+
+	.tm-preview--full .tm-main__head span {
+		font-size: 0.78rem;
+	}
+
+	.tm-preview--full .tm-stats {
+		font-size: 0.78rem;
+	}
+
+	.tm-preview--full .tm-stats strong {
+		font-size: 0.92rem;
+	}
+
+	.scout-preview--full .scout-chrome {
+		font-size: 0.84rem;
+		padding: 0.75rem 1rem;
+	}
+
+	.scout-preview--full .scout-trace {
+		font-size: 0.82rem;
+		padding: 1rem;
+	}
+
+	@media (max-width: 34rem) {
+		.tm-tabs {
+			display: none;
+		}
+		.scout-split {
+			grid-template-columns: 1fr;
+		}
+		.scout-target {
+			display: none;
+		}
+	}
+</style>

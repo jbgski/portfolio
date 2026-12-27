@@ -15,100 +15,200 @@ const posts = (await getCollection('blog')).sort(
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-		<style>
-			main {
-				width: 960px;
-			}
-			ul {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 2rem;
-				list-style-type: none;
-				margin: 0;
-				padding: 0;
-			}
-			ul li {
-				width: calc(50% - 1rem);
-			}
-			ul li * {
-				text-decoration: none;
-				transition: 0.2s ease;
-			}
-			ul li:first-child {
-				width: 100%;
-				margin-bottom: 1rem;
-				text-align: center;
-			}
-			ul li:first-child img {
-				width: 100%;
-			}
-			ul li:first-child .title {
-				font-size: 2.369rem;
-			}
-			ul li img {
-				margin-bottom: 0.5rem;
-				border-radius: 12px;
-			}
-			ul li a {
-				display: block;
-			}
-			.title {
-				margin: 0;
-				color: rgb(var(--black));
-				line-height: 1;
-			}
-			.date {
-				margin: 0;
-				color: rgb(var(--gray));
-			}
-			ul li a:hover h4,
-			ul li a:hover .date {
-				color: rgb(var(--accent));
-			}
-			ul a:hover img {
-				box-shadow: var(--box-shadow);
-			}
-			@media (max-width: 720px) {
-				ul {
-					gap: 0.5em;
-				}
-				ul li {
-					width: 100%;
-					text-align: center;
-				}
-				ul li:first-child {
-					margin-bottom: 0;
-				}
-				ul li:first-child .title {
-					font-size: 1.563em;
-				}
-			}
-		</style>
+		<BaseHead title={`Blog — ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
 	</head>
 	<body>
-		<Header />
+		<Header active="blog" />
 		<main>
-			<section>
-				<ul>
-					{
-						posts.map((post) => (
-							<li>
-								<a href={`/blog/${post.id}/`}>
-									{post.data.heroImage && (
-										<Image width={720} height={360} src={post.data.heroImage} alt="" />
-									)}
-									<h4 class="title">{post.data.title}</h4>
-									<p class="date">
-										<FormattedDate date={post.data.pubDate} />
-									</p>
-								</a>
-							</li>
-						))
-					}
-				</ul>
+			<section class="blog-index-header">
+				<div class="blog-index-header__top">
+					<p class="swiss-kicker">WRITING // ARCHIVE</p>
+					<a class="swiss-pill swiss-pill--sm" href="/rss.xml">RSS Feed ↗</a>
+				</div>
+				<h1>Engineering &amp; design notes.</h1>
+				<p class="blog-index-header__lead">
+					Writing about <span class="hand-mark">native Windows internals</span>, WinUI, building Paper,
+					maintaining open-source integrations, and designing Scout.
+				</p>
 			</section>
+
+			<ul class="blog-archive">
+				{
+					posts.map((post, idx) => (
+						<li>
+							<a class="blog-card" href={`/blog/${post.id}/`}>
+								{post.data.heroImage && (
+									<div class="blog-card__img">
+										<Image width={720} src={post.data.heroImage} alt={post.data.title} quality={86} />
+									</div>
+								)}
+								<div class="blog-card__content">
+									<div class="blog-card__meta">
+										<span>0{idx + 1}</span>
+										<FormattedDate date={post.data.pubDate} />
+										{post.data.readingTime && <span>{post.data.readingTime}</span>}
+									</div>
+									<h2>{post.data.title}</h2>
+									<p>{post.data.description}</p>
+									<span class="blog-card__action">
+										Read post <span aria-hidden="true">→</span>
+									</span>
+								</div>
+							</a>
+						</li>
+					))
+				}
+			</ul>
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<style>
+	.blog-index-header {
+		padding-top: var(--space-4);
+		padding-bottom: var(--space-8);
+		border-bottom: var(--border-width) solid var(--border-strong);
+	}
+
+	.blog-index-header__top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-3);
+	}
+
+	.blog-index-header h1 {
+		margin-top: var(--space-4);
+		font-size: clamp(2.2rem, 5vw, 4.1rem);
+	}
+
+	.blog-index-header__lead {
+		margin: var(--space-4) 0 0;
+		font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+		color: var(--text-secondary);
+		max-width: 52ch;
+	}
+
+	.blog-archive {
+		margin: var(--space-8) 0 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		gap: var(--space-6);
+	}
+
+	.blog-card {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(14rem, 0.85fr) minmax(0, 1.35fr);
+		border: var(--border-width) solid var(--border-strong);
+		background: var(--surface-base);
+		color: var(--text-primary);
+		text-decoration: none;
+		box-shadow: var(--shadow-clean);
+		overflow: hidden;
+		isolation: isolate;
+		transition: color var(--motion-standard), box-shadow var(--motion-fast), transform var(--motion-fast);
+	}
+
+	.blog-card::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: var(--text-primary);
+		transform: scaleX(0);
+		transform-origin: right center;
+		transition: transform var(--motion-standard);
+	}
+
+	.blog-card:hover,
+	.blog-card:focus-visible {
+		color: var(--surface-base);
+		box-shadow: var(--shadow-raised);
+		transform: translateY(-2px);
+	}
+
+	.blog-card:hover::before,
+	.blog-card:focus-visible::before {
+		transform: scaleX(1);
+		transform-origin: left center;
+	}
+
+	.blog-card__img {
+		border-right: var(--border-width) solid var(--border-default);
+		background: #0d1118;
+		overflow: hidden;
+	}
+
+	.blog-card__img img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.blog-card__content {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3);
+		padding: clamp(1.25rem, 3.5vw, 2.25rem);
+	}
+
+	.blog-card__meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+		font-family: var(--font-mono);
+		font-size: 0.76rem;
+		font-weight: 700;
+		color: var(--text-muted);
+		transition: color var(--motion-standard);
+	}
+
+	.blog-card h2 {
+		font-size: clamp(1.35rem, 2.5vw, 2rem);
+		color: inherit;
+	}
+
+	.blog-card p {
+		margin: 0;
+		color: var(--text-secondary);
+		transition: color var(--motion-standard);
+	}
+
+	.blog-card__action {
+		align-self: flex-start;
+		margin-top: auto;
+		padding: 0.38rem 0.9rem;
+		border-radius: var(--radius-round);
+		border: var(--border-width) solid var(--border-strong);
+		font-size: 0.82rem;
+		font-weight: 600;
+		transition: border-color var(--motion-standard);
+	}
+
+	.blog-card:hover .blog-card__meta,
+	.blog-card:hover p,
+	.blog-card:focus-visible .blog-card__meta,
+	.blog-card:focus-visible p {
+		color: color-mix(in srgb, var(--surface-base) 80%, transparent);
+	}
+
+	.blog-card:hover .blog-card__action,
+	.blog-card:focus-visible .blog-card__action {
+		border-color: var(--surface-base);
+	}
+
+	@media (max-width: 48rem) {
+		.blog-card {
+			grid-template-columns: 1fr;
+		}
+
+		.blog-card__img {
+			border-right: 0;
+			border-bottom: var(--border-width) solid var(--border-default);
+			aspect-ratio: 16 / 9;
+		}
+	}
+</style>

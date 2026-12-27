@@ -1,90 +1,200 @@
 ---
-import { Image } from "astro:assets";
-import type { CollectionEntry } from "astro:content";
-import BaseHead from "../components/BaseHead.astro";
-import Footer from "../components/Footer.astro";
-import FormattedDate from "../components/FormattedDate.astro";
-import Header from "../components/Header.astro";
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
 
-type Props = CollectionEntry<"blog">["data"];
+type Props = CollectionEntry<'blog'>['data'];
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, tags, readingTime } = Astro.props;
 ---
 
+<!doctype html>
 <html lang="en">
-  <head>
-    <BaseHead title={title} description={description} />
-    <style>
-      main {
-        width: calc(100% - 2em);
-        max-width: 100%;
-        margin: 0;
-      }
-      .hero-image {
-        width: 100%;
-      }
-      .hero-image img {
-        display: block;
-        margin: 0 auto;
-        border-radius: 12px;
-        box-shadow: var(--box-shadow);
-      }
-      .prose {
-        width: 720px;
-        max-width: calc(100% - 2em);
-        margin: auto;
-        padding: 1em;
-        color: rgb(var(--gray-dark));
-      }
-      .title {
-        margin-bottom: 1em;
-        padding: 1em 0;
-        text-align: center;
-        line-height: 1;
-      }
-      .title h1 {
-        margin: 0 0 0.5em 0;
-      }
-      .date {
-        margin-bottom: 0.5em;
-        color: rgb(var(--gray));
-      }
-      .last-updated-on {
-        font-style: italic;
-      }
-    </style>
-  </head>
+	<head>
+		<BaseHead title={`${title} — Jakub`} description={description} image={heroImage} />
+	</head>
+	<body>
+		<Header active="blog" />
+		<main class="post-main">
+			<article class="post-article">
+				<div class="post-back-row">
+					<a class="swiss-pill swiss-pill--sm" href="/blog">
+						<span aria-hidden="true">←</span> All writing
+					</a>
+					<span class="post-meta-mono">
+						<FormattedDate date={pubDate} />
+						{readingTime && <> · {readingTime}</>}
+					</span>
+				</div>
 
-  <body>
-    <Header />
-    <main>
-      <article>
-        <div class="hero-image">
-          {
-            heroImage && (
-              <Image width={1020} height={510} src={heroImage} alt="" />
-            )
-          }
-        </div>
-        <div class="prose">
-          <div class="title">
-            <div class="date">
-              <FormattedDate date={pubDate} />
-              {
-                updatedDate && (
-                  <div class="last-updated-on">
-                    Last updated on <FormattedDate date={updatedDate} />
-                  </div>
-                )
-              }
-            </div>
-            <h1>{title}</h1>
-            <hr />
-          </div>
-          <slot />
-        </div>
-      </article>
-    </main>
-    <Footer />
-  </body>
+				<header class="post-header">
+					{tags && tags.length > 0 && (
+						<div class="post-tags">
+							{tags.map((tag) => (
+								<span class="post-tag">{tag}</span>
+							))}
+						</div>
+					)}
+					<h1>{title}</h1>
+					<p class="post-lead">{description}</p>
+					{updatedDate && (
+						<p class="post-updated">
+							Updated <FormattedDate date={updatedDate} />
+						</p>
+					)}
+				</header>
+
+				{heroImage && (
+					<figure class="post-hero">
+						<Image width={1200} src={heroImage} alt={title} quality={90} />
+					</figure>
+				)}
+
+				<div class="post-prose">
+					<slot />
+				</div>
+			</article>
+		</main>
+		<Footer />
+	</body>
 </html>
+
+<style>
+	.post-article {
+		max-width: 58rem;
+		margin-inline: auto;
+	}
+
+	.post-back-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-3);
+		padding-bottom: var(--space-5);
+		border-bottom: var(--border-width) solid var(--border-default);
+	}
+
+	.post-meta-mono {
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		font-weight: 700;
+		color: var(--text-muted);
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+	}
+
+	.post-header {
+		padding-block: var(--space-8);
+		border-bottom: var(--border-width) solid var(--border-strong);
+	}
+
+	.post-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin-bottom: var(--space-4);
+	}
+
+	.post-tag {
+		padding: 0.2rem 0.55rem;
+		border: var(--border-width) solid var(--border-default);
+		background: var(--surface-base);
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		font-weight: 700;
+		color: var(--accent-primary);
+		text-transform: uppercase;
+	}
+
+	.post-header h1 {
+		font-size: clamp(2rem, 4.8vw, 3.75rem);
+		letter-spacing: -0.055em;
+	}
+
+	.post-lead {
+		margin: var(--space-4) 0 0;
+		font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+		color: var(--text-secondary);
+		max-width: 54ch;
+		line-height: 1.5;
+	}
+
+	.post-updated {
+		margin: var(--space-3) 0 0;
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		color: var(--text-muted);
+	}
+
+	.post-hero {
+		margin: var(--space-8) 0 0;
+		border: var(--border-width) solid var(--border-strong);
+		background: var(--surface-base);
+		box-shadow: var(--shadow-raised);
+		overflow: hidden;
+	}
+
+	.post-hero img {
+		width: 100%;
+		height: auto;
+	}
+
+	.post-prose {
+		max-width: var(--reading-width);
+		margin: var(--space-10) auto 0;
+		font-family: var(--font-serif);
+		font-size: 1.125rem;
+		line-height: 1.75;
+		color: var(--text-primary);
+	}
+
+	.post-prose :global(h2) {
+		margin: var(--space-10) 0 var(--space-3);
+		font-family: var(--font-sans);
+		font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+	}
+
+	.post-prose :global(h3) {
+		margin: var(--space-8) 0 var(--space-2);
+		font-family: var(--font-sans);
+		font-size: 1.2rem;
+	}
+
+	.post-prose :global(ul),
+	.post-prose :global(ol) {
+		margin: 0 0 var(--space-5);
+		padding-left: 1.35rem;
+	}
+
+	.post-prose :global(li + li) {
+		margin-top: 0.4rem;
+	}
+
+	.post-prose :global(blockquote) {
+		margin: var(--space-6) 0;
+		padding: var(--space-4) var(--space-5);
+		border-left: 3px solid var(--accent-primary);
+		background: var(--surface-base);
+		font-style: italic;
+	}
+
+	.post-prose :global(pre) {
+		margin: var(--space-6) 0;
+		padding: var(--space-4);
+		border: var(--border-width) solid var(--border-strong);
+		background: var(--surface-base);
+		overflow-x: auto;
+		font-size: 0.9rem;
+	}
+
+	.post-prose :global(:not(pre) > code) {
+		padding: 0.12rem 0.35rem;
+		background: var(--surface-subtle);
+		border: var(--border-width) solid var(--border-default);
+		font-size: 0.88em;
+	}
+</style>

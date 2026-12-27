@@ -1,46 +1,217 @@
 ---
-import { SITE_TITLE } from "../consts";
-import HeaderLink from "./HeaderLink.astro";
+import { SITE_DOMAIN } from '../consts';
+
+interface Props {
+	active?: 'home' | 'blog';
+}
+
+const { active = 'home' } = Astro.props;
 ---
 
-<header>
-  <nav>
-    <h2><a href="/">{SITE_TITLE}</a></h2>
-    <div class="internal-links">
-      <HeaderLink href="/">Home</HeaderLink>
-      <HeaderLink href="/blog">Blog</HeaderLink>
-    </div>
-  </nav>
-</header>
-<style>
-  header {
-    margin: 0;
-    padding: 0 1em;
-    background: white;
-    box-shadow: 0 2px 8px rgba(var(--black), 5%);
-  }
-  h2 {
-    margin: 0;
-    font-size: 1em;
-  }
+<header class="site-header" data-site-header>
+	<div class="site-header__inner">
+		<a class="site-brand" href="/" aria-label="Jakub portfolio home">
+			<span class="site-brand__dot" aria-hidden="true"></span>
+			<span class="site-brand__name">{SITE_DOMAIN}</span>
+			<span class="site-brand__tag">JAKUB</span>
+		</a>
 
-  h2 a,
-  h2 a.active {
-    text-decoration: none;
-  }
-  nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  nav a {
-    padding: 1em 0.5em;
-    color: var(--black);
-    border-bottom: 4px solid transparent;
-    text-decoration: none;
-  }
-  nav a.active {
-    text-decoration: none;
-    border-bottom-color: var(--accent);
-  }
+		<nav class="site-nav" aria-label="Primary">
+			<a class:list={['swiss-pill swiss-pill--sm', { 'is-current': active === 'home' }]} href="/#projects">
+				Projects
+			</a>
+			<a class="swiss-pill swiss-pill--sm" href="/#stack">
+				Stack &amp; Press
+			</a>
+			<a class:list={['swiss-pill swiss-pill--sm', { 'is-current': active === 'blog' }]} href="/blog">
+				Blog
+			</a>
+			<button
+				type="button"
+				class="swiss-pill swiss-pill--sm theme-toggle"
+				data-theme-toggle
+				aria-label="Toggle color theme"
+				title="Toggle light or dark theme"
+			>
+				<svg class="theme-icon theme-icon--sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+					<circle cx="12" cy="12" r="4" />
+					<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+				</svg>
+				<svg class="theme-icon theme-icon--moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+					<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+				</svg>
+				<span data-theme-label>Theme</span>
+			</button>
+		</nav>
+	</div>
+</header>
+
+<style>
+	.site-header {
+		position: fixed;
+		inset: 0 0 auto;
+		z-index: 40;
+		height: var(--header-height);
+		border-bottom: var(--border-width) solid var(--border-default);
+		background: color-mix(in srgb, var(--surface-canvas) 84%, transparent);
+		backdrop-filter: blur(14px) saturate(1.1);
+		-webkit-backdrop-filter: blur(14px) saturate(1.1);
+		transition: border-color var(--motion-fast), box-shadow var(--motion-fast);
+	}
+
+	.site-header[data-scrolled="true"] {
+		border-bottom-color: var(--border-strong);
+		box-shadow: var(--shadow-clean);
+	}
+
+	.site-header__inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-4);
+		width: min(calc(100% - (var(--page-gutter) * 2)), var(--page-width));
+		height: 100%;
+		margin-inline: auto;
+	}
+
+	.site-brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		color: var(--text-primary);
+		text-decoration: none;
+		font-weight: 700;
+		letter-spacing: -0.03em;
+	}
+
+	.site-brand__dot {
+		width: 0.65rem;
+		height: 0.65rem;
+		border-radius: var(--radius-circle);
+		background: var(--accent-primary);
+		transition: transform var(--motion-fast);
+	}
+
+	.site-brand:hover .site-brand__dot {
+		transform: scale(1.25);
+	}
+
+	.site-brand__name {
+		font-size: 1rem;
+	}
+
+	.site-brand__tag {
+		padding: 0.14rem 0.45rem;
+		border: var(--border-width) solid var(--border-default);
+		border-radius: var(--radius-none);
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		color: var(--text-secondary);
+		background: var(--surface-base);
+	}
+
+	.site-nav {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+	}
+
+	.swiss-pill.is-current {
+		background: var(--text-primary);
+		border-color: var(--text-primary);
+		color: var(--surface-base);
+		--wipe-bg: var(--accent-primary);
+		--wipe-fg: var(--color-white);
+	}
+
+	.theme-toggle {
+		min-width: 5.4rem;
+	}
+
+	.theme-icon--moon {
+		display: none;
+	}
+
+	:global(:root[data-theme="dark"]) .theme-icon--sun {
+		display: none;
+	}
+
+	:global(:root[data-theme="dark"]) .theme-icon--moon {
+		display: block;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:global(:root:not([data-theme="light"])) .theme-icon--sun {
+			display: none;
+		}
+		:global(:root:not([data-theme="light"])) .theme-icon--moon {
+			display: block;
+		}
+	}
+
+	@media (max-width: 40rem) {
+		.site-brand__tag {
+			display: none;
+		}
+
+		.site-nav {
+			gap: 0.3rem;
+		}
+
+		.swiss-pill--sm {
+			padding: 0.34rem 0.62rem;
+			font-size: 0.74rem;
+		}
+
+		.theme-toggle {
+			min-width: auto;
+		}
+
+		.theme-toggle [data-theme-label] {
+			display: none;
+		}
+	}
 </style>
+
+<script>
+	const setupHeader = () => {
+		const header = document.querySelector<HTMLElement>('[data-site-header]');
+		const onScroll = () => {
+			if (!header) return;
+			header.dataset.scrolled = window.scrollY > 12 ? 'true' : 'false';
+		};
+		window.addEventListener('scroll', onScroll, { passive: true });
+		onScroll();
+
+		const isDark = () => {
+			const explicit = document.documentElement.getAttribute('data-theme');
+			if (explicit === 'dark') return true;
+			if (explicit === 'light') return false;
+			return window.matchMedia('(prefers-color-scheme: dark)').matches;
+		};
+
+		const syncButton = () => {
+			const btn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+			const label = btn?.querySelector<HTMLElement>('[data-theme-label]');
+			if (!btn || !label) return;
+			const dark = isDark();
+			label.textContent = dark ? 'Dark' : 'Light';
+			btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+		};
+
+		document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+			const next = isDark() ? 'light' : 'dark';
+			document.documentElement.setAttribute('data-theme', next);
+			try {
+				localStorage.setItem('portfolio-theme', next);
+			} catch {}
+			syncButton();
+		});
+
+		syncButton();
+	};
+
+	setupHeader();
+</script>
