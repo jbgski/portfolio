@@ -22,10 +22,9 @@ const posts = (await getCollection('blog')).sort(
 		<main>
 			<section class="blog-index-header">
 				<div class="blog-index-header__top">
-					<p class="swiss-label">Writing</p>
+					<h1>Engineering &amp; design notes.</h1>
 					<a class="swiss-pill swiss-pill--sm" href="/rss.xml">RSS Feed ↗</a>
 				</div>
-				<h1>Engineering &amp; design notes.</h1>
 				<p class="blog-index-header__lead">
 					Field notes on <span class="hand-mark">native Windows internals</span>, building Paper,
 					maintaining open-source integrations, and designing Scout.
@@ -79,7 +78,6 @@ const posts = (await getCollection('blog')).sort(
 	}
 
 	.blog-index-header h1 {
-		margin-top: var(--space-4);
 		font-size: clamp(2.2rem, 5vw, 4.1rem);
 	}
 
@@ -147,8 +145,8 @@ const posts = (await getCollection('blog')).sort(
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--space-3);
-		font-family: var(--font-mono);
-		font-size: 0.76rem;
+		font-family: var(--font-sans);
+		font-size: 0.82rem;
 		font-weight: 600;
 		color: var(--text-muted);
 	}

@@ -12,21 +12,31 @@ const { project, size = 'card' } = Astro.props;
 
 {
 	project.customVisual === 'scout' ? (
-		<div class:list={['scout-plate', `scout-plate--${size}`]}>
-			<div class="scout-plate__glow" aria-hidden="true"></div>
-			<div class="scout-plate__center">
-				<span class="scout-plate__squircle" aria-hidden="true">
-					<svg viewBox="0 0 24 24" fill="none">
-						<path d="M7.5 6.8L17.8 11.4L12.6 13.3L10.7 18.5L7.5 6.8Z" fill="#FFFFFF" />
-					</svg>
-				</span>
-				<strong class="scout-plate__title">Scout</strong>
-				<span class="scout-plate__sub">Native Windows Computer Use</span>
+		<div class:list={['scout-spec', `scout-spec--${size}`]}>
+			<div class="scout-spec__head">
+				<span class="scout-spec__title">Scout Runtime</span>
+				<span class="scout-spec__tag">In development</span>
 			</div>
-			<div class="scout-plate__meta" aria-hidden="true">
+
+			<div class="scout-spec__trace mono-data" aria-label="Scout OS inspection pipeline">
+				<div class="scout-spec__step">
+					<span class="scout-spec__idx">01</span>
+					<span>Resolve Win32 <kbd>HWND</kbd> &amp; process bounds</span>
+				</div>
+				<div class="scout-spec__step">
+					<span class="scout-spec__idx">02</span>
+					<span>Query <kbd>IUIAutomationElement</kbd> tree &amp; patterns</span>
+				</div>
+				<div class="scout-spec__step">
+					<span class="scout-spec__idx">03</span>
+					<span>Verify visual state &amp; dispatch scoped input</span>
+				</div>
+			</div>
+
+			<div class="scout-spec__foot">
+				<span>C#</span>
 				<span>WinUI 3</span>
-				<span>UI Automation</span>
-				<span>Win32 · WinRT</span>
+				<span>Win32 / UIA</span>
 			</div>
 		</div>
 	) : project.coverImage ? (
@@ -49,98 +59,96 @@ const { project, size = 'card' } = Astro.props;
 		display: block;
 	}
 
-	/* Minimal Apple-inspired hardware plate for Scout */
-	.scout-plate {
-		position: relative;
+	/* Matte Swiss architectural plate for Scout (no radial neon glow or placeholder icon) */
+	.scout-spec {
 		width: 100%;
 		height: 100%;
 		display: flex;
 		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		padding: 1.25rem;
-		background: radial-gradient(circle at 50% 34%, #102a52 0%, #091224 60%, #060911 100%);
-		color: #f8fafc;
-		overflow: hidden;
-		text-align: center;
+		justify-content: space-between;
+		padding: 1.05rem;
+		background: #0e1118;
+		color: #f4f4f0;
+		text-align: left;
 	}
 
-	.scout-plate__glow {
-		position: absolute;
-		width: 65%;
-		aspect-ratio: 1;
-		border-radius: 50%;
-		background: radial-gradient(circle, rgb(77 141 255 / 0.25) 0%, transparent 68%);
-		pointer-events: none;
+	.scout-spec__head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem;
+		padding-bottom: 0.55rem;
+		border-bottom: 1px solid rgb(244 244 240 / 0.14);
 	}
 
-	.scout-plate__center {
-		position: relative;
-		z-index: 1;
+	.scout-spec__title {
+		font-weight: 700;
+		font-size: 1rem;
+		letter-spacing: -0.03em;
+	}
+
+	.scout-spec__tag {
+		font-size: 0.68rem;
+		font-weight: 600;
+		color: #7ca8ff;
+	}
+
+	.scout-spec__trace {
 		display: grid;
-		justify-items: center;
+		gap: 0.42rem;
+		margin-block: auto;
+		padding-block: 0.35rem;
+		font-size: 0.66rem;
+		line-height: 1.35;
+		color: #c8ccd6;
+	}
+
+	.scout-spec__step {
+		display: flex;
+		align-items: baseline;
 		gap: 0.45rem;
 	}
 
-	.scout-plate__squircle {
-		display: grid;
-		place-items: center;
-		width: 3rem;
-		height: 3rem;
-		border-radius: 25%;
-		background: linear-gradient(145deg, #2584f4 0%, #0047b3 100%);
-		border: 1px solid rgb(255 255 255 / 0.28);
-		box-shadow:
-			0 14px 28px rgb(0 0 0 / 0.45),
-			inset 0 1px 0 rgb(255 255 255 / 0.42);
-	}
-
-	.scout-plate__squircle svg {
-		width: 62%;
-		height: 62%;
-	}
-
-	.scout-plate__title {
-		font-size: 1.25rem;
+	.scout-spec__idx {
+		color: #7ca8ff;
 		font-weight: 700;
-		letter-spacing: -0.04em;
-		line-height: 1;
-		margin-top: 0.2rem;
+		flex-shrink: 0;
 	}
 
-	.scout-plate__sub {
-		font-size: 0.72rem;
-		color: rgb(226 232 240 / 0.74);
+	.scout-spec__step kbd {
+		color: #ffffff;
+		font-weight: 600;
 	}
 
-	.scout-plate__meta {
-		position: absolute;
-		inset: auto 0 0.75rem 0;
-		z-index: 1;
+	.scout-spec__foot {
 		display: flex;
-		justify-content: center;
-		gap: 0.9rem;
-		font-family: var(--font-mono);
-		font-size: 0.62rem;
-		color: rgb(148 163 184 / 0.85);
+		justify-content: space-between;
+		padding-top: 0.5rem;
+		border-top: 1px solid rgb(244 244 240 / 0.14);
+		font-size: 0.68rem;
+		font-weight: 600;
+		color: #9398a6;
 	}
 
-	.scout-plate--full .scout-plate__squircle {
-		width: 4.5rem;
-		height: 4.5rem;
+	.scout-spec--full {
+		padding: clamp(1.5rem, 3.5vw, 2.5rem);
 	}
 
-	.scout-plate--full .scout-plate__title {
-		font-size: 2rem;
+	.scout-spec--full .scout-spec__title {
+		font-size: 1.5rem;
 	}
 
-	.scout-plate--full .scout-plate__sub {
-		font-size: 0.96rem;
+	.scout-spec--full .scout-spec__tag {
+		font-size: 0.84rem;
 	}
 
-	.scout-plate--full .scout-plate__meta {
-		bottom: 1.25rem;
-		font-size: 0.76rem;
-		gap: 1.5rem;
+	.scout-spec--full .scout-spec__trace {
+		gap: 0.85rem;
+		font-size: 0.92rem;
+	}
+
+	.scout-spec--full .scout-spec__foot {
+		font-size: 0.84rem;
+		padding-top: 0.85rem;
 	}
 </style>

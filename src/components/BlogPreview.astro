@@ -9,10 +9,7 @@ const posts = (await getCollection('blog'))
 
 <section id="blog" class="blog-section" aria-labelledby="blog-heading">
 	<div class="blog-section__header">
-		<div>
-			<p class="swiss-label">Writing</p>
-			<h2 id="blog-heading">Notes on software &amp; systems.</h2>
-		</div>
+		<h2 id="blog-heading">Writing. <span class="heading-muted">Notes on software &amp; systems.</span></h2>
 
 		<div class="blog-section__actions">
 			<a class="swiss-pill swiss-pill--sm" href="/rss.xml">RSS</a>
@@ -30,7 +27,7 @@ const posts = (await getCollection('blog'))
 						<div class="blog-entry__top">
 							<span class="blog-entry__date">
 								<FormattedDate date={post.data.pubDate} />
-								{post.data.readingTime && <> · {post.data.readingTime}</>}
+								{post.data.readingTime && <>, {post.data.readingTime}</>}
 							</span>
 							{post.data.tags && post.data.tags.length > 0 && (
 								<span class="blog-entry__tag">{post.data.tags[0]}</span>
@@ -62,13 +59,12 @@ const posts = (await getCollection('blog'))
 		align-items: flex-end;
 		justify-content: space-between;
 		gap: var(--space-4);
-		margin-bottom: var(--space-6);
+		margin-bottom: var(--space-2);
 		padding-top: var(--space-8);
 		border-top: var(--border-width) solid var(--border-strong);
 	}
 
 	.blog-section__header h2 {
-		margin-top: var(--space-2);
 		font-size: clamp(1.65rem, 3.2vw, 2.5rem);
 	}
 
@@ -83,27 +79,21 @@ const posts = (await getCollection('blog'))
 		padding: 0;
 		list-style: none;
 		display: grid;
-		gap: var(--space-4);
 	}
 
 	.blog-entry {
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-3);
-		padding: clamp(1.25rem, 3vw, 2rem);
-		border: var(--border-width) solid var(--border-strong);
-		background: var(--surface-base);
+		padding-block: clamp(1.4rem, 3vw, 2.1rem);
+		border-bottom: var(--border-width) solid var(--border-default);
 		color: var(--text-primary);
 		text-decoration: none;
-		box-shadow: var(--shadow-clean);
-		transition: border-color var(--motion-fast), box-shadow var(--motion-fast), transform var(--motion-fast);
+		transition: border-color var(--motion-fast);
 	}
 
-	.blog-entry:hover,
-	.blog-entry:focus-visible {
-		border-color: var(--accent-primary);
-		box-shadow: var(--shadow-raised);
-		transform: translateY(-2px);
+	.blog-list li:last-child .blog-entry {
+		border-bottom: 0;
 	}
 
 	.blog-entry__top {
@@ -116,16 +106,14 @@ const posts = (await getCollection('blog'))
 
 	.blog-entry__date,
 	.blog-entry__tag {
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
+		font-family: var(--font-sans);
+		font-size: 0.82rem;
 		font-weight: 600;
 		color: var(--text-muted);
 	}
 
 	.blog-entry__tag {
 		color: var(--accent-primary);
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
 	}
 
 	.blog-entry h3 {

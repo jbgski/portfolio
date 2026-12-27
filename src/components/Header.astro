@@ -10,39 +10,37 @@ const { active = 'home' } = Astro.props;
 
 <header class="site-header" data-site-header>
 	<div class="site-header__inner">
-		<a class="site-brand" href="/" aria-label="Jakub home">
-			<span class="site-brand__dot" aria-hidden="true"></span>
-			<span class="site-brand__name">{SITE_DOMAIN}</span>
+		<a class="site-brand mono-data" href="/" aria-label="Jakub home">
+			{SITE_DOMAIN}
 		</a>
 
 		<nav class="site-nav" aria-label="Primary">
-			<a class="swiss-pill swiss-pill--sm" href="/#press">
+			<a class="nav-link" href="/#press">
 				Press
 			</a>
-			<a class:list={['swiss-pill swiss-pill--sm', { 'is-current': active === 'home' }]} href="/#projects">
+			<a class:list={['nav-link', { 'is-current': active === 'home' }]} href="/#projects">
 				Work
 			</a>
-			<a class:list={['swiss-pill swiss-pill--sm', { 'is-current': active === 'blog' }]} href="/blog">
+			<a class:list={['nav-link', { 'is-current': active === 'blog' }]} href="/blog">
 				Writing
 			</a>
-			<a class:list={['swiss-pill swiss-pill--sm', { 'is-current': active === 'contact' }]} href="/contact">
-				Contact
+			<a class:list={['swiss-pill swiss-pill--sm nav-cta', { 'is-current': active === 'contact' }]} href="/contact">
+				Get in touch
 			</a>
 			<button
 				type="button"
-				class="swiss-pill swiss-pill--sm theme-toggle"
+				class="theme-icon-btn"
 				data-theme-toggle
 				aria-label="Toggle color theme"
 				title="Toggle light or dark theme"
 			>
-				<svg class="theme-icon theme-icon--sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+				<svg class="theme-icon theme-icon--sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
 					<circle cx="12" cy="12" r="4" />
 					<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
 				</svg>
-				<svg class="theme-icon theme-icon--moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+				<svg class="theme-icon theme-icon--moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
 					<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
 				</svg>
-				<span data-theme-label>Theme</span>
 			</button>
 		</nav>
 	</div>
@@ -55,15 +53,12 @@ const { active = 'home' } = Astro.props;
 		z-index: 40;
 		height: var(--header-height);
 		border-bottom: var(--border-width) solid transparent;
-		background: color-mix(in srgb, var(--surface-canvas) 82%, transparent);
-		backdrop-filter: blur(18px) saturate(1.15);
-		-webkit-backdrop-filter: blur(18px) saturate(1.15);
-		transition: border-color var(--motion-fast), box-shadow var(--motion-fast);
+		background: color-mix(in srgb, var(--surface-canvas) 92%, transparent);
+		transition: border-color var(--motion-fast);
 	}
 
 	.site-header[data-scrolled="true"] {
 		border-bottom-color: var(--border-default);
-		box-shadow: var(--shadow-clean);
 	}
 
 	.site-header__inner {
@@ -77,36 +72,46 @@ const { active = 'home' } = Astro.props;
 	}
 
 	.site-brand {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.55rem;
 		color: var(--text-primary);
 		text-decoration: none;
 		font-weight: 700;
-		font-size: 1rem;
-		letter-spacing: -0.03em;
+		font-size: 0.94rem;
+		letter-spacing: -0.02em;
 		flex-shrink: 0;
+		transition: color var(--motion-fast);
 	}
 
-	.site-brand__dot {
-		width: 0.55rem;
-		height: 0.55rem;
-		border-radius: var(--radius-circle);
-		background: var(--accent-primary);
-		transition: transform var(--motion-fast);
-	}
-
-	.site-brand:hover .site-brand__dot {
-		transform: scale(1.3);
+	.site-brand:hover {
+		color: var(--accent-primary);
 	}
 
 	.site-nav {
 		display: flex;
 		align-items: center;
-		gap: 0.35rem;
+		gap: clamp(0.8rem, 2.2vw, 1.55rem);
 	}
 
-	.swiss-pill.is-current {
+	.nav-link {
+		color: var(--text-muted);
+		text-decoration: none;
+		font-size: 0.86rem;
+		font-weight: 500;
+		letter-spacing: -0.01em;
+		transition: color var(--motion-fast);
+	}
+
+	.nav-link:hover,
+	.nav-link:focus-visible,
+	.nav-link.is-current {
+		color: var(--text-primary);
+	}
+
+	.nav-cta {
+		border-color: var(--border-strong);
+		font-weight: 500;
+	}
+
+	.nav-cta.is-current {
 		background: var(--text-primary);
 		border-color: var(--text-primary);
 		color: var(--surface-base);
@@ -114,8 +119,23 @@ const { active = 'home' } = Astro.props;
 		--wipe-fg: var(--color-white);
 	}
 
-	.theme-toggle {
-		min-width: 5.1rem;
+	.theme-icon-btn {
+		display: inline-grid;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius-circle);
+		background: transparent;
+		color: var(--text-muted);
+		transition: color var(--motion-fast), background-color var(--motion-fast);
+	}
+
+	.theme-icon-btn:hover,
+	.theme-icon-btn:focus-visible {
+		color: var(--text-primary);
+		background: var(--surface-subtle);
 	}
 
 	.theme-icon--moon {
@@ -139,22 +159,18 @@ const { active = 'home' } = Astro.props;
 		}
 	}
 
-	@media (max-width: 42rem) {
+	@media (max-width: 38rem) {
 		.site-nav {
-			gap: 0.25rem;
+			gap: 0.6rem;
 		}
 
-		.swiss-pill--sm {
-			padding: 0.32rem 0.6rem;
-			font-size: 0.74rem;
+		.nav-link {
+			font-size: 0.78rem;
 		}
 
-		.theme-toggle {
-			min-width: auto;
-		}
-
-		.theme-toggle [data-theme-label] {
-			display: none;
+		.nav-cta {
+			padding: 0.34rem 0.7rem;
+			font-size: 0.76rem;
 		}
 	}
 </style>
@@ -178,11 +194,10 @@ const { active = 'home' } = Astro.props;
 
 		const syncButton = () => {
 			const btn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
-			const label = btn?.querySelector<HTMLElement>('[data-theme-label]');
-			if (!btn || !label) return;
+			if (!btn) return;
 			const dark = isDark();
-			label.textContent = dark ? 'Dark' : 'Light';
 			btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+			btn.setAttribute('title', dark ? 'Switch to light mode' : 'Switch to dark mode');
 		};
 
 		document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {

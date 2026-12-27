@@ -1,16 +1,49 @@
 ---
 import { CONTACT_EMAIL, EXTERNAL_LINKS } from '../consts';
-import refractMark from '../assets/brand/refract-mark.png';
+
 import devtoysLogo from '../assets/icons/devtoys-logo.svg';
 import jithubLogo from '../assets/icons/jithub-logo.png';
-import obsidianLogo from '../assets/icons/obsidian-logo.svg';
+import microsoftStoreLogo from '../assets/icons/microsoft-store.svg';
+import neowinIcon from '../assets/icons/neowin-icon.png';
 import obsidianMark from '../assets/icons/obsidian-mark.svg';
+import paperMark from '../assets/icons/paper-mark.svg';
+import refractMark from '../assets/icons/refract-mark.svg';
+import vergeMark from '../assets/icons/verge-mark.svg';
+import windowscentralMark from '../assets/icons/windowscentral-mark.svg';
+
+import creativebloqWordmarkRaw from '../assets/icons/creativebloq-wordmark.svg?raw';
+import neowinMarkRaw from '../assets/icons/neowin-mark.svg?raw';
+import obsidianLogoRaw from '../assets/icons/obsidian-logo.svg?raw';
+import refractWordmarkRaw from '../assets/icons/refract-wordmark.svg?raw';
+import vergeWordmarkRaw from '../assets/icons/verge-wordmark.svg?raw';
+import windowscentralWordmarkRaw from '../assets/icons/windowscentral-wordmark.svg?raw';
+
+// Split narrative strings into scroll-fillable word/char tokens without altering layout width
+let scrollCharCounter = 0;
+const makeChars = (text: string) =>
+	Array.from(text).map((ch) => ({
+		ch,
+		idx: scrollCharCounter++,
+	}));
+
+const seg0 = makeChars('Eighteen, founder of ');
+const seg1 = makeChars(', building software ');
+const seg2 = makeChars(' — featured in ');
+const seg3 = makeChars(', ');
+const seg4 = makeChars(' & ');
+const seg5 = makeChars(', shipping ');
+const seg6 = makeChars(', shaping ');
+const seg7 = makeChars(' & ');
+const seg8 = makeChars(', maintaining ');
+const seg9 = makeChars(', and building ');
+const seg10 = makeChars('.');
+const totalScrollChars = scrollCharCounter;
 
 const highlightLogos = [
 	{
 		id: 'verge',
 		name: 'The Verge',
-		stat: '“Best File Explorer concept” · Age 12',
+		stat: 'File Explorer concept feature (Age 12)',
 		href: EXTERNAL_LINKS.vergeExplorer,
 		external: true,
 		accent: '#4902F4',
@@ -18,26 +51,26 @@ const highlightLogos = [
 	{
 		id: 'windowscentral',
 		name: 'Windows Central',
-		stat: 'Office 3D icons scoop · @jbgski',
+		stat: 'Office 3D icons scoop (@jbgski)',
 		href: EXTERNAL_LINKS.windowsCentralOffice,
 		external: true,
-		accent: '#0078D4',
+		accent: '#005A9E',
 	},
 	{
 		id: 'neowin',
 		name: 'Neowin',
-		stat: '2x features · 1,500+ day-one votes',
+		stat: 'Featured 2x, 1,500+ day-one upvotes',
 		href: EXTERNAL_LINKS.neowinTaskMgr,
 		external: true,
-		accent: '#1D4ED8',
+		accent: '#1E4D76',
 	},
 	{
 		id: 'creativebloq',
 		name: 'Creative Bloq',
-		stat: 'Design debate feature · Apr 2025',
+		stat: 'Microsoft 365 icon debate coverage',
 		href: EXTERNAL_LINKS.creativeBloqOffice,
 		external: true,
-		accent: '#E11D48',
+		accent: '#1C1917',
 	},
 	{
 		id: 'obsidian',
@@ -49,24 +82,24 @@ const highlightLogos = [
 	{
 		id: 'devtoys',
 		name: 'DevToys',
-		stat: '32,441+ GitHub stars · Co-designer',
+		stat: '32,441+ GitHub stars, co-designer',
 		projectId: 'devtoys',
 		accent: '#6F44CA',
 	},
 	{
 		id: 'msstore',
 		name: 'Microsoft Store',
-		stat: '6,700+ Paper installs · 4.9★ DevToys',
+		stat: '6,700+ Paper installs, 4.9★ DevToys',
 		projectId: 'paper',
 		accent: '#0067B8',
 	},
 	{
 		id: 'refract',
-		name: 'Refract',
-		stat: 'Founder · refract.fyi',
+		name: 'The Refract Co.',
+		stat: 'Founder, refract.fyi',
 		href: EXTERNAL_LINKS.refractSite,
 		external: true,
-		accent: '#18181b',
+		accent: '#18181B',
 	},
 ];
 ---
@@ -83,336 +116,213 @@ const highlightLogos = [
 					stroke-linejoin="round"
 				/>
 			</svg>
-			<span class="swiss-label">Jakub · 18 · Poland</span>
-			<a class="hero__founder-badge" href={EXTERNAL_LINKS.refractSite} target="_blank" rel="noopener noreferrer">
-				Founder of Refract ↗
-			</a>
+			<span class="hero__person">Jakub, 18, Poland</span>
 		</div>
 
-		<div class="hero__status">
-			<span class="hero__live-dot" aria-hidden="true"></span>
-			<p class="hero__typer" aria-live="off">
-				<span
-					class="hero__typer-live"
-					data-hero-typer
-					data-phrases={JSON.stringify([
-						'Building Scout for Windows computer use',
-						'Featured in The Verge, Neowin & Windows Central',
-						'Obsidian Importer — 2,020,248+ downloads',
-						'Founder of Refract — Paper has 6,700+ Store installs',
-					])}
-				>
-					Building Scout for Windows computer use
-				</span>
-				<span class="term-cursor" aria-hidden="true">_</span>
-			</p>
-		</div>
+		<p class="hero__typer mono-data" aria-live="off">
+			<span
+				class="hero__typer-live"
+				data-hero-typer
+				data-phrases={JSON.stringify([
+					'Building Scout for Windows computer use',
+					'Featured in The Verge, Neowin & Windows Central',
+					'Obsidian Importer — 2,020,248+ downloads',
+					'Founder of Refract — 6,700+ Store installs',
+				])}
+			>Building Scout for Windows computer use</span><span class="term-cursor" aria-hidden="true">_</span>
+		</p>
 	</div>
 
-	<h1 id="hero-headline" class="hero__headline">
-		Eighteen, founder of{' '}
-		<a
-			class="apple-inline"
+	<h1 id="hero-headline" class="hero__headline" data-hero-headline data-total-chars={totalScrollChars}>
+		<span class="hero-tok hero-tok--muted" data-tok="0">{seg0.map((c) => <span class="sf-ch" data-sf-idx={c.idx}>{c.ch}</span>)}</span><a
+			class="apple-inline hero-tok hero-tok--strong"
+			data-tok="1"
 			href={EXTERNAL_LINKS.refractSite}
 			target="_blank"
 			rel="noopener noreferrer"
 			style="--tilt: -6deg; --inline-accent: #18181b;"
 			title="The Refract Co. (refract.fyi)"
-		>
-			<span class="squircle squircle--refract" aria-hidden="true">
-				<img src={refractMark.src} alt="" width="28" height="28" />
-			</span>
-			<span class="apple-inline__text">Refract</span>
-		</a>, building software{' '}
-		<span class="hand-underline">
-			longer than you’d expect
-			<svg class="hand-underline__stroke" viewBox="0 0 280 14" fill="none" aria-hidden="true">
-				<path
-					d="M3 10.5C64 4.2 142 2.8 202 7.2C232 9.4 258 5.8 277 4.2"
-					stroke="var(--accent-primary)"
-					stroke-width="3"
-					stroke-linecap="round"
-				/>
-			</svg>
-		</span>{' '}
-		— featured in{' '}
-		<a
-			class="apple-inline"
+		><span class="squircle squircle--refract" data-bouncy aria-hidden="true"><img src={refractMark.src} alt="" width="28" height="28" /></span><span class="apple-inline__text">Refract</span></a><span class="hero-tok hero-tok--muted" data-tok="2">{seg1.map((c) => <span class="sf-ch" data-sf-idx={c.idx}>{c.ch}</span>)}</span><span class="hand-underline hero-tok hero-tok--strong" data-tok="3">longer than you’d expect<svg class="hand-underline__stroke" viewBox="0 0 280 14" fill="none" aria-hidden="true"><path d="M3 10.5C64 4.2 142 2.8 202 7.2C232 9.4 258 5.8 277 4.2" stroke="var(--accent-primary)" stroke-width="3" stroke-linecap="round" /></svg></span><span class="hero-tok hero-tok--muted" data-tok="4">{seg2.map((c) => <span class="sf-ch" data-sf-idx={c.idx}>{c.ch}</span>)}</span><a
+			class="apple-inline hero-tok hero-tok--strong"
+			data-tok="5"
 			href={EXTERNAL_LINKS.vergeExplorer}
 			target="_blank"
 			rel="noopener noreferrer"
 			style="--tilt: -5.5deg; --inline-accent: #4902F4;"
 			title="The Verge — Best Windows File Explorer design concept"
-		>
-			<span class="squircle squircle--verge" aria-hidden="true">
-				<svg viewBox="0 0 24 24" fill="none">
-					<path d="M5.5 6.5L11.2 18.5H13.1L18.5 6.5H15.2L12.1 13.8L9 6.5H5.5Z" fill="#FFFFFF" />
-					<path d="M5.5 6.5H12.4L11.5 8.8H7.8" fill="#B68EFF" />
-				</svg>
-			</span>
-			<span class="apple-inline__text">The Verge</span>
-		</a>,{' '}
-		<a
-			class="apple-inline"
+		><span class="squircle squircle--verge" data-bouncy aria-hidden="true"><img src={vergeMark.src} alt="" width="28" height="28" /></span><span class="apple-inline__text">The Verge</span></a><span class="hero-tok hero-tok--muted" data-tok="6">{seg3.map((c) => <span class="sf-ch" data-sf-idx={c.idx}>{c.ch}</span>)}</span><a
+			class="apple-inline hero-tok hero-tok--strong"
+			data-tok="7"
 			href={EXTERNAL_LINKS.neowinTaskMgr}
 			target="_blank"
 			rel="noopener noreferrer"
-			style="--tilt: 5deg; --inline-accent: #1d4ed8;"
+			style="--tilt: 5deg; --inline-accent: #1E4D76;"
 			title="Neowin — File Explorer & Dark Task Manager coverage"
-		>
-			<span class="squircle squircle--neowin" aria-hidden="true">
-				<svg viewBox="0 0 24 24" fill="none">
-					<path d="M6.5 17.5V6.5H9.6L14.4 13.6V6.5H17.5V17.5H14.5L9.6 10.3V17.5H6.5Z" fill="#FFFFFF" />
-				</svg>
-			</span>
-			<span class="apple-inline__text">Neowin</span>
-		</a>{' '}
-		&amp;{' '}
-		<a
-			class="apple-inline"
+		><span class="squircle squircle--neowin" data-bouncy aria-hidden="true"><img src={neowinIcon.src} alt="" width="28" height="28" /></span><span class="apple-inline__text">Neowin</span></a><span class="hero-tok hero-tok--muted" data-tok="8">{seg4.map((c) => <span class="sf-ch" data-sf-idx={c.idx}>{c.ch}</span>)}</span><a
+			class="apple-inline hero-tok hero-tok--strong"
+			data-tok="9"
 			href={EXTERNAL_LINKS.windowsCentralOffice}
 			target="_blank"
 			rel="noopener noreferrer"
-			style="--tilt: -4.5deg; --inline-accent: #0078d4;"
+			style="--tilt: -4.5deg; --inline-accent: #005A9E;"
 			title="Windows Central coverage"
-		>
-			<span class="squircle squircle--wc" aria-hidden="true">
-				<svg viewBox="0 0 24 24" fill="none">
-					<rect x="4" y="4" width="7.2" height="7.2" rx="1" fill="#FFFFFF" />
-					<rect x="12.8" y="4" width="7.2" height="7.2" rx="1" fill="#93C5FD" />
-					<rect x="4" y="12.8" width="7.2" height="7.2" rx="1" fill="#93C5FD" />
-					<rect x="12.8" y="12.8" width="7.2" height="7.2" rx="1" fill="#FFFFFF" />
-				</svg>
-			</span>
-			<span class="apple-inline__text">Windows Central</span>
-		</a>, shipping{' '}
-		<button
+		><span class="squircle squircle--wc" data-bouncy aria-hidden="true"><img src={windowscentralMark.src} alt="" width="28" height="28" /></span><span class="apple-inline__text">Windows Central</span></a><span class="hero-tok hero-tok--muted" data-tok="10">{seg5.map((c) => <span class="sf-ch" data-sf-idx={c.idx}>{c.ch}</span>)}</span><button
 			type="button"
-			class="apple-inline"
+			class="apple-inline hero-tok hero-tok--strong"
+			data-tok="11"
 			data-open-project="paper"
 			style="--tilt: 5deg; --inline-accent: #795b0f;"
 			title="Open Paper (6,700+ Microsoft Store acquisitions)"
-		>
-			<span class="squircle squircle--paper" aria-hidden="true">
-				<svg viewBox="0 0 24 24" fill="none">
-					<rect x="4" y="3" width="12.5" height="18" rx="1.8" fill="#9A7213" />
-					<rect x="4" y="3" width="2.6" height="18" rx="1" fill="#6F5109" />
-					<rect x="9" y="5.2" width="10.5" height="14.5" rx="1.3" transform="rotate(7 9 5.2)" fill="#FFFDF7" />
-					<path d="M12.2 4.5H15V9.2L13.6 8.2L12.2 9.2V4.5Z" fill="#5D4206" />
-					<path d="M11 13.2c1.2-2.2 2.1-3.4 2.7-3.4s-.4 3.4 1.1 3.4c1 0 1.7-1.4 2.7-.8" stroke="#6F5109" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
-				</svg>
-			</span>
-			<span class="apple-inline__text">Paper</span>
-		</button>, shaping{' '}
-		<button
+		><span class="squircle squircle--paper" data-bouncy aria-hidden="true"><img src={paperMark.src} alt="" width="28" height="28" /></span><span class="apple-inline__text">Paper</span></button><span class="hero-tok hero-tok--muted" data-tok="12">{seg6.map((c) => <span class="sf-ch" data-sf-idx={c.idx}>{c.ch}</span>)}</span><button
 			type="button"
-			class="apple-inline"
+			class="apple-inline hero-tok hero-tok--strong"
+			data-tok="13"
 			data-open-project="devtoys"
 			style="--tilt: -5.5deg; --inline-accent: #6f44ca;"
 			title="Open DevToys (32,441+ GitHub stars)"
-		>
-			<span class="squircle squircle--devtoys" aria-hidden="true">
-				<img src={devtoysLogo.src} alt="" width="28" height="28" />
-			</span>
-			<span class="apple-inline__text">DevToys</span>
-		</button>{' '}
-		&amp;{' '}
-		<button
+		><span class="squircle squircle--devtoys" data-bouncy aria-hidden="true"><img src={devtoysLogo.src} alt="" width="28" height="28" /></span><span class="apple-inline__text">DevToys</span></button><span class="hero-tok hero-tok--muted" data-tok="14">{seg7.map((c) => <span class="sf-ch" data-sf-idx={c.idx}>{c.ch}</span>)}</span><button
 			type="button"
-			class="apple-inline"
+			class="apple-inline hero-tok hero-tok--strong"
+			data-tok="15"
 			data-open-project="jithub"
 			style="--tilt: 4.5deg; --inline-accent: #4f46e5;"
 			title="Open JitHub case study"
-		>
-			<span class="squircle squircle--jithub" aria-hidden="true">
-				<img src={jithubLogo.src} alt="" width="28" height="28" />
-			</span>
-			<span class="apple-inline__text">JitHub</span>
-		</button>, maintaining{' '}
-		<button
+		><span class="squircle squircle--jithub" data-bouncy aria-hidden="true"><img src={jithubLogo.src} alt="" width="28" height="28" /></span><span class="apple-inline__text">JitHub</span></button><span class="hero-tok hero-tok--muted" data-tok="16">{seg8.map((c) => <span class="sf-ch" data-sf-idx={c.idx}>{c.ch}</span>)}</span><button
 			type="button"
-			class="apple-inline"
+			class="apple-inline hero-tok hero-tok--strong"
+			data-tok="17"
 			data-open-project="obsidian-importer"
 			style="--tilt: -4deg; --inline-accent: #6c31e3;"
 			title="Open Obsidian Importer (2.02M+ downloads)"
-		>
-			<span class="squircle squircle--obsidian" aria-hidden="true">
-				<img src={obsidianMark.src} alt="" width="26" height="26" />
-			</span>
-			<span class="apple-inline__text">Obsidian Importer</span>
-		</button>, and building{' '}
-		<button
+		><span class="squircle squircle--obsidian" data-bouncy aria-hidden="true"><img src={obsidianMark.src} alt="" width="26" height="26" /></span><span class="apple-inline__text">Obsidian Importer</span></button><span class="hero-tok hero-tok--muted" data-tok="18">{seg9.map((c) => <span class="sf-ch" data-sf-idx={c.idx}>{c.ch}</span>)}</span><button
 			type="button"
-			class="apple-inline"
+			class="hero__plain-trigger hero-tok hero-tok--strong"
+			data-tok="19"
 			data-open-project="scout"
-			style="--tilt: 5deg; --inline-accent: #0055ff;"
-			title="Open Scout case study"
-		>
-			<span class="squircle squircle--scout" aria-hidden="true">
-				<svg viewBox="0 0 24 24" fill="none">
-					<path d="M7.5 6.8L17.8 11.4L12.6 13.3L10.7 18.5L7.5 6.8Z" fill="#FFFFFF" />
-				</svg>
-			</span>
-			<span class="apple-inline__text">Scout</span>
-		</button>.
+			title="Inspect Scout architecture"
+		>a native Windows AI agent</button><span class="hero-tok hero-tok--muted" data-tok="20">{seg10.map((c) => <span class="sf-ch" data-sf-idx={c.idx}>{c.ch}</span>)}</span>
 	</h1>
 
 	<div class="hero__about">
 		<div class="hero__story">
 			<p class="hero__story-lead">
-				I’m <span class="hand-mark">Jakub</span> — an 18-year-old builder from Poland and founder of{' '}
+				I’m <span class="hand-mark">Jakub</span>, an 18-year-old builder from Poland and founder of{' '}
 				<a href={EXTERNAL_LINKS.refractSite} target="_blank" rel="noopener noreferrer">Refract</a>.
-				I care about how software feels in the hand: calm typography, fast cold starts, and respecting the operating system underneath.
+				I care about software that starts fast, stays calm, and feels native to Windows.
 			</p>
 			<p class="hero__story-body">
-				At twelve I shared Windows UX redesigns online as <strong>@Alur2020</strong> &amp; <strong>@AlurDesign</strong> and woke up to
-				headlines in The Verge and Neowin. Today I work across <strong>UWP, XAML/WinUI 3, Windows App SDK, Win32, WinRT,
-				C++/WinRT, MSIX packaging, and TypeScript</strong> (shipping as <strong>@p3rid0t</strong> &amp; <strong>@jbgsky</strong>),
-				build SwiftUI experiments, and recently led a small Godot team during a spring internship in Portugal.
+				At 12 I shared Windows UX concepts under <strong>@Alur2020</strong> and <strong>@AlurDesign</strong> and woke up to
+				articles in The Verge and Neowin. Today I work across UWP, XAML/WinUI 3, Windows App SDK, Win32, WinRT,
+				C++/WinRT, MSIX packaging, and TypeScript (as <strong>@p3rid0t</strong> and <strong>@jbgsky</strong>), alongside SwiftUI
+				and a recent Godot internship in Portugal. Direct mail:{' '}
+				<a class="mono-data" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
 			</p>
 		</div>
 
 		<div class="hero__actions">
-			<a class="swiss-pill swiss-pill--solid" href="#projects">
-				View 3D work <span aria-hidden="true">↓</span>
-			</a>
-			<a class="swiss-pill" href="#press">
-				Read press <span aria-hidden="true">↓</span>
-			</a>
 			<a class="swiss-pill" href="/contact">
-				Write a note <span aria-hidden="true">→</span>
+				Get in touch <span aria-hidden="true">→</span>
 			</a>
-			<a class="swiss-pill" href={`mailto:${CONTACT_EMAIL}`}>
-				{CONTACT_EMAIL}
+			<a class="hero__text-anchor" href="#projects">
+				Selected work ↓
 			</a>
 		</div>
 	</div>
 
-	<!-- Restored 8-Tile Professional Highlight Logo Grid with Swiss Brand Color Wipe -->
-	<div class="highlight-wall" aria-label="Featured outlets and products">
-		<div class="highlight-wall__head">
-			<p class="swiss-label">Recognized By &amp; Shipped Across</p>
-			<span class="swiss-label">Hover any mark</span>
-		</div>
+	<!-- Real Official Brand Logo Wall -->
+	<div class="highlight-grid" aria-label="Featured publications and shipped products">
+		{
+			highlightLogos.map((item) => {
+				const inner = (
+					<>
+						<span class="highlight-cell__logo">
+							{item.id === 'verge' && (
+								<span class="svg-mark svg-mark--verge" set:html={vergeWordmarkRaw} />
+							)}
+							{item.id === 'windowscentral' && (
+								<span class="svg-mark svg-mark--wc" set:html={windowscentralWordmarkRaw} />
+							)}
+							{item.id === 'neowin' && (
+								<span class="logo-lockup logo-lockup--neowin">
+									<span class="svg-mark svg-mark--neowin" set:html={neowinMarkRaw} />
+									<span>Neowin</span>
+								</span>
+							)}
+							{item.id === 'creativebloq' && (
+								<span class="svg-mark svg-mark--cbloq" set:html={creativebloqWordmarkRaw} />
+							)}
+							{item.id === 'obsidian' && (
+								<span class="svg-mark svg-mark--obsidian" set:html={obsidianLogoRaw} />
+							)}
+							{item.id === 'devtoys' && (
+								<span class="logo-lockup">
+									<img src={devtoysLogo.src} alt="" width="24" height="24" />
+									<span>DevToys</span>
+								</span>
+							)}
+							{item.id === 'msstore' && (
+								<span class="logo-lockup">
+									<img src={microsoftStoreLogo.src} alt="" width="24" height="24" />
+									<span>Microsoft Store</span>
+								</span>
+							)}
+							{item.id === 'refract' && (
+								<span class="svg-mark svg-mark--refract" set:html={refractWordmarkRaw} />
+							)}
+						</span>
 
-		<div class="highlight-grid">
-			{
-				highlightLogos.map((item) => {
-					const inner = (
-						<>
-							<span class="highlight-cell__logo">
-								{item.id === 'verge' && (
-									<svg class="logo-svg logo-svg--verge" viewBox="0 0 512 115" fill="none" aria-label="The Verge">
-										<path d="m 384.32567,29.253807 -0.50203,15.079058 c -17.60747,-1.206856 -22.63771,3.318025 -22.63771,18.094539 v 1.9067 H 346.09524 V 30.158118 h 15.09069 v 9.751269 c 4.52821,-7.940984 10.66556,-11.559892 23.13974,-10.65558 z M 25.152821,90.575756 H 40.243516 V 32.267624 H 25.152821 v 58.30647 z m 74.75197,-61.220547 c -10.564151,0 -17.002382,4.724362 -20.423472,9.950749 V 7.1380751 H 0 V 21.21142 h 65.396338 v 43.122684 h 14.385864 c 0,-12.364462 7.144724,-21.106693 15.896929,-21.106693 7.547009,0 10.966439,3.718648 10.966439,17.088825 v 30.25952 h 15.09069 V 54.888705 c 0,-17.088824 -8.7522,-25.533496 -21.831469,-25.533496 z M 159.26352,79.01254 c -9.15449,0 -15.09069,-5.528933 -16.09641,-14.676773 h -14.18638 c 1.408,16.084772 11.97215,27.445183 30.18305,27.445183 14.08498,0 22.03262,-6.333504 26.15854,-15.88363 l -12.77839,-5.630335 c -1.91169,5.730076 -5.43252,8.745555 -13.28041,8.745555 z m -0.60343,-49.35811 a 31.960091,31.960091 0 0 0 -15.49298,3.618907 l 7.2428,10.253295 c 2.71626,-1.406337 5.63533,-2.111168 8.75387,-2.011428 8.45132,0 12.77672,5.530595 13.38015,12.766748 h -14.58867 v 10.053815 h 28.77506 c 0.20114,-1.50774 0.30254,-2.91574 0.30254,-4.421817 0.0997,-21.916251 -14.38753,-30.25952 -28.37277,-30.25952 z m 149.4042,49.35811 c -9.15449,0 -15.09069,-5.528933 -16.09641,-14.676773 H 277.7815 c 1.408,16.084772 11.97215,27.445183 30.18305,27.445183 14.08498,0 22.03262,-6.333504 26.15854,-15.88363 L 321.3447,70.266985 c -2.01142,5.730076 -5.53225,8.745555 -13.28041,8.745555 z m -0.50202,-49.35811 a 31.960091,31.960091 0 0 0 -15.49465,3.618907 l 7.24447,10.253295 c 2.71626,-1.406337 5.63366,-2.111168 8.7522,-2.011428 8.45132,0 12.77839,5.530595 13.38182,12.766748 h -14.58867 v 10.053815 h 28.77505 c 0.20114,-1.50774 0.30088,-2.91574 0.30088,-4.421817 0.10141,-21.916251 -14.38752,-30.25952 -28.3711,-30.25952 z M 484.4316,79.01254 c -9.15449,0 -15.0907,-5.528933 -16.09641,-14.676773 h -14.18638 c 1.408,16.084772 11.97215,27.445183 30.18305,27.445183 14.08498,0 22.03261,-6.333504 26.15853,-15.88363 l -12.77838,-5.630335 c -2.01143,5.730076 -5.53226,8.745555 -13.28041,8.745555 z m -0.80457,-49.35811 a 31.958429,31.958429 0 0 0 -15.49298,3.618907 l 7.2428,10.253295 c 2.71792,-1.406337 5.63532,-2.111168 8.75387,-2.011428 8.45132,0 12.77672,5.530595 13.38015,12.766748 h -14.58701 v 10.053815 h 28.77339 c 0.20114,-1.50774 0.30255,-2.91574 0.30255,-4.421817 0.0997,-21.916251 -14.38753,-30.25952 -28.37277,-30.25952 z M 194.77935,0 221.92199,64.334104 h 16.50036 L 217.71794,13.169034 H 244.4799 V 0.10140256 L 194.77935,0.00166234 Z M 275.26638,0.09974022 244.17736,78.81306 239.54941,90.575756 h 15.79553 L 292.67105,0.10140256 H 275.26638 Z M 414.00669,89.167757 c 6.43823,0 11.77101,-1.810285 15.49298,-4.925505 l -6.03594,-9.550126 c -1.91169,0.804571 -4.02452,1.105454 -6.13735,1.105454 -8.25018,0 -12.97953,-4.925504 -14.58867,-11.460151 H 387.9479 c 2.01309,13.973605 12.07355,24.830328 26.05879,24.830328 z M 432.61822,38.60279 c -3.41943,-5.42753 -10.36301,-9.348983 -20.02119,-9.348983 -9.45703,-0.09974 -18.20924,5.026907 -22.83719,13.370176 l 12.57558,8.042386 c 2.31398,-4.825764 6.84218,-8.042386 13.7841,-8.042386 9.85932,0 16.4987,7.640101 16.4987,16.686539 0,1.710545 -0.20115,3.419427 -0.70317,5.026907 h 15.79552 V 30.25952 h -15.09235 z m -14.58701,64.23603 c -9.75958,0 -13.38181,-4.724366 -14.08664,-10.253298 H 389.5587 c 0.30088,10.555838 7.34421,22.115728 28.77339,22.115728 14.48727,0 23.94431,-7.23781 27.86908,-18.094535 l -13.58295,-4.724362 c -1.91169,7.036673 -7.14306,10.956467 -14.58701,10.956467 z" fill="currentColor" />
-									</svg>
-								)}
-								{item.id === 'windowscentral' && (
-									<span class="logo-lockup">
-										<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-											<rect x="2" y="2" width="9" height="9" fill="currentColor" />
-											<rect x="13" y="2" width="9" height="9" fill="currentColor" opacity="0.65" />
-											<rect x="2" y="13" width="9" height="9" fill="currentColor" opacity="0.65" />
-											<rect x="13" y="13" width="9" height="9" fill="currentColor" />
-										</svg>
-										<span>Windows Central</span>
-									</span>
-								)}
-								{item.id === 'neowin' && (
-									<span class="logo-lockup">
-										<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-											<path d="M3 19V5H7.6L16.4 15.2V5H21V19H16.4L7.6 8.8V19H3Z" fill="currentColor" />
-										</svg>
-										<span>Neowin</span>
-									</span>
-								)}
-								{item.id === 'creativebloq' && (
-									<span class="logo-lockup logo-lockup--editorial">
-										<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-											<path d="M4 4H20V8.2H8.5V15.8H20V20H4V4Z" fill="currentColor" />
-											<rect x="13.5" y="10" width="6.5" height="4" fill="currentColor" />
-										</svg>
-										<span>CREATIVE BLOQ</span>
-									</span>
-								)}
-								{item.id === 'obsidian' && (
-									<img class="logo-obsidian-wordmark" src={obsidianLogo.src} alt="Obsidian" width="128" height="22" />
-								)}
-								{item.id === 'devtoys' && (
-									<span class="logo-lockup">
-										<img src={devtoysLogo.src} alt="" width="24" height="24" />
-										<span>DevToys</span>
-									</span>
-								)}
-								{item.id === 'msstore' && (
-									<span class="logo-lockup">
-										<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-											<path d="M8 6V5C8 3.3 9.3 2 11 2H13C14.7 2 16 3.3 16 5V6H20.5C21.3 6 22 6.7 22 7.5V20.5C22 21.3 21.3 22 20.5 22H3.5C2.7 22 2 21.3 2 20.5V7.5C2 6.7 2.7 6 3.5 6H8ZM10 6H14V5C14 4.4 13.6 4 13 4H11C10.4 4 10 4.4 10 5V6ZM7.5 10.2V13.6H11.4V10.2H7.5ZM12.6 10.2V13.6H16.5V10.2H12.6ZM7.5 14.8V18.2H11.4V14.8H7.5ZM12.6 14.8V18.2H16.5V14.8H12.6Z" fill="currentColor" />
-										</svg>
-										<span>Microsoft Store</span>
-									</span>
-								)}
-								{item.id === 'refract' && (
-									<span class="logo-lockup">
-										<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-											<path d="M12 3L21 20H3L12 3ZM12 9.4L8.2 16.8H15.8L12 9.4Z" fill="currentColor" />
-										</svg>
-										<span>The Refract Co.</span>
-									</span>
-								)}
-							</span>
+						<span class="highlight-cell__bottom">
+							<span class="highlight-cell__stat">{item.stat}</span>
+							<span class="highlight-cell__arrow" aria-hidden="true">{item.external ? '↗' : '↻'}</span>
+						</span>
+					</>
+				);
 
-							<span class="highlight-cell__bottom">
-								<span class="highlight-cell__stat">{item.stat}</span>
-								<span class="highlight-cell__arrow" aria-hidden="true">{item.external ? '↗' : '↻'}</span>
-							</span>
-						</>
-					);
-
-					return item.projectId ? (
-						<button
-							type="button"
-							class="highlight-cell"
-							data-open-project={item.projectId}
-							style={`--cell-accent: ${item.accent};`}
-						>
-							{inner}
-						</button>
-					) : (
-						<a
-							class="highlight-cell"
-							href={item.href}
-							target="_blank"
-							rel="noopener noreferrer"
-							style={`--cell-accent: ${item.accent};`}
-						>
-							{inner}
-						</a>
-					);
-				})
-			}
-		</div>
+				return item.projectId ? (
+					<button
+						type="button"
+						class="highlight-cell"
+						data-open-project={item.projectId}
+						style={`--cell-accent: ${item.accent};`}
+						aria-label={`${item.name}: ${item.stat}`}
+					>
+						{inner}
+					</button>
+				) : (
+					<a
+						class="highlight-cell"
+						href={item.href}
+						target="_blank"
+						rel="noopener noreferrer"
+						style={`--cell-accent: ${item.accent};`}
+					>
+						{inner}
+					</a>
+				);
+			})
+		}
 	</div>
 
-	<dl class="impact-grid" aria-label="Verified impact and reach">
-		<div class="impact-cell">
+	<dl class="impact-strip" aria-label="Verified impact numbers">
+		<div class="impact-item">
 			<dt>Obsidian Importer</dt>
 			<dd class="impact-num">2.02M+</dd>
-			<dd class="impact-sub">Official downloads · 1,982 GitHub stars · OneNote OAuth + Graph API</dd>
+			<dd class="impact-sub">Official plugin downloads (<span class="mono-data">1,982</span> GitHub stars)</dd>
 		</div>
-		<div class="impact-cell">
+		<div class="impact-item">
 			<dt>DevToys</dt>
 			<dd class="impact-num">32,441+</dd>
-			<dd class="impact-sub">GitHub stars · 4.9★ across 3,500+ Store reviews · Co-designer</dd>
+			<dd class="impact-sub">GitHub stars and 4.9★ across 3,500+ Store reviews</dd>
 		</div>
-		<div class="impact-cell">
+		<div class="impact-item">
 			<dt>Paper (Refract)</dt>
 			<dd class="impact-num">6,700+</dd>
-			<dd class="impact-sub">Microsoft Store acquisitions · 4k+ files opened · C# + RNW</dd>
+			<dd class="impact-sub">Microsoft Store acquisitions and 4,000+ recent files opened</dd>
 		</div>
-		<div class="impact-cell">
-			<dt>Global Press</dt>
+		<div class="impact-item">
+			<dt>International press</dt>
 			<dd class="impact-num">10+ outlets</dd>
-			<dd class="impact-sub">The Verge, Neowin, Windows Central, Creative Bloq, HotHardware &amp; more</dd>
+			<dd class="impact-sub">The Verge, Neowin, Windows Central, Creative Bloq and more</dd>
 		</div>
 	</dl>
 </section>
@@ -420,12 +330,11 @@ const highlightLogos = [
 <style>
 	.hero {
 		padding-top: var(--space-3);
-		padding-bottom: var(--space-10);
+		padding-bottom: var(--space-8);
 	}
 
 	.hero__topbar {
 		display: flex;
-		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--space-4);
@@ -436,85 +345,83 @@ const highlightLogos = [
 
 	.hero__identity {
 		display: flex;
-		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.7rem;
+		gap: 0.75rem;
+		flex-shrink: 0;
 	}
 
 	.hero__sig {
-		width: 2.2rem;
+		width: 2.1rem;
 		height: auto;
 		color: var(--accent-primary);
 		flex-shrink: 0;
 	}
 
-	.hero__founder-badge {
-		display: inline-flex;
-		align-items: center;
-		padding: 0.22rem 0.65rem;
-		border-radius: var(--radius-round);
-		border: var(--border-width) solid var(--border-strong);
-		background: var(--surface-base);
-		color: var(--text-primary);
-		font-family: var(--font-mono);
-		font-size: 0.68rem;
-		font-weight: 700;
-		text-decoration: none;
-		transition: background-color var(--motion-fast), color var(--motion-fast), border-color var(--motion-fast);
-	}
-
-	.hero__founder-badge:hover {
-		background: var(--text-primary);
-		border-color: var(--text-primary);
-		color: var(--surface-base);
-	}
-
-	.hero__status {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.55rem;
-		min-width: 0;
-	}
-
-	.hero__live-dot {
-		width: 0.48rem;
-		height: 0.48rem;
-		border-radius: 50%;
-		background: #22c55e;
-		box-shadow: 0 0 0 3px rgb(34 197 94 / 0.2);
-		flex-shrink: 0;
+	.hero__person {
+		font-size: 0.88rem;
+		font-weight: 500;
+		color: var(--text-muted);
 	}
 
 	.hero__typer {
 		margin: 0;
-		font-family: var(--font-mono);
-		font-size: 0.8rem;
-		line-height: 1.4;
-		color: var(--text-primary);
-		display: inline-flex;
-		align-items: center;
-		min-height: 1.4em;
+		font-size: 0.78rem;
+		line-height: 1.45;
+		color: var(--text-muted);
+		text-align: right;
+		min-height: 1.45em;
 	}
 
+	.hero__typer-live {
+		display: inline;
+	}
+
+	/* True Display Hero Typography */
 	.hero__headline {
-		font-size: clamp(2.05rem, 4.55vw, 4.15rem);
-		line-height: 1.2;
+		font-size: clamp(2.15rem, 4.5vw, 4.1rem);
+		line-height: 1.24;
 		letter-spacing: -0.04em;
-		word-spacing: 0.04em;
-		max-width: 27ch;
+		max-width: 28ch;
 		font-weight: 700;
 		text-wrap: normal;
-		animation: hero-headline-in 560ms var(--ease-swiss) both;
 	}
 
-	@keyframes hero-headline-in {
+	.hero-tok--muted {
+		color: var(--text-quiet);
+		font-weight: 600;
+	}
+
+	.hero-tok--strong {
+		color: var(--text-primary);
+		font-weight: 700;
+	}
+
+	/* Scroll-driven character ink fill */
+	.sf-ch {
+		transition: color 130ms ease;
+	}
+
+	.sf-ch.is-filled {
+		color: var(--text-primary);
+	}
+
+	/* Initial staggered text + bouncy icon appear (token stays permanently visible once revealed) */
+	.hero-tok.is-pending {
+		opacity: 0;
+	}
+
+	.hero-tok.is-entered {
+		animation: tok-rise-in 240ms var(--ease-swiss) both;
+	}
+
+	@keyframes tok-rise-in {
 		from {
 			opacity: 0;
-			transform: translateY(12px);
+			filter: blur(2px);
 		}
 		to {
 			opacity: 1;
-			transform: translateY(0);
+			filter: blur(0);
 		}
 	}
 
@@ -523,16 +430,40 @@ const highlightLogos = [
 		height: 0.2em;
 	}
 
-	/* Rotated Apple-style tappable squircles cleanly integrated with normal text spacing */
+	.hero__plain-trigger {
+		display: inline;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: var(--text-primary);
+		font: inherit;
+		font-weight: 700;
+		letter-spacing: inherit;
+		text-decoration: underline;
+		text-decoration-color: var(--border-strong);
+		text-decoration-thickness: 0.06em;
+		text-underline-offset: 0.14em;
+		cursor: pointer;
+		transition: text-decoration-color var(--motion-fast), color var(--motion-fast);
+	}
+
+	.hero__plain-trigger:hover,
+	.hero__plain-trigger:focus-visible {
+		color: var(--accent-primary);
+		text-decoration-color: var(--accent-primary);
+	}
+
+	/* Rotated Apple-style tappable app icons — glued tightly so icon & label NEVER break apart */
 	.apple-inline {
 		--tilt: -5deg;
 		--inline-accent: var(--accent-primary);
 		position: relative;
 		display: inline-flex;
 		align-items: center;
-		gap: 0.22em;
-		padding: 0.04em 0.14em 0.04em 0.06em;
-		margin: 0 0.06em;
+		gap: 0.2em;
+		white-space: nowrap;
+		padding: 0.02em 0.12em 0.02em 0.06em;
+		margin: 0 0.02em 0 0.04em;
 		border: 0;
 		border-radius: 0.2em;
 		background: transparent;
@@ -540,11 +471,11 @@ const highlightLogos = [
 		font: inherit;
 		font-weight: 700;
 		letter-spacing: inherit;
-		line-height: 1;
+		line-height: 1.05;
 		text-decoration: none;
 		vertical-align: baseline;
 		cursor: pointer;
-		overflow: hidden;
+		overflow: visible;
 		isolation: isolate;
 		transition: color 220ms var(--ease-swiss);
 	}
@@ -554,6 +485,7 @@ const highlightLogos = [
 		position: absolute;
 		inset: 0;
 		z-index: -1;
+		border-radius: 0.18em;
 		background: var(--inline-accent);
 		transform: scaleY(0);
 		transform-origin: bottom center;
@@ -572,28 +504,63 @@ const highlightLogos = [
 
 	.squircle {
 		position: relative;
-		top: -0.04em;
+		top: -0.03em;
 		display: inline-grid;
 		place-items: center;
-		width: 0.86em;
-		height: 0.86em;
+		width: 0.84em;
+		height: 0.84em;
 		flex-shrink: 0;
 		border-radius: var(--radius-squircle);
 		overflow: hidden;
-		padding: 0.1em;
+		padding: 0.08em;
 		background: var(--surface-base);
 		box-shadow:
 			var(--shadow-icon),
 			inset 0 1px 0 rgb(255 255 255 / 0.45);
-		border: 1px solid rgb(10 11 13 / 0.18);
+		border: 1px solid rgb(10 11 13 / 0.16);
 		transform: rotate(var(--tilt));
 		transition:
 			transform 360ms var(--ease-spring),
 			box-shadow 260ms var(--ease-swiss);
 	}
 
-	.squircle img,
-	.squircle svg {
+	.hero-tok.is-pending .squircle {
+		opacity: 0;
+		transform: rotate(calc(var(--tilt) * 2.4)) scale(0.15);
+	}
+
+	.hero-tok.is-entered .squircle.is-boing {
+		animation: squircle-boing 740ms linear forwards;
+	}
+
+	@keyframes squircle-boing {
+		0% {
+			opacity: 0;
+			transform: rotate(calc(var(--tilt) * 3)) scale(0.12) translateY(0.32em);
+		}
+		30% {
+			opacity: 1;
+			transform: rotate(calc(var(--tilt) * -1.8)) scale(1.42) translateY(-0.22em);
+		}
+		52% {
+			opacity: 1;
+			transform: rotate(calc(var(--tilt) * 1.55)) scale(0.82) translateY(0.08em);
+		}
+		70% {
+			opacity: 1;
+			transform: rotate(calc(var(--tilt) * 0.35)) scale(1.18) translateY(-0.06em);
+		}
+		85% {
+			opacity: 1;
+			transform: rotate(calc(var(--tilt) * 1.12)) scale(0.95) translateY(0.01em);
+		}
+		100% {
+			opacity: 1;
+			transform: rotate(var(--tilt)) scale(1) translateY(0);
+		}
+	}
+
+	.squircle img {
 		width: 100%;
 		height: 100%;
 		object-fit: contain;
@@ -601,7 +568,7 @@ const highlightLogos = [
 
 	.apple-inline:hover .squircle,
 	.apple-inline:focus-visible .squircle {
-		transform: rotate(0deg) scale(1.12) translateY(-2px);
+		transform: rotate(0deg) scale(1.14) translateY(-2px);
 		box-shadow:
 			0 12px 24px rgb(0 0 0 / 0.25),
 			inset 0 1px 0 rgb(255 255 255 / 0.55);
@@ -612,53 +579,46 @@ const highlightLogos = [
 	}
 
 	.squircle--refract {
-		background: #14191f;
-		border-color: rgb(255 255 255 / 0.22);
-		padding: 0.04em;
+		background: #202728;
+		border-color: rgb(255 255 255 / 0.18);
+		padding: 0;
 	}
 
 	.squircle--verge {
-		background: linear-gradient(155deg, #1b0b38 0%, #4902F4 100%);
-		border-color: rgb(255 255 255 / 0.24);
-		padding: 0.13em;
+		background: linear-gradient(155deg, #1b0b38 0%, #3b0896 100%);
+		border-color: rgb(255 255 255 / 0.22);
+		padding: 0.1em;
 	}
 
 	.squircle--neowin {
-		background: linear-gradient(155deg, #2563eb 0%, #1d4ed8 100%);
-		border-color: rgb(255 255 255 / 0.24);
-		padding: 0.12em;
+		background: #1e4d76;
+		border-color: rgb(255 255 255 / 0.2);
+		padding: 0;
 	}
 
 	.squircle--wc {
-		background: linear-gradient(155deg, #0078d4 0%, #004c92 100%);
-		border-color: rgb(255 255 255 / 0.24);
-		padding: 0.16em;
+		background: #ffffff;
+		padding: 0.06em;
 	}
 
 	.squircle--paper {
-		background: linear-gradient(160deg, #faf4e6 0%, #eadec2 100%);
+		background: linear-gradient(160deg, #faf4e6 0%, #eee2c6 100%);
 		padding: 0.08em;
 	}
 
 	.squircle--devtoys {
 		background: linear-gradient(155deg, #8b6cd6 0%, #5b32b8 100%);
-		padding: 0.09em;
+		padding: 0.07em;
 	}
 
 	.squircle--jithub {
 		background: linear-gradient(155deg, #f6f6ff 0%, #dfe3ff 100%);
-		padding: 0.08em;
+		padding: 0.06em;
 	}
 
 	.squircle--obsidian {
 		background: linear-gradient(155deg, #231942 0%, #140f24 100%);
-		padding: 0.13em;
-	}
-
-	.squircle--scout {
-		background: linear-gradient(145deg, #1d75ff 0%, #0042b8 100%);
-		border-color: rgb(255 255 255 / 0.28);
-		padding: 0.14em;
+		padding: 0.11em;
 	}
 
 	.hero__about {
@@ -668,17 +628,17 @@ const highlightLogos = [
 		align-items: end;
 		margin-top: clamp(2.2rem, 5vw, 3.6rem);
 		padding-top: var(--space-6);
-		border-top: var(--border-width) solid var(--border-strong);
+		border-top: var(--border-width) solid var(--border-default);
 	}
 
 	.hero__story {
-		max-width: 60ch;
+		max-width: 58ch;
 	}
 
 	.hero__story-lead {
-		font-size: clamp(1.08rem, 1.65vw, 1.26rem);
+		font-size: clamp(1.06rem, 1.6vw, 1.22rem);
 		font-weight: 500;
-		line-height: 1.5;
+		line-height: 1.55;
 		color: var(--text-primary);
 		margin-bottom: var(--space-3);
 	}
@@ -689,38 +649,39 @@ const highlightLogos = [
 	}
 
 	.hero__story-body {
-		font-size: 0.96rem;
-		line-height: 1.62;
+		font-size: 0.94rem;
+		line-height: 1.65;
 		color: var(--text-secondary);
 		margin: 0;
 	}
 
 	.hero__actions {
 		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
+		align-items: center;
+		gap: 1.15rem;
 		justify-content: flex-end;
 	}
 
-	/* Restored Highlight Logo Grid with Swiss Color Wipe */
-	.highlight-wall {
-		margin-top: clamp(2.2rem, 4.8vw, 3.5rem);
+	.hero__text-anchor {
+		color: var(--text-muted);
+		font-size: 0.88rem;
+		font-weight: 500;
+		text-decoration: none;
+		transition: color var(--motion-fast);
 	}
 
-	.highlight-wall__head {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--space-3);
-		margin-bottom: var(--space-3);
+	.hero__text-anchor:hover,
+	.hero__text-anchor:focus-visible {
+		color: var(--text-primary);
 	}
 
+	/* Quiet Real Logo Grid with crisp Brand Hover Sweep */
 	.highlight-grid {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
-		border: var(--border-width) solid var(--border-strong);
+		margin-top: clamp(2.4rem, 5vw, 3.6rem);
+		border: var(--border-width) solid var(--border-default);
 		background: var(--surface-base);
-		box-shadow: var(--shadow-clean);
 	}
 
 	.highlight-cell {
@@ -730,12 +691,13 @@ const highlightLogos = [
 		flex-direction: column;
 		justify-content: space-between;
 		gap: var(--space-5);
+		min-height: 7.4rem;
 		padding: var(--space-5);
 		border: 0;
 		border-right: var(--border-width) solid var(--border-default);
 		border-bottom: var(--border-width) solid var(--border-default);
 		background: transparent;
-		color: var(--text-primary);
+		color: var(--text-secondary);
 		text-align: left;
 		text-decoration: none;
 		overflow: hidden;
@@ -776,56 +738,58 @@ const highlightLogos = [
 	.highlight-cell__logo {
 		display: inline-flex;
 		align-items: center;
-		min-height: 1.8rem;
+		min-height: 2rem;
 	}
 
-	.logo-svg--verge {
-		width: 6.4rem;
-		height: auto;
+	.svg-mark {
+		display: inline-flex;
+		align-items: center;
+		color: inherit;
+	}
+
+	.svg-mark :global(svg) {
+		display: block;
+		width: auto;
+	}
+
+	.svg-mark--verge :global(svg) {
+		height: 1.32rem;
+	}
+
+	.svg-mark--wc :global(svg) {
+		height: 1.78rem;
+	}
+
+	.svg-mark--cbloq :global(svg) {
+		height: 1.78rem;
+	}
+
+	.svg-mark--neowin :global(svg) {
+		height: 1.3rem;
+	}
+
+	.svg-mark--obsidian :global(svg) {
+		height: 1.34rem;
+	}
+
+	.svg-mark--refract :global(svg) {
+		height: 1.38rem;
 	}
 
 	.logo-lockup {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.5rem;
+		gap: 0.55rem;
 		font-weight: 700;
 		font-size: 0.98rem;
 		letter-spacing: -0.025em;
 	}
 
-	.logo-lockup svg,
 	.logo-lockup img {
-		width: 1.35rem;
-		height: 1.35rem;
+		width: 1.4rem;
+		height: 1.4rem;
 		object-fit: contain;
 		flex-shrink: 0;
-	}
-
-	.logo-lockup--editorial span {
-		font-size: 0.84rem;
-		letter-spacing: 0.04em;
-	}
-
-	/* Obsidian official wordmark uses white glyphs; invert neatly in light mode and keep white on hover */
-	:global(:root:not([data-theme="dark"])) .logo-obsidian-wordmark {
-		filter: invert(1);
-	}
-
-	.highlight-cell:hover .logo-obsidian-wordmark,
-	.highlight-cell:focus-visible .logo-obsidian-wordmark {
-		filter: none;
-	}
-
-	@media (prefers-color-scheme: dark) {
-		:global(:root:not([data-theme="light"])) .logo-obsidian-wordmark {
-			filter: none;
-		}
-	}
-
-	.logo-obsidian-wordmark {
-		width: 7rem;
-		height: auto;
-		transition: filter var(--motion-standard);
 	}
 
 	.highlight-cell__bottom {
@@ -836,23 +800,23 @@ const highlightLogos = [
 	}
 
 	.highlight-cell__stat {
-		font-family: var(--font-mono);
-		font-size: 0.72rem;
+		font-family: var(--font-sans);
+		font-size: 0.78rem;
+		font-weight: 500;
 		line-height: 1.35;
 		color: var(--text-muted);
 		transition: color var(--motion-standard);
 	}
 
 	.highlight-cell__arrow {
-		font-family: var(--font-mono);
 		font-size: 0.85rem;
-		opacity: 0.55;
+		opacity: 0.45;
 		transition: transform var(--motion-fast), opacity var(--motion-fast);
 	}
 
 	.highlight-cell:hover .highlight-cell__stat,
 	.highlight-cell:focus-visible .highlight-cell__stat {
-		color: rgb(255 255 255 / 0.88);
+		color: rgb(255 255 255 / 0.92);
 	}
 
 	.highlight-cell:hover .highlight-cell__arrow,
@@ -861,52 +825,43 @@ const highlightLogos = [
 		transform: translate(2px, -2px);
 	}
 
-	/* Verified Numbers Monolith */
-	.impact-grid {
+	/* Restrained Editorial Numbers */
+	.impact-strip {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
-		margin: var(--space-5) 0 0;
-		border: var(--border-width) solid var(--border-strong);
-		background: var(--surface-base);
-		box-shadow: var(--shadow-clean);
+		gap: var(--space-6);
+		margin: var(--space-8) 0 0;
+		padding: var(--space-6) 0;
+		border-bottom: var(--border-width) solid var(--border-default);
 	}
 
-	.impact-cell {
+	.impact-item {
 		display: grid;
-		gap: 0.35rem;
-		padding: var(--space-5);
-		border-right: var(--border-width) solid var(--border-default);
+		gap: 0.28rem;
 		align-content: start;
 	}
 
-	.impact-cell:last-child {
-		border-right: 0;
-	}
-
-	.impact-cell dt {
-		font-family: var(--font-mono);
-		font-size: 0.72rem;
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
+	.impact-item dt {
+		font-size: 0.82rem;
+		font-weight: 500;
 		color: var(--text-muted);
 	}
 
 	.impact-num {
-		margin: 0.1rem 0 0;
-		font-size: clamp(1.85rem, 3.3vw, 2.8rem);
+		margin: 0;
+		font-size: clamp(1.55rem, 2.7vw, 2.25rem);
 		font-weight: 700;
-		letter-spacing: -0.055em;
-		line-height: 1;
+		letter-spacing: -0.045em;
+		line-height: 1.08;
 		color: var(--text-primary);
 		font-variant-numeric: tabular-nums;
 	}
 
 	.impact-sub {
-		margin: 0.25rem 0 0;
-		font-size: 0.8rem;
+		margin: 0.1rem 0 0;
+		font-size: 0.82rem;
 		line-height: 1.45;
-		color: var(--text-secondary);
+		color: var(--text-muted);
 	}
 
 	@media (max-width: 64rem) {
@@ -920,17 +875,15 @@ const highlightLogos = [
 		}
 
 		.highlight-grid,
-		.impact-grid {
+		.impact-strip {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 
-		.highlight-cell:nth-child(4n),
-		.impact-cell:nth-child(4n) {
+		.highlight-cell:nth-child(4n) {
 			border-right: var(--border-width) solid var(--border-default);
 		}
 
-		.highlight-cell:nth-child(2n),
-		.impact-cell:nth-child(2n) {
+		.highlight-cell:nth-child(2n) {
 			border-right: 0;
 		}
 
@@ -941,35 +894,124 @@ const highlightLogos = [
 		.highlight-cell:nth-last-child(-n + 2) {
 			border-bottom: 0;
 		}
+	}
 
-		.impact-cell:nth-child(-n + 2) {
-			border-bottom: var(--border-width) solid var(--border-default);
+	@media (max-width: 44rem) {
+		.hero__topbar {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0.65rem;
+		}
+
+		.hero__typer {
+			text-align: left;
+			width: 100%;
+			min-height: 2.9em;
+			white-space: normal;
+			word-break: break-word;
+		}
+
+		/* True commanding phone hero scale */
+		.hero__headline {
+			font-size: clamp(2.05rem, 7.6vw, 2.65rem);
+			line-height: 1.24;
+			letter-spacing: -0.036em;
+		}
+
+		.apple-inline {
+			padding: 0.02em 0.08em 0.02em 0.04em;
+		}
+
+		.squircle {
+			width: 0.8em;
+			height: 0.8em;
 		}
 	}
 
-	@media (max-width: 38rem) {
-		.hero__headline {
-			font-size: clamp(1.75rem, 7vw, 2.35rem);
-			line-height: 1.25;
-		}
-
+	@media (max-width: 34rem) {
 		.highlight-grid,
-		.impact-grid {
+		.impact-strip {
 			grid-template-columns: 1fr;
 		}
 
-		.highlight-cell,
-		.impact-cell {
+		.highlight-cell {
 			border-right: 0 !important;
 			border-bottom: var(--border-width) solid var(--border-default) !important;
 		}
 
-		.highlight-cell:last-child,
-		.impact-cell:last-child {
+		.highlight-cell:last-child {
 			border-bottom: 0 !important;
 		}
 	}
 </style>
+
+<script is:inline>
+	(() => {
+		const headline = document.querySelector('[data-hero-headline]');
+		if (!headline || headline.dataset.ready === 'true') return;
+		headline.dataset.ready = 'true';
+
+		const tokens = Array.from(headline.querySelectorAll('[data-tok]'));
+		const chars = Array.from(headline.querySelectorAll('[data-sf-idx]'));
+		const totalChars = Math.max(1, Number(headline.dataset.totalChars || chars.length));
+		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+		if (!reducedMotion && tokens.length) {
+			tokens.forEach((t) => t.classList.add('is-pending'));
+			let idx = 0;
+
+			const revealNext = () => {
+				if (!headline.isConnected || idx >= tokens.length) return;
+				const tok = tokens[idx];
+				tok.classList.remove('is-pending');
+				tok.classList.add('is-entered');
+				const squircle = tok.querySelector('[data-bouncy]');
+				if (squircle) {
+					squircle.classList.add('is-boing');
+					squircle.addEventListener(
+						'animationend',
+						() => {
+							squircle.classList.remove('is-boing');
+						},
+						{ once: true },
+					);
+				}
+				idx += 1;
+				window.setTimeout(revealNext, squircle ? 75 : 34);
+			};
+
+			revealNext();
+		}
+
+		const syncScrollFill = () => {
+			if (!headline.isConnected) return;
+			if (reducedMotion) {
+				chars.forEach((ch) => ch.classList.add('is-filled'));
+				return;
+			}
+			const maxScroll = Math.max(180, headline.offsetHeight * 0.72);
+			const progress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+			const filledCount = Math.round(4 + progress * (totalChars - 4));
+			for (let i = 0; i < chars.length; i++) {
+				chars[i].classList.toggle('is-filled', i < filledCount);
+			}
+		};
+
+		let fillRaf = 0;
+		window.addEventListener(
+			'scroll',
+			() => {
+				if (fillRaf) return;
+				fillRaf = window.requestAnimationFrame(() => {
+					fillRaf = 0;
+					syncScrollFill();
+				});
+			},
+			{ passive: true },
+		);
+		syncScrollFill();
+	})();
+</script>
 
 <script>
 	const setupHeroTyper = () => {

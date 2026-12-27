@@ -24,9 +24,9 @@ const { title, description, pubDate, updatedDate, heroImage, tags, readingTime }
 					<a class="swiss-pill swiss-pill--sm" href="/blog">
 						<span aria-hidden="true">←</span> All writing
 					</a>
-					<span class="post-meta-mono">
+					<span class="post-meta">
 						<FormattedDate date={pubDate} />
-						{readingTime && <> · {readingTime}</>}
+						{readingTime && <>, {readingTime}</>}
 					</span>
 				</div>
 
@@ -78,13 +78,11 @@ const { title, description, pubDate, updatedDate, heroImage, tags, readingTime }
 		border-bottom: var(--border-width) solid var(--border-default);
 	}
 
-	.post-meta-mono {
-		font-family: var(--font-mono);
-		font-size: 0.78rem;
-		font-weight: 700;
+	.post-meta {
+		font-family: var(--font-sans);
+		font-size: 0.84rem;
+		font-weight: 600;
 		color: var(--text-muted);
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
 	}
 
 	.post-header {

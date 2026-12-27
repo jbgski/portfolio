@@ -3,23 +3,17 @@ import { Image } from 'astro:assets';
 import { PORTFOLIO_PROJECTS } from '../data/projects';
 import ProjectCardVisual from './ProjectCardVisual.astro';
 
-const cardLayouts = [
-	{ ty: '0%', tz: '24px' },
-	{ ty: '-7%', tz: '54px' },
-	{ ty: '5%', tz: '30px' },
-	{ ty: '-4%', tz: '60px' },
-	{ ty: '4%', tz: '42px' },
-	{ ty: '-6%', tz: '20px' },
-	{ ty: '7%', tz: '50px' },
-	{ ty: '-2%', tz: '34px' },
-];
+const topRow = PORTFOLIO_PROJECTS.slice(0, 4);
+const bottomRow = PORTFOLIO_PROJECTS.slice(4, 8);
 ---
 
 <section id="projects" class="projects-band" aria-labelledby="projects-heading">
 	<div class="projects-band__header">
 		<div>
-			<p class="swiss-label">Selected Work · Tap Any Card To Turn Over</p>
-			<h2 id="projects-heading">Shipped products &amp; native Windows experiments.</h2>
+			<h2 id="projects-heading">
+				Selected work. <span class="heading-muted">Shipped products and native Windows experiments.</span>
+			</h2>
+			<p class="projects-band__sub">Click any card to open the full case study.</p>
 		</div>
 
 		<div class="projects-band__controls" role="group" aria-label="View layout">
@@ -35,35 +29,80 @@ const cardLayouts = [
 	<div class="stage-viewport" data-stage-viewport data-mode="3d">
 		<div class="stage-inner">
 			<div class="stage-plane" data-stage-plane>
-				{
-					PORTFOLIO_PROJECTS.map((project, idx) => {
-						const layout = cardLayouts[idx % cardLayouts.length];
-						return (
+				<!-- Horizontal canvas baseline hairlines matching the tilted 3D stage -->
+				<div class="stage-h-guides" aria-hidden="true">
+					<span class="guide-line-h guide-line-h--top">
+						<i class="guide-node guide-node--start"></i>
+						<i class="guide-node guide-node--end"></i>
+					</span>
+					<span class="guide-line-h guide-line-h--mid"></span>
+					<span class="guide-line-h guide-line-h--bot">
+						<i class="guide-node guide-node--start"></i>
+						<i class="guide-node guide-node--end"></i>
+					</span>
+				</div>
+
+				<!-- Top row: scrolls in from left toward center -->
+				<div class="stage-row stage-row--top" data-row-top>
+					<div class="row-v-guides" aria-hidden="true">
+						<span class="guide-line-v guide-line-v--0"><i class="guide-node guide-node--top"></i></span>
+						<span class="guide-line-v guide-line-v--1"></span>
+						<span class="guide-line-v guide-line-v--2"></span>
+						<span class="guide-line-v guide-line-v--3"></span>
+						<span class="guide-line-v guide-line-v--4"><i class="guide-node guide-node--top"></i></span>
+					</div>
+
+					{
+						topRow.map((project) => (
 							<button
 								type="button"
 								class="card-3d"
 								data-card-id={project.id}
-								style={`--card-accent: ${project.accent}; --card-tz: ${layout.tz}; --card-ty: ${layout.ty};`}
+								style={`--card-accent: ${project.accent};`}
 								aria-label={`Open ${project.title} case study`}
 							>
 								<span class="card-3d__media">
 									<ProjectCardVisual project={project} size="card" />
 								</span>
 								<span class="card-3d__footer">
-									<span class="card-3d__meta">
-										<span>{project.index}</span>
-										<span>{project.period}</span>
-									</span>
-									<span class="card-3d__title-row">
-										<strong class="card-3d__title">{project.title}</strong>
-										<span class="card-3d__arrow" aria-hidden="true">↗</span>
-									</span>
-									<span class="card-3d__sub">{project.category}</span>
+									<strong class="card-3d__title">{project.title}</strong>
+									<span class="card-3d__period">{project.period}</span>
 								</span>
 							</button>
-						);
-					})
-				}
+						))
+					}
+				</div>
+
+				<!-- Bottom row: scrolls in from right toward center -->
+				<div class="stage-row stage-row--bot" data-row-bot>
+					<div class="row-v-guides" aria-hidden="true">
+						<span class="guide-line-v guide-line-v--0"><i class="guide-node guide-node--bot"></i></span>
+						<span class="guide-line-v guide-line-v--1"></span>
+						<span class="guide-line-v guide-line-v--2"></span>
+						<span class="guide-line-v guide-line-v--3"></span>
+						<span class="guide-line-v guide-line-v--4"><i class="guide-node guide-node--bot"></i></span>
+					</div>
+
+					{
+						bottomRow.map((project) => (
+							<button
+								type="button"
+								class="card-3d"
+								data-card-id={project.id}
+								style={`--card-accent: ${project.accent};`}
+								aria-label={`Open ${project.title} case study`}
+							>
+								<span class="card-3d__media">
+									<ProjectCardVisual project={project} size="card" />
+								</span>
+								<span class="card-3d__footer">
+									<strong class="card-3d__title">{project.title}</strong>
+									<span class="card-3d__period">{project.period}</span>
+								</span>
+							</button>
+						))
+					}
+				</div>
 			</div>
 		</div>
 	</div>
@@ -96,7 +135,7 @@ const cardLayouts = [
 						<article class="case-study" data-case-id={project.id} hidden style={`--case-accent: ${project.accent};`}>
 							<header class="case-hero">
 								<div class="case-hero__meta">
-									<span>{project.index} · {project.category}</span>
+									<span>{project.index} / {project.category}</span>
 									<span>{project.period}</span>
 								</div>
 								<h2 id={project.id === 'paper' ? 'flip-active-title' : undefined} class="case-title" data-case-title>
@@ -121,7 +160,9 @@ const cardLayouts = [
 											<div class="case-gallery-views">
 												{project.gallery.map((g, gi) => (
 													<figure class:list={['case-gallery-figure', { 'is-active': gi === 0 }]} data-gallery-slide={gi}>
-														<Image src={g.image} alt={g.caption} loading="lazy" quality={92} />
+														<div class="case-gallery-media">
+															<Image src={g.image} alt={g.caption} loading="eager" quality={92} />
+														</div>
 														<figcaption>{g.caption}</figcaption>
 													</figure>
 												))}
@@ -174,7 +215,7 @@ const cardLayouts = [
 									</div>
 
 									<div class="case-links-section">
-										<h3 class="swiss-label">Verified Links &amp; Coverage</h3>
+										<h3 class="swiss-label">Links &amp; Coverage</h3>
 										<div class="case-links">
 											{project.links.map((link) => (
 												<a class="swiss-pill swiss-pill--sm" href={link.href} target="_blank" rel="noopener noreferrer">
@@ -216,15 +257,20 @@ const cardLayouts = [
 	}
 
 	.projects-band__header h2 {
-		margin-top: var(--space-2);
-		font-size: clamp(1.8rem, 3.6vw, 2.85rem);
-		max-width: 24ch;
+		font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+		max-width: 28ch;
+	}
+
+	.projects-band__sub {
+		margin: var(--space-2) 0 0;
+		font-size: 0.92rem;
+		color: var(--text-muted);
 	}
 
 	.projects-band__controls {
 		display: inline-flex;
-		gap: 0.35rem;
-		padding: 0.25rem;
+		gap: 0.3rem;
+		padding: 0.22rem;
 		border: var(--border-width) solid var(--border-default);
 		border-radius: var(--radius-round);
 		background: var(--surface-base);
@@ -236,90 +282,226 @@ const cardLayouts = [
 		color: var(--surface-base);
 	}
 
+	/* True Full-Bleed #FFFFFF Studio Plinth (stretches wall-to-wall across all scrollbar widths) */
 	.stage-viewport {
+		--row-top-x: 0px;
+		--row-bot-x: 0px;
+		--pov-rx: 34deg;
+		--pov-rz: -17deg;
 		position: relative;
 		width: 100vw;
-		margin-left: calc(50% - 50vw);
+		left: 50%;
+		margin-left: -50vw;
 		overflow: hidden;
-		border-top: var(--border-width) solid var(--border-strong);
-		border-bottom: var(--border-width) solid var(--border-strong);
-		border-radius: var(--radius-none);
-		background: #170f17;
-		background-image:
-			radial-gradient(ellipse 72% 60% at 62% 36%, rgb(134 52 84 / 0.38), transparent 72%),
-			radial-gradient(ellipse 60% 60% at 24% 80%, rgb(24 58 118 / 0.32), transparent 72%),
-			linear-gradient(155deg, #24131f 0%, #14121c 56%, #0c1017 100%);
-		box-shadow: var(--shadow-raised);
-		padding: clamp(3.5rem, 6.5vw, 5.8rem) clamp(1.5rem, 4.5vw, 4.5rem);
-		perspective: 1900px;
+		border-top: 1px solid #e4e4e7;
+		border-bottom: 1px solid #e4e4e7;
+		background: #ffffff;
+		box-shadow: -50vw 0 0 #ffffff, 50vw 0 0 #ffffff;
+		clip-path: inset(0 -50vw);
+		padding: clamp(3.5rem, 6.5vw, 5.75rem) 0;
+		perspective: 2400px;
 	}
 
 	.stage-inner {
-		width: min(100%, 96rem);
-		margin-inline: auto;
+		display: flex;
+		justify-content: center;
+		width: 100%;
 	}
 
-	.stage-viewport[data-mode="3d"] .stage-plane {
+	.stage-plane {
+		--card-w: clamp(20.5rem, 23.5vw, 25rem);
+		--col-gap: 3rem;
+		--row-gap: 2.75rem;
+		position: relative;
 		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: clamp(1.3rem, 2.4vw, 2.1rem);
+		gap: var(--row-gap);
+		width: max-content;
 		transform-style: preserve-3d;
-		transform:
-			rotateX(calc(32deg + var(--tilt-y, 0deg)))
-			rotateY(calc(-9deg + var(--tilt-x, 0deg)))
-			rotateZ(-15deg)
-			scale(0.93);
-		transition: transform 420ms var(--ease-swiss);
-		padding-block: clamp(1.5rem, 4vw, 3rem);
+		transform: rotateX(var(--pov-rx)) rotateZ(var(--pov-rz)) scale(0.92);
+		transition: transform 380ms var(--ease-swiss);
 	}
 
-	.stage-viewport[data-mode="grid"] .stage-plane {
+	.stage-row {
+		position: relative;
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr));
+		grid-template-columns: repeat(4, var(--card-w));
+		gap: var(--col-gap);
+		transform-style: preserve-3d;
+		will-change: transform;
+	}
+
+	.stage-row--top {
+		transform: translate3d(var(--row-top-x), 0, 0);
+	}
+
+	.stage-row--bot {
+		transform: translate3d(var(--row-bot-x), 0, 0);
+	}
+
+	/* Flat Grid Mode */
+	.stage-viewport[data-mode="grid"] .stage-plane {
+		width: min(calc(100% - (var(--page-gutter) * 2)), var(--page-width));
+		grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
 		gap: var(--space-5);
 		transform: none;
-		transition: transform 420ms var(--ease-swiss);
 	}
 
+	.stage-viewport[data-mode="grid"] .stage-row {
+		display: contents;
+	}
+
+	.stage-viewport[data-mode="grid"] .stage-h-guides,
+	.stage-viewport[data-mode="grid"] .row-v-guides {
+		display: none;
+	}
+
+	/* Literal Tilted Grey Alignment Guides + Blue Anchor Circles */
+	.stage-h-guides {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		pointer-events: none;
+		transform: translateZ(-2px);
+	}
+
+	.guide-line-h {
+		position: absolute;
+		left: -24rem;
+		right: -24rem;
+		height: 1px;
+		background: #c7cad1;
+	}
+
+	.guide-line-h--top {
+		top: 0;
+	}
+
+	.guide-line-h--mid {
+		top: 50%;
+	}
+
+	.guide-line-h--bot {
+		bottom: 0;
+	}
+
+	.row-v-guides {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		pointer-events: none;
+		transform: translateZ(-2px);
+	}
+
+	.guide-line-v {
+		position: absolute;
+		top: -5rem;
+		bottom: -5rem;
+		width: 1px;
+		background: #d2d5dc;
+	}
+
+	.guide-line-v--0 {
+		left: 0;
+	}
+
+	.guide-line-v--1 {
+		left: calc(var(--card-w) + var(--col-gap) * 0.5);
+	}
+
+	.guide-line-v--2 {
+		left: calc(var(--card-w) * 2 + var(--col-gap) * 1.5);
+	}
+
+	.guide-line-v--3 {
+		left: calc(var(--card-w) * 3 + var(--col-gap) * 2.5);
+	}
+
+	.guide-line-v--4 {
+		right: 0;
+	}
+
+	.guide-node {
+		position: absolute;
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		border: 1.5px solid #0070f3;
+		background: #ffffff;
+	}
+
+	.guide-node--start {
+		left: 0;
+		top: 50%;
+		transform: translate(-50%, -50%);
+	}
+
+	.guide-node--end {
+		right: 0;
+		top: 50%;
+		transform: translate(50%, -50%);
+	}
+
+	.guide-node--top {
+		top: 0;
+		left: 50%;
+		transform: translate(-50%, -50%);
+	}
+
+	.guide-node--bot {
+		bottom: 0;
+		left: 50%;
+		transform: translate(-50%, 50%);
+	}
+
+	/* Crisp White Studio Cards */
 	.card-3d {
-		--card-accent: var(--accent-primary);
-		--card-tz: 24px;
-		--card-ty: 0px;
+		--card-accent: #0055ff;
 		position: relative;
+		z-index: 2;
 		display: flex;
 		flex-direction: column;
 		text-align: left;
 		padding: 0;
-		border: 1px solid rgb(255 255 255 / 0.16);
+		border: 1px solid #e4e4e7;
 		border-radius: var(--radius-none);
-		background: var(--surface-base);
-		color: var(--text-primary);
-		box-shadow: var(--shadow-3d);
+		background: #ffffff;
+		color: #0a0b0d;
+		box-shadow:
+			0 24px 48px -12px rgb(10 11 13 / 0.16),
+			0 6px 14px rgb(10 11 13 / 0.07);
 		transform-style: preserve-3d;
-		transform: translate3d(0, var(--card-ty), var(--card-tz));
+		transform: translate3d(0, 0, 14px);
 		transition:
-			transform 360ms var(--ease-swiss),
-			box-shadow 360ms var(--ease-swiss),
-			border-color 220ms ease;
+			transform 320ms var(--ease-swiss),
+			box-shadow 320ms var(--ease-swiss),
+			border-color 200ms ease,
+			opacity 160ms ease;
+	}
+
+	.card-3d.is-flight-hidden {
+		opacity: 0;
+		pointer-events: none;
 	}
 
 	.stage-viewport[data-mode="grid"] .card-3d {
 		transform: none;
-		box-shadow: var(--shadow-raised);
-		border-color: var(--border-default);
+		box-shadow: 0 8px 24px rgb(10 11 13 / 0.06);
 	}
 
 	.card-3d:hover,
 	.card-3d:focus-visible {
-		border-color: var(--card-accent);
-		box-shadow: 24px 40px 58px rgb(0 0 0 / 0.65), 0 0 0 2px var(--card-accent);
-		transform: translate3d(0, calc(var(--card-ty) - 10px), calc(var(--card-tz) + 42px));
+		border-color: #0a0b0d;
+		box-shadow:
+			0 32px 58px -10px rgb(10 11 13 / 0.24),
+			0 8px 18px rgb(10 11 13 / 0.1);
+		transform: translate3d(0, -4px, 32px);
 		z-index: 6;
 	}
 
 	.stage-viewport[data-mode="grid"] .card-3d:hover,
 	.stage-viewport[data-mode="grid"] .card-3d:focus-visible {
-		transform: translateY(-4px);
+		transform: none;
+		box-shadow: 0 14px 32px rgb(10 11 13 / 0.12);
 	}
 
 	.card-3d__media {
@@ -328,87 +510,37 @@ const cardLayouts = [
 		aspect-ratio: 16 / 10;
 		overflow: hidden;
 		background: #0d1118;
-		border-bottom: 1px solid var(--border-default);
+		border-bottom: 1px solid #ececef;
 	}
 
 	.card-3d__footer {
-		position: relative;
-		display: grid;
-		gap: 0.25rem;
-		padding: 0.85rem 1rem 0.95rem;
-		background: var(--surface-base);
-		overflow: hidden;
-		isolation: isolate;
-	}
-
-	.card-3d__footer::before {
-		content: "";
-		position: absolute;
-		inset: 0;
-		z-index: -1;
-		background: var(--card-accent);
-		transform: scaleX(0);
-		transform-origin: right center;
-		transition: transform var(--motion-standard);
-	}
-
-	.card-3d:hover .card-3d__footer::before,
-	.card-3d:focus-visible .card-3d__footer::before {
-		transform: scaleX(1);
-		transform-origin: left center;
-	}
-
-	.card-3d:hover .card-3d__footer,
-	.card-3d:focus-visible .card-3d__footer,
-	.card-3d:hover .card-3d__sub,
-	.card-3d:focus-visible .card-3d__sub,
-	.card-3d:hover .card-3d__meta,
-	.card-3d:focus-visible .card-3d__meta {
-		color: var(--color-white);
-	}
-
-	.card-3d__meta {
 		display: flex;
+		align-items: baseline;
 		justify-content: space-between;
-		align-items: center;
-		font-family: var(--font-mono);
-		font-size: 0.68rem;
-		font-weight: 600;
-		color: var(--text-muted);
-		transition: color var(--motion-standard);
-	}
-
-	.card-3d__title-row {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.5rem;
+		gap: 0.75rem;
+		padding: 0.72rem 0.9rem;
+		background: #ffffff;
+		color: #0a0b0d;
+		min-height: 2.55rem;
 	}
 
 	.card-3d__title {
-		font-size: 1rem;
+		font-size: 0.94rem;
 		font-weight: 700;
-		letter-spacing: -0.03em;
-		line-height: 1.15;
+		letter-spacing: -0.025em;
+		line-height: 1.2;
+		color: #0a0b0d;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
 
-	.card-3d__arrow {
-		font-family: var(--font-mono);
-		font-size: 0.85rem;
-		opacity: 0.65;
-		transition: transform var(--motion-fast), opacity var(--motion-fast);
-	}
-
-	.card-3d:hover .card-3d__arrow,
-	.card-3d:focus-visible .card-3d__arrow {
-		opacity: 1;
-		transform: translate(2px, -2px);
-	}
-
-	.card-3d__sub {
-		font-size: 0.78rem;
-		color: var(--text-secondary);
-		transition: color var(--motion-standard);
+	.card-3d__period {
+		font-size: 0.74rem;
+		font-weight: 500;
+		color: #71717a;
+		flex-shrink: 0;
+		font-variant-numeric: tabular-nums;
 	}
 
 	/* WAAPI-driven Overlay (NO CSS transitions on transform = NEVER re-flips) */
@@ -427,7 +559,6 @@ const cardLayouts = [
 		position: absolute;
 		inset: 0;
 		background: rgb(8 9 12 / 0.76);
-		backdrop-filter: blur(10px);
 		opacity: 0;
 		transition: opacity 280ms ease;
 	}
@@ -453,8 +584,8 @@ const cardLayouts = [
 	}
 
 	.flip-face--front {
-		background: var(--surface-base);
-		border: 1px solid var(--border-strong);
+		background: #ffffff;
+		border: 1px solid #d4d4d8;
 		box-shadow: var(--shadow-dialog);
 		pointer-events: none;
 		transform: rotateY(0deg);
@@ -480,7 +611,6 @@ const cardLayouts = [
 		box-shadow: var(--shadow-dialog);
 	}
 
-	/* Settled state clears preserve-3d synchronously in the exact final WAAPI frame */
 	.flip-overlay[data-settled="true"] .flip-rotor {
 		transform-style: flat !important;
 		transform: none !important;
@@ -500,7 +630,8 @@ const cardLayouts = [
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--space-4);
-		padding: var(--space-3) var(--page-gutter);
+		height: 3.75rem;
+		padding: 0 var(--page-gutter);
 		border-bottom: var(--border-width) solid var(--border-default);
 		background: var(--surface-base);
 		flex-shrink: 0;
@@ -518,6 +649,7 @@ const cardLayouts = [
 		font-weight: 600;
 		color: var(--text-secondary);
 		margin-right: 0.3rem;
+		font-variant-numeric: tabular-nums;
 	}
 
 	.swiss-icon-circle {
@@ -530,14 +662,13 @@ const cardLayouts = [
 		background: var(--surface-base);
 		color: var(--text-primary);
 		font-weight: 700;
-		transition: background-color var(--motion-fast), color var(--motion-fast), transform var(--motion-fast);
+		transition: background-color var(--motion-fast), color var(--motion-fast);
 	}
 
 	.swiss-icon-circle:hover {
 		background: var(--accent-primary);
 		border-color: var(--accent-primary);
 		color: var(--color-white);
-		transform: translateY(-1px);
 	}
 
 	.flip-scroll {
@@ -561,12 +692,10 @@ const cardLayouts = [
 		flex-wrap: wrap;
 		justify-content: space-between;
 		gap: var(--space-3);
-		font-family: var(--font-mono);
-		font-size: 0.76rem;
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: var(--case-accent);
+		font-family: var(--font-sans);
+		font-size: 0.84rem;
+		font-weight: 600;
+		color: var(--text-muted);
 	}
 
 	.case-title {
@@ -605,7 +734,7 @@ const cardLayouts = [
 	.case-metric strong {
 		font-size: clamp(1.2rem, 2.4vw, 1.75rem);
 		letter-spacing: -0.04em;
-		color: var(--case-accent);
+		color: var(--text-primary);
 	}
 
 	.case-metric span {
@@ -621,41 +750,57 @@ const cardLayouts = [
 		align-items: start;
 	}
 
+	/* Fixed-height, zero-reflow gallery stack */
 	.case-stage-frame {
 		border: var(--border-width) solid var(--border-strong);
 		background: var(--surface-base);
-		box-shadow: var(--shadow-raised);
 		overflow: hidden;
 	}
 
+	.case-gallery-views {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+	}
+
 	.case-gallery-figure {
+		grid-area: 1 / 1;
 		margin: 0;
-		display: none;
+		display: flex;
+		flex-direction: column;
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+		transition: opacity 220ms var(--ease-swiss);
 	}
 
 	.case-gallery-figure.is-active {
-		display: block;
-		animation: slide-fade-in 240ms var(--ease-swiss);
+		opacity: 1;
+		visibility: visible;
+		pointer-events: auto;
 	}
 
-	@keyframes slide-fade-in {
-		from { opacity: 0; transform: translateY(4px); }
-		to { opacity: 1; transform: translateY(0); }
-	}
-
-	.case-gallery-figure img {
+	.case-gallery-media {
 		width: 100%;
-		height: auto;
-		max-height: 36rem;
-		object-fit: contain;
+		aspect-ratio: 16 / 10;
 		background: #0d1118;
+		overflow: hidden;
+	}
+
+	.case-gallery-media img {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
 	}
 
 	.case-gallery-figure figcaption {
-		padding: var(--space-3) var(--space-4);
+		min-height: 3.1rem;
+		display: flex;
+		align-items: center;
+		padding: 0.65rem 1rem;
 		border-top: var(--border-width) solid var(--border-default);
-		font-family: var(--font-mono);
-		font-size: 0.78rem;
+		font-family: var(--font-sans);
+		font-size: 0.82rem;
+		line-height: 1.35;
 		color: var(--text-secondary);
 		background: var(--surface-base);
 	}
@@ -678,7 +823,7 @@ const cardLayouts = [
 		background: var(--surface-base);
 		overflow: hidden;
 		aspect-ratio: 16 / 10;
-		opacity: 0.7;
+		opacity: 0.65;
 		transition: opacity var(--motion-fast), border-color var(--motion-fast);
 	}
 
@@ -755,8 +900,8 @@ const cardLayouts = [
 		border: var(--border-width) solid var(--border-default);
 		border-radius: var(--radius-none);
 		background: var(--surface-base);
-		font-family: var(--font-mono);
-		font-size: 0.76rem;
+		font-family: var(--font-sans);
+		font-size: 0.8rem;
 		font-weight: 600;
 	}
 
@@ -766,10 +911,16 @@ const cardLayouts = [
 		gap: 0.55rem;
 	}
 
-	@media (max-width: 68rem) {
-		.stage-viewport[data-mode="3d"] .stage-plane {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			transform: rotateX(24deg) rotateY(-5deg) rotateZ(-9deg) scale(0.94);
+	@media (max-width: 64rem) {
+		.stage-viewport {
+			--pov-rx: 28deg;
+			--pov-rz: -14deg;
+		}
+
+		.stage-plane {
+			--card-w: clamp(15rem, 32vw, 19rem);
+			--col-gap: 2rem;
+			--row-gap: 2rem;
 		}
 
 		.case-body-grid {
@@ -777,15 +928,31 @@ const cardLayouts = [
 		}
 	}
 
+	/* Keep 3D tilted canvas + alignment grid on phone! */
 	@media (max-width: 44rem) {
-		.stage-viewport[data-mode="3d"] .stage-plane {
-			grid-template-columns: 1fr;
-			transform: none;
-			padding-block: 0;
+		.stage-viewport {
+			--pov-rx: 24deg;
+			--pov-rz: -11deg;
+			padding: 2.5rem 0;
 		}
 
-		.stage-viewport[data-mode="3d"] .card-3d {
-			transform: none;
+		.stage-plane {
+			--card-w: clamp(12.25rem, 48vw, 15.5rem);
+			--col-gap: 1.35rem;
+			--row-gap: 1.45rem;
+		}
+
+		.card-3d__footer {
+			padding: 0.5rem 0.65rem;
+			min-height: 2.15rem;
+		}
+
+		.card-3d__title {
+			font-size: 0.8rem;
+		}
+
+		.card-3d__period {
+			font-size: 0.68rem;
 		}
 
 		.case-metrics {
@@ -822,28 +989,101 @@ const cardLayouts = [
 
 		let activeId: string | null = null;
 		let lastTriggerEl: HTMLElement | null = null;
+		let hiddenCardEl: HTMLElement | null = null;
 		let currentAnim: Animation | null = null;
 		let animToken = 0;
 
+		// Opposing-direction scroll + touchpad pan: top row & bottom row converge toward center
 		if (!reducedMotion) {
-			viewport.addEventListener('pointermove', (e) => {
-				if (viewport.dataset.mode !== '3d' || window.innerWidth <= 704) return;
+			let touchOffset = 0;
+			let currentShift = 0;
+			let rafId = 0;
+
+			const getTargetShift = () => {
 				const rect = viewport.getBoundingClientRect();
-				const nx = (e.clientX - rect.left) / rect.width - 0.5;
-				const ny = (e.clientY - rect.top) / rect.height - 0.5;
-				plane.style.setProperty('--tilt-x', `${(nx * 5).toFixed(2)}deg`);
-				plane.style.setProperty('--tilt-y', `${(-ny * 4.5).toFixed(2)}deg`);
-			});
-			viewport.addEventListener('pointerleave', () => {
-				plane.style.setProperty('--tilt-x', '0deg');
-				plane.style.setProperty('--tilt-y', '0deg');
-			});
+				const vh = Math.max(1, window.innerHeight);
+				const center = rect.top + rect.height / 2;
+				// -1 when entering bottom -> 0 when centered -> +1 leaving top
+				const norm = Math.max(-1, Math.min(1, (vh / 2 - center) / (vh * 0.78)));
+				const amplitude = window.innerWidth <= 704 ? 72 : 128;
+				return norm * amplitude + touchOffset;
+			};
+
+			const applyRowShifts = () => {
+				rafId = 0;
+				if (viewport.dataset.mode !== '3d') {
+					viewport.style.setProperty('--row-top-x', '0px');
+					viewport.style.setProperty('--row-bot-x', '0px');
+					return;
+				}
+				const target = getTargetShift();
+				currentShift += (target - currentShift) * 0.16;
+				if (Math.abs(target - currentShift) > 0.25) {
+					viewport.style.setProperty('--row-top-x', `${currentShift.toFixed(1)}px`);
+					viewport.style.setProperty('--row-bot-x', `${(-currentShift).toFixed(1)}px`);
+					rafId = window.requestAnimationFrame(applyRowShifts);
+				} else {
+					currentShift = target;
+					viewport.style.setProperty('--row-top-x', `${currentShift.toFixed(1)}px`);
+					viewport.style.setProperty('--row-bot-x', `${(-currentShift).toFixed(1)}px`);
+				}
+			};
+
+			const scheduleShift = () => {
+				if (!rafId) rafId = window.requestAnimationFrame(applyRowShifts);
+			};
+
+			window.addEventListener('scroll', scheduleShift, { passive: true });
+			window.addEventListener('resize', scheduleShift, { passive: true });
+			applyRowShifts();
+
+			viewport.addEventListener(
+				'wheel',
+				(e) => {
+					if (viewport.dataset.mode !== '3d') return;
+					if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 1) {
+						touchOffset = Math.max(-220, Math.min(220, touchOffset - e.deltaX * 0.65));
+						scheduleShift();
+					}
+				},
+				{ passive: true },
+			);
+
+			let touchStartX = 0;
+			let touchStartY = 0;
+			viewport.addEventListener(
+				'touchstart',
+				(e) => {
+					if (e.touches.length !== 1) return;
+					touchStartX = e.touches[0].clientX;
+					touchStartY = e.touches[0].clientY;
+				},
+				{ passive: true },
+			);
+			viewport.addEventListener(
+				'touchmove',
+				(e) => {
+					if (e.touches.length !== 1 || viewport.dataset.mode !== '3d') return;
+					const dx = e.touches[0].clientX - touchStartX;
+					const dy = e.touches[0].clientY - touchStartY;
+					if (Math.abs(dx) > Math.abs(dy)) {
+						touchOffset = Math.max(-220, Math.min(220, touchOffset + dx * 0.45));
+						touchStartX = e.touches[0].clientX;
+						scheduleShift();
+					}
+				},
+				{ passive: true },
+			);
 		}
 
 		document.querySelectorAll<HTMLButtonElement>('[data-view-mode]').forEach((btn) => {
 			btn.addEventListener('click', () => {
 				const mode = btn.dataset.viewMode || '3d';
 				viewport.dataset.mode = mode;
+				if (mode !== '3d') {
+					viewport.style.setProperty('--row-top-x', '0px');
+					viewport.style.setProperty('--row-bot-x', '0px');
+				}
 				document.querySelectorAll<HTMLButtonElement>('[data-view-mode]').forEach((other) => {
 					const isOn = other === btn;
 					other.classList.toggle('is-active', isOn);
@@ -888,15 +1128,33 @@ const cardLayouts = [
 			scrollEl.scrollTop = 0;
 		};
 
-		const cardDeltaFromViewportCenter = (card: HTMLElement) => {
+		const getStageAngles = () => {
+			if (viewport.dataset.mode !== '3d') return { rx: 0, rz: 0, scaleMul: 1 };
+			if (window.innerWidth <= 704) return { rx: 24, rz: -11, scaleMul: 0.92 };
+			if (window.innerWidth <= 1024) return { rx: 28, rz: -14, scaleMul: 0.92 };
+			return { rx: 34, rz: -17, scaleMul: 0.92 };
+		};
+
+		const cardTransformInOverlay = (card: HTMLElement) => {
 			const rect = card.getBoundingClientRect();
 			const vw = Math.max(1, window.innerWidth);
 			const vh = Math.max(1, window.innerHeight);
 			const dx = rect.left + rect.width / 2 - vw / 2;
 			const dy = rect.top + rect.height / 2 - vh / 2;
-			const sx = Math.max(0.14, Math.min(1, rect.width / vw));
-			const sy = Math.max(0.14, Math.min(1, rect.height / vh));
-			return { dx, dy, sx, sy };
+			const { rx, rz, scaleMul } = getStageAngles();
+			const rawW = Math.max(120, card.offsetWidth * scaleMul);
+			const rawH = Math.max(80, card.offsetHeight * scaleMul);
+			const sx = Math.max(0.14, Math.min(1, rawW / vw));
+			const sy = Math.max(0.14, Math.min(1, rawH / vh));
+			return { dx, dy, sx, sy, rx, rz };
+		};
+
+		const setFlightHidden = (card: HTMLElement | null) => {
+			if (hiddenCardEl && hiddenCardEl !== card) {
+				hiddenCardEl.classList.remove('is-flight-hidden');
+			}
+			hiddenCardEl = card;
+			if (card) card.classList.add('is-flight-hidden');
 		};
 
 		const settleInstant = () => {
@@ -940,18 +1198,19 @@ const cardLayouts = [
 				return;
 			}
 
-			const { dx, dy, sx, sy } = cardDeltaFromViewportCenter(card);
+			const { dx, dy, sx, sy, rx, rz } = cardTransformInOverlay(card);
 			const midSx = (sx + 0.9) / 2;
 			const midSy = (sy + 0.9) / 2;
+			setFlightHidden(card);
 
 			currentAnim = rotor.animate(
 				[
-					{ transform: `translate3d(${dx}px, ${dy}px, 0px) scale(${sx}, ${sy}) rotateY(0deg)` },
-					{ transform: `translate3d(${dx * 0.28}px, ${dy * 0.28}px, 80px) scale(${midSx}, ${midSy}) rotateY(90deg)`, offset: 0.48 },
-					{ transform: 'translate3d(0px, 0px, 0px) scale(1, 1) rotateY(180deg)' },
+					{ transform: `translate3d(${dx}px, ${dy}px, 0px) rotateX(${rx}deg) rotateZ(${rz}deg) scale(${sx}, ${sy}) rotateY(0deg)` },
+					{ transform: `translate3d(${dx * 0.28}px, ${dy * 0.28}px, 80px) rotateX(${rx * 0.45}deg) rotateZ(${rz * 0.45}deg) scale(${midSx}, ${midSy}) rotateY(90deg)`, offset: 0.48 },
+					{ transform: 'translate3d(0px, 0px, 0px) rotateX(0deg) rotateZ(0deg) scale(1, 1) rotateY(180deg)' },
 				],
 				{
-					duration: 580,
+					duration: 560,
 					easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
 					fill: 'forwards',
 				},
@@ -960,6 +1219,7 @@ const cardLayouts = [
 			currentAnim.finished
 				.then(() => {
 					if (myToken !== animToken || activeId !== id) return;
+					setFlightHidden(null);
 					settleInstant();
 					currentAnim?.cancel();
 					currentAnim = null;
@@ -987,6 +1247,7 @@ const cardLayouts = [
 
 			const finishClose = () => {
 				if (myToken !== animToken) return;
+				setFlightHidden(null);
 				delete overlay.dataset.open;
 				delete overlay.dataset.settled;
 				overlay.hidden = true;
@@ -1001,20 +1262,20 @@ const cardLayouts = [
 				return;
 			}
 
-			// Prepare preserve-3d synchronously from flat back face without transition jump
 			delete overlay.dataset.settled;
 			rotor.style.transformStyle = 'preserve-3d';
 			delete overlay.dataset.open;
 
-			const { dx, dy, sx, sy } = cardDeltaFromViewportCenter(card);
+			const { dx, dy, sx, sy, rx, rz } = cardTransformInOverlay(card);
 			const midSx = (sx + 0.9) / 2;
 			const midSy = (sy + 0.9) / 2;
+			setFlightHidden(card);
 
 			currentAnim = rotor.animate(
 				[
-					{ transform: 'translate3d(0px, 0px, 0px) scale(1, 1) rotateY(180deg)' },
-					{ transform: `translate3d(${dx * 0.28}px, ${dy * 0.28}px, 80px) scale(${midSx}, ${midSy}) rotateY(90deg)`, offset: 0.52 },
-					{ transform: `translate3d(${dx}px, ${dy}px, 0px) scale(${sx}, ${sy}) rotateY(0deg)` },
+					{ transform: 'translate3d(0px, 0px, 0px) rotateX(0deg) rotateZ(0deg) scale(1, 1) rotateY(180deg)' },
+					{ transform: `translate3d(${dx * 0.28}px, ${dy * 0.28}px, 80px) rotateX(${rx * 0.45}deg) rotateZ(${rz * 0.45}deg) scale(${midSx}, ${midSy}) rotateY(90deg)`, offset: 0.52 },
+					{ transform: `translate3d(${dx}px, ${dy}px, 0px) rotateX(${rx}deg) rotateZ(${rz}deg) scale(${sx}, ${sy}) rotateY(0deg)` },
 				],
 				{
 					duration: 500,

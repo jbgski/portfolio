@@ -8,7 +8,7 @@ const coverageItems = [
 	{
 		outlet: 'The Verge',
 		date: 'Apr 15, 2021',
-		handle: 'u/Alur2020 · Age 12',
+		handle: 'u/Alur2020, age 12',
 		accent: '#4902F4',
 		headline: '“This is the best Windows File Explorer design concept I’ve ever seen”',
 		detail: 'Tom Warren highlighted native browser tabs, folder trees, and cloud pinning — sparking 3,000+ upvotes on r/Windows10.',
@@ -35,7 +35,7 @@ const coverageItems = [
 	{
 		outlet: 'Neowin (2x)',
 		date: 'Apr & Jul 2021',
-		handle: '@AlurDesign · u/Alur2020',
+		handle: '@AlurDesign, u/Alur2020',
 		accent: '#1D4ED8',
 		headline: '“Mouth-watering File Explorer” & “Dark Mode Task Manager for Windows 11”',
 		detail: 'Reported 1,500+ upvotes within hours on File Explorer and spotlighted Dark Task Manager months before Windows 11 Build 22538.',
@@ -71,7 +71,7 @@ const coverageItems = [
 	{
 		outlet: 'Spider’s Web & Nerocui',
 		date: '2021 & 2025',
-		handle: 'Jakub · Poland',
+		handle: 'Jakub, Poland',
 		accent: '#6C31E3',
 		headline: 'Polish press coverage on Microsoft 365 icons & JitHub profile at age 13',
 		detail: 'Covered by Spider’s Web in Poland (2025) and profiled by Nerocui when designing JitHub’s UWP GitHub client (2021).',
@@ -82,20 +82,14 @@ const coverageItems = [
 
 <section id="press" class="press-showcase" aria-labelledby="press-heading">
 	<div class="press-showcase__header">
-		<div>
-			<p class="swiss-label">International Press · Verified Coverage</p>
-			<h2 id="press-heading">Featured across 10+ global publications since age 12.</h2>
-		</div>
-
-		<span class="press-showcase__badge">2021 — 2025 · ARCHIVE</span>
+		<h2 id="press-heading">Press. <span class="heading-muted">Featured across 10+ global publications since age 12.</span></h2>
 	</div>
 
 	<div class="press-hero-card">
 		<div class="press-hero-card__copy">
-			<div class="press-hero-card__eyebrow">
-				<span class="press-badge">THE VERGE · APR 15, 2021</span>
-				<span class="press-badge press-badge--muted">3,000+ REDDIT UPVOTES · AGE 12</span>
-			</div>
+			<p class="press-hero-card__kicker">
+				<strong>The Verge</strong> — April 15, 2021 (3,000+ upvotes on r/Windows10)
+			</p>
 
 			<blockquote>
 				“This is the best Windows File Explorer design concept I’ve ever seen — Reddit user Alur2020 has really nailed what modern file management should look like.”
@@ -122,16 +116,15 @@ const coverageItems = [
 					<Image src={darkTaskManagerReal} alt="Dark mode Windows 11 Task Manager concept by Jakub (@AlurDesign)" width={360} quality={86} />
 				</div>
 				<div>
-					<p class="swiss-label">Also Featured · Jul 2021</p>
 					<strong>Dark Task Manager for Windows 11</strong>
-					<p class="press-hero-inset__sub">Featured on Neowin &amp; TudoCelular months before Windows 11 shipped official dark mode.</p>
+					<p class="press-hero-inset__sub">Featured on Neowin and TudoCelular in July 2021 before Windows 11 shipped official dark mode.</p>
 				</div>
 			</div>
 		</div>
 
 		<figure class="press-hero-card__proof">
 			<Image src={pressVergeExplorer} alt="The Verge article: This is the best Windows File Explorer design concept I’ve ever seen" quality={92} />
-			<figcaption>The Verge — April 15, 2021 · Credits File Explorer concept to u/Alur2020 (Jakub)</figcaption>
+			<figcaption>The Verge, April 15, 2021 — credits the File Explorer concept to u/Alur2020 (Jakub).</figcaption>
 		</figure>
 	</div>
 
@@ -147,7 +140,7 @@ const coverageItems = [
 				>
 					<div class="coverage-card__top">
 						<strong class="coverage-card__outlet">{item.outlet}</strong>
-						<span class="coverage-card__meta">{item.date} · {item.handle}</span>
+						<span class="coverage-card__meta">{item.date}, {item.handle}</span>
 					</div>
 					<h3 class="coverage-card__headline">{item.headline}</h3>
 					<p class="coverage-card__detail">{item.detail}</p>
@@ -160,36 +153,16 @@ const coverageItems = [
 
 <style>
 	.press-showcase {
-		margin-top: var(--space-8);
-		padding-top: var(--space-12);
-		border-top: var(--border-width) solid var(--border-strong);
+		margin-top: var(--space-10);
 	}
 
 	.press-showcase__header {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: flex-end;
-		justify-content: space-between;
-		gap: var(--space-6);
-		margin-bottom: var(--space-8);
+		margin-bottom: var(--space-6);
 	}
 
 	.press-showcase__header h2 {
-		margin-top: var(--space-2);
 		font-size: clamp(1.85rem, 3.8vw, 3rem);
 		max-width: 24ch;
-	}
-
-	.press-showcase__badge {
-		padding: 0.3rem 0.78rem;
-		border: var(--border-width) solid var(--border-strong);
-		border-radius: var(--radius-round);
-		background: var(--surface-base);
-		color: var(--text-secondary);
-		font-family: var(--font-mono);
-		font-size: 0.72rem;
-		font-weight: 700;
-		letter-spacing: 0.08em;
 	}
 
 	.press-hero-card {
@@ -208,29 +181,14 @@ const coverageItems = [
 		border-right: var(--border-width) solid var(--border-default);
 	}
 
-	.press-hero-card__eyebrow {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.45rem;
-		margin-bottom: var(--space-5);
+	.press-hero-card__kicker {
+		margin: 0 0 var(--space-4);
+		font-size: 0.86rem;
+		color: var(--text-muted);
 	}
 
-	.press-badge {
-		display: inline-flex;
-		padding: 0.22rem 0.62rem;
-		border-radius: var(--radius-round);
-		background: #4902F4;
-		color: #ffffff;
-		font-family: var(--font-mono);
-		font-size: 0.68rem;
-		font-weight: 700;
-		letter-spacing: 0.06em;
-	}
-
-	.press-badge--muted {
-		background: var(--surface-subtle);
-		color: var(--text-primary);
-		border: var(--border-width) solid var(--border-default);
+	.press-hero-card__kicker strong {
+		color: var(--accent-primary);
 	}
 
 	.press-hero-card blockquote {
@@ -266,7 +224,6 @@ const coverageItems = [
 	}
 
 	.press-hero-inset__thumb {
-		border: var(--border-width) solid var(--border-strong);
 		aspect-ratio: 16 / 10;
 		overflow: hidden;
 		background: #0b0d12;
@@ -280,16 +237,15 @@ const coverageItems = [
 
 	.press-hero-inset strong {
 		display: block;
-		margin-top: 0.18rem;
 		font-size: 0.92rem;
 		letter-spacing: -0.02em;
 	}
 
 	.press-hero-inset__sub {
-		margin: 0.15rem 0 0;
-		font-size: 0.78rem;
+		margin: 0.2rem 0 0;
+		font-size: 0.8rem;
 		color: var(--text-secondary);
-		line-height: 1.4;
+		line-height: 1.45;
 	}
 
 	.press-hero-card__proof {
@@ -312,18 +268,16 @@ const coverageItems = [
 		border-top: var(--border-width) solid var(--border-default);
 		background: var(--surface-subtle);
 		color: var(--text-secondary);
-		font-family: var(--font-mono);
-		font-size: 0.72rem;
+		font-size: 0.8rem;
 	}
 
-	/* 8-card International Coverage Grid */
+	/* Signature 8-card International Coverage Grid */
 	.coverage-grid {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		margin-top: var(--space-6);
 		border: var(--border-width) solid var(--border-strong);
 		background: var(--surface-base);
-		box-shadow: var(--shadow-clean);
 	}
 
 	.coverage-card {
@@ -382,14 +336,13 @@ const coverageItems = [
 	}
 
 	.coverage-card__outlet {
-		font-size: 0.92rem;
+		font-size: 0.94rem;
 		font-weight: 700;
 		letter-spacing: -0.02em;
 	}
 
 	.coverage-card__meta {
-		font-family: var(--font-mono);
-		font-size: 0.7rem;
+		font-size: 0.78rem;
 		color: var(--text-muted);
 		transition: color var(--motion-standard);
 	}
@@ -404,7 +357,7 @@ const coverageItems = [
 
 	.coverage-card__detail {
 		margin: 0;
-		font-size: 0.85rem;
+		font-size: 0.86rem;
 		line-height: 1.5;
 		color: var(--text-secondary);
 		transition: color var(--motion-standard);
@@ -414,7 +367,6 @@ const coverageItems = [
 		position: absolute;
 		top: var(--space-5);
 		right: var(--space-5);
-		font-family: var(--font-mono);
 		font-size: 0.9rem;
 		opacity: 0.55;
 		transition: transform var(--motion-fast), opacity var(--motion-fast);
@@ -424,7 +376,7 @@ const coverageItems = [
 	.coverage-card:hover .coverage-card__detail,
 	.coverage-card:focus-visible .coverage-card__meta,
 	.coverage-card:focus-visible .coverage-card__detail {
-		color: rgb(255 255 255 / 0.86);
+		color: rgb(255 255 255 / 0.88);
 	}
 
 	.coverage-card:hover .coverage-card__arrow,

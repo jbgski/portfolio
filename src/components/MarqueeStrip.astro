@@ -2,18 +2,45 @@
 import { EXTERNAL_LINKS } from '../consts';
 
 const items = [
-	{ text: 'THE VERGE — “BEST FILE EXPLORER CONCEPT”', href: EXTERNAL_LINKS.vergeExplorer },
-	{ text: '2,020,248+ OBSIDIAN IMPORTER DOWNLOADS', href: EXTERNAL_LINKS.obsidianRepo },
-	{ text: '32,441+ DEVTOYS GITHUB STARS', href: EXTERNAL_LINKS.devtoysRepo },
-	{ text: '6,700+ PAPER MICROSOFT STORE ACQUISITIONS', href: EXTERNAL_LINKS.paperStore },
-	{ text: 'WINDOWS CENTRAL · CREATIVE BLOQ · WINDOWS LATEST', href: EXTERNAL_LINKS.windowsCentralOffice },
-	{ text: 'NEOWIN · HOTHARDWARE · GENBETA · TUDOCELULAR', href: EXTERNAL_LINKS.neowinTaskMgr },
-	{ text: 'FOUNDER OF REFRACT — REFRACT.FYI', href: EXTERNAL_LINKS.refractSite },
-	{ text: 'BUILDING SCOUT ON WINUI 3 · WIN32 · UIA', href: '/#project/scout' },
+	{
+		year: '2021',
+		text: 'The Verge called the File Explorer concept “the best I’ve ever seen”',
+		href: EXTERNAL_LINKS.vergeExplorer,
+	},
+	{
+		year: '2021',
+		text: 'Neowin spotlighted Dark Task Manager months ahead of Windows 11 Build 22538',
+		href: EXTERNAL_LINKS.neowinTaskMgr,
+	},
+	{
+		year: '2021–2024',
+		text: 'Co-designed DevToys for Windows (32,441+ GitHub stars, 4.9★ Store)',
+		href: EXTERNAL_LINKS.devtoysRepo,
+	},
+	{
+		year: '2023–2024',
+		text: 'Built the official OneNote importer for Obsidian (2,020,248+ downloads)',
+		href: EXTERNAL_LINKS.obsidianRepo,
+	},
+	{
+		year: '2024–Now',
+		text: 'Founded Refract and shipped Paper to 6,700+ Microsoft Store acquisitions',
+		href: EXTERNAL_LINKS.refractSite,
+	},
+	{
+		year: '2025',
+		text: 'Credited by Windows Central & Creative Bloq for surfacing new 3D Office icons',
+		href: EXTERNAL_LINKS.windowsCentralOffice,
+	},
+	{
+		year: '2026',
+		text: 'Building Scout for native Windows computer use with WinUI 3, Win32 & UI Automation',
+		href: '/#project/scout',
+	},
 ];
 ---
 
-<div class="marquee-band" aria-label="Highlights ticker">
+<div class="marquee-band" aria-label="Career milestones">
 	<div class="marquee-track">
 		<div class="marquee-group">
 			{
@@ -24,8 +51,8 @@ const items = [
 						target={item.href.startsWith('http') ? '_blank' : undefined}
 						rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
 					>
-						<span class="marquee-dot" aria-hidden="true">◆</span>
-						<span>{item.text}</span>
+						<span class="marquee-year">{item.year}</span>
+						<span class="marquee-text">{item.text}</span>
 					</a>
 				))
 			}
@@ -40,8 +67,8 @@ const items = [
 						target={item.href.startsWith('http') ? '_blank' : undefined}
 						rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
 					>
-						<span class="marquee-dot" aria-hidden="true">◆</span>
-						<span>{item.text}</span>
+						<span class="marquee-year">{item.year}</span>
+						<span class="marquee-text">{item.text}</span>
 					</a>
 				))
 			}
@@ -54,19 +81,24 @@ const items = [
 		width: 100vw;
 		margin-left: calc(50% - 50vw);
 		overflow: hidden;
-		border-top: var(--border-width) solid var(--border-strong);
-		border-bottom: var(--border-width) solid var(--border-strong);
+		border-top: var(--border-width) solid var(--border-default);
+		border-bottom: var(--border-width) solid var(--border-default);
 		background: var(--surface-base);
-		padding-block: 0.9rem;
-		-webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
-		mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+		padding-block: 0.95rem;
+		-webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+		mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
 	}
 
 	.marquee-track {
 		display: flex;
 		width: max-content;
 		will-change: transform;
-		animation: marquee-scroll 38s linear infinite;
+		animation: marquee-scroll 92s linear infinite;
+	}
+
+	.marquee-band:hover .marquee-track,
+	.marquee-band:focus-within .marquee-track {
+		animation-play-state: paused;
 	}
 
 	.marquee-group {
@@ -76,26 +108,30 @@ const items = [
 
 	.marquee-item {
 		display: inline-flex;
-		align-items: center;
-		gap: 0.85rem;
-		padding-right: 2.2rem;
-		color: var(--text-primary);
-		font-family: var(--font-mono);
-		font-size: 0.78rem;
-		font-weight: 700;
-		letter-spacing: 0.08em;
+		align-items: baseline;
+		gap: 0.55rem;
+		padding-right: 3.25rem;
+		color: var(--text-secondary);
+		font-family: var(--font-sans);
+		font-size: 0.9rem;
+		font-weight: 500;
+		letter-spacing: -0.015em;
 		text-decoration: none;
 		white-space: nowrap;
 		transition: color var(--motion-fast);
 	}
 
-	.marquee-item:hover {
+	.marquee-year {
 		color: var(--accent-primary);
+		font-weight: 700;
+		font-variant-numeric: tabular-nums;
 	}
 
-	.marquee-dot {
-		color: var(--accent-primary);
-		font-size: 0.65rem;
+	.marquee-item:hover .marquee-text,
+	.marquee-item:focus-visible .marquee-text {
+		color: var(--text-primary);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
 	}
 
 	@keyframes marquee-scroll {

@@ -43,7 +43,7 @@ const topics = [
 			<section class="composer" aria-labelledby="composer-title">
 				<div class="composer__chrome">
 					<div class="composer__chrome-top">
-						<span class="swiss-label">Direct Mail · {CONTACT_EMAIL}</span>
+						<span class="swiss-label">Direct mail — <span class="mono-data">{CONTACT_EMAIL}</span></span>
 						<span class="composer__counter" data-step-counter>01 / 04</span>
 					</div>
 					<div class="composer__progress" aria-hidden="true">
@@ -55,7 +55,7 @@ const topics = [
 				<div class="composer__stage" data-composer-stage>
 					<!-- STEP 01: Topic -->
 					<section class="step is-current" data-step="1" aria-labelledby="step-1-heading">
-						<p class="swiss-label step__kicker">01 · Topic</p>
+						<p class="swiss-label step__kicker">01 — Topic</p>
 						<h1 id="step-1-heading" class="step__title">What are you reaching out about?</h1>
 						<p class="step__sub">Pick one — press keys 1–4 or click any option.</p>
 
@@ -76,8 +76,8 @@ const topics = [
 					</section>
 
 					<!-- STEP 02: Identity -->
-					<section class="step" data-step="2" hidden aria-labelledby="step-2-heading">
-						<p class="swiss-label step__kicker">02 · You</p>
+					<section class="step" data-step="2" aria-hidden="true" aria-labelledby="step-2-heading">
+						<p class="swiss-label step__kicker">02 — You</p>
 						<h2 id="step-2-heading" class="step__title">Who’s writing?</h2>
 						<p class="step__sub">So I know how to greet you properly.</p>
 
@@ -116,8 +116,8 @@ const topics = [
 					</section>
 
 					<!-- STEP 03: Message -->
-					<section class="step" data-step="3" hidden aria-labelledby="step-3-heading">
-						<p class="swiss-label step__kicker">03 · Message</p>
+					<section class="step" data-step="3" aria-hidden="true" aria-labelledby="step-3-heading">
+						<p class="swiss-label step__kicker">03 — Message</p>
 						<h2 id="step-3-heading" class="step__title">What’s on your mind?</h2>
 						<p class="step__sub">Write as much or as little as you want. You can still edit it before sending.</p>
 
@@ -154,8 +154,8 @@ const topics = [
 					</section>
 
 					<!-- STEP 04: Prefilled Mailto Launcher -->
-					<section class="step" data-step="4" hidden aria-labelledby="step-4-heading">
-						<p class="swiss-label step__kicker">04 · Prefilled Mail</p>
+					<section class="step" data-step="4" aria-hidden="true" aria-labelledby="step-4-heading">
+						<p class="swiss-label step__kicker">04 — Prefilled mail</p>
 						<h2 id="step-4-heading" class="step__title">Ready for your mail app.</h2>
 						<p class="step__sub">Edit any field right here, then open directly with everything prefilled.</p>
 
@@ -256,20 +256,28 @@ const topics = [
 
 	.composer__crumbs {
 		display: flex;
-		flex-wrap: wrap;
+		flex-wrap: nowrap;
+		align-items: center;
 		gap: 0.45rem;
 		margin-top: var(--space-3);
-		min-height: 1.7rem;
+		height: 2.1rem;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	.composer__crumbs::-webkit-scrollbar {
+		display: none;
 	}
 
 	.composer__crumbs :global(.crumb-pill) {
+		flex-shrink: 0;
 		padding: 0.22rem 0.65rem;
 		border: var(--border-width) solid var(--border-strong);
 		border-radius: var(--radius-round);
 		background: var(--surface-base);
 		color: var(--text-secondary);
-		font-family: var(--font-mono);
-		font-size: 0.72rem;
+		font-family: var(--font-sans);
+		font-size: 0.76rem;
 		transition: border-color var(--motion-fast), color var(--motion-fast);
 	}
 
@@ -278,44 +286,54 @@ const topics = [
 		color: var(--accent-primary);
 	}
 
+	/* Fixed CSS-Grid overlap: height NEVER jumps when choosing a topic or switching steps */
 	.composer__stage {
 		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		overflow: hidden;
-		min-height: 27rem;
 		padding: clamp(1.5rem, 4vw, 2.75rem);
 		border: var(--border-width) solid var(--border-strong);
 		background: var(--surface-base);
-		box-shadow: var(--shadow-raised);
+		box-shadow: var(--shadow-clean);
 	}
 
 	.step {
+		grid-area: 1 / 1;
 		width: 100%;
+		visibility: hidden;
+		opacity: 0;
+		pointer-events: none;
 	}
 
-	.step[hidden] {
-		display: none;
+	.step.is-current {
+		visibility: visible;
+		opacity: 1;
+		pointer-events: auto;
 	}
 
-	/* Signature upward fade-out and slide transitions */
+	/* Signature upward fade-out and slide transitions inside locked stage bounds */
 	.step.is-leaving-up {
-		display: block;
+		visibility: visible;
 		pointer-events: none;
 		animation: step-exit-up 340ms var(--ease-swiss) forwards;
 	}
 
 	.step.is-entering-up {
-		display: block;
+		visibility: visible;
+		pointer-events: auto;
 		animation: step-enter-up 420ms var(--ease-swiss) both;
 	}
 
 	.step.is-leaving-down {
-		display: block;
+		visibility: visible;
 		pointer-events: none;
 		animation: step-exit-down 300ms var(--ease-swiss) forwards;
 	}
 
 	.step.is-entering-down {
-		display: block;
+		visibility: visible;
+		pointer-events: auto;
 		animation: step-enter-down 380ms var(--ease-swiss) both;
 	}
 
@@ -423,7 +441,6 @@ const topics = [
 	.topic-card.is-selected {
 		color: var(--color-white);
 		border-color: var(--wipe-bg);
-		transform: translateX(3px);
 	}
 
 	.topic-card:hover::before,
@@ -508,7 +525,7 @@ const topics = [
 		background: var(--surface-canvas);
 		font-size: 1rem;
 		line-height: 1.6;
-		resize: vertical;
+		resize: none;
 	}
 
 	.swiss-input:focus,
@@ -587,7 +604,7 @@ const topics = [
 		color: var(--text-primary);
 		font-size: 0.94rem;
 		line-height: 1.6;
-		resize: vertical;
+		resize: none;
 		padding: 0;
 	}
 
@@ -684,7 +701,7 @@ const topics = [
 			}
 			const sigParts = [state.name, state.org].filter(Boolean);
 			if (sigParts.length) {
-				lines.push('', `— ${sigParts.join(' · ')}`);
+				lines.push('', `— ${sigParts.join(', ')}`);
 			}
 			return lines.join('\n');
 		};
@@ -758,9 +775,9 @@ const topics = [
 			syncChrome(targetStep);
 
 			if (reducedMotion) {
-				currentEl.hidden = true;
+				currentEl.setAttribute('aria-hidden', 'true');
 				currentEl.classList.remove('is-current');
-				nextEl.hidden = false;
+				nextEl.setAttribute('aria-hidden', 'false');
 				nextEl.classList.add('is-current');
 				focusStepInput(nextEl, targetStep);
 				return;
@@ -771,13 +788,13 @@ const topics = [
 			const enterClass = forward ? 'is-entering-up' : 'is-entering-down';
 
 			currentEl.classList.remove('is-current', 'is-entering-up', 'is-entering-down');
+			currentEl.setAttribute('aria-hidden', 'true');
 			currentEl.classList.add(exitClass);
 
 			window.setTimeout(() => {
-				currentEl.hidden = true;
 				currentEl.classList.remove(exitClass);
 
-				nextEl.hidden = false;
+				nextEl.setAttribute('aria-hidden', 'false');
 				nextEl.classList.add('is-current', enterClass);
 				focusStepInput(nextEl, targetStep);
 

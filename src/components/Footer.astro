@@ -18,11 +18,11 @@ const year = new Date().getFullYear();
 							stroke-linejoin="round"
 						/>
 					</svg>
-					<span class="swiss-label">{SITE_DOMAIN} · Founder of Refract</span>
+					<span class="swiss-label mono-data">{SITE_DOMAIN}</span>
 				</div>
-				<h2>Let’s build something worth shipping.</h2>
+				<h2>Let’s build <span class="heading-muted">something worth shipping.</span></h2>
 				<p class="footer-note">
-					Open to thoughtful product roles, native Windows systems engineering, and conversations with teams &amp; founders.
+					Open to product engineering roles, native Windows systems work, and conversations with teams and founders.
 				</p>
 			</div>
 
@@ -43,10 +43,10 @@ const year = new Date().getFullYear();
 		</div>
 
 		<div class="footer-bottom">
-			<span class="footer-legal">&copy; {year} Jakub · Poland</span>
+			<span class="footer-legal">&copy; {year} Jakub, Poland</span>
 
 			<div class="footer-handles">
-				<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+				<a class="mono-data" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
 				<a href={EXTERNAL_LINKS.refractSite} target="_blank" rel="noopener noreferrer">refract.fyi ↗</a>
 				<a href={EXTERNAL_LINKS.socialX} target="_blank" rel="noopener noreferrer">X (@jbgsky) ↗</a>
 				<a href={EXTERNAL_LINKS.personalGithub} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -130,8 +130,7 @@ const year = new Date().getFullYear();
 	}
 
 	.footer-legal {
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
+		font-size: 0.84rem;
 		color: var(--text-muted);
 	}
 
@@ -140,8 +139,7 @@ const year = new Date().getFullYear();
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.9rem 1.35rem;
-		font-family: var(--font-mono);
-		font-size: 0.76rem;
+		font-size: 0.84rem;
 	}
 
 	.footer-handles a {

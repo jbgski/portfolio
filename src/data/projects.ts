@@ -66,7 +66,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 		title: 'Paper',
 		shortTitle: 'Paper',
 		period: 'Sep 2024 – Now',
-		category: 'Refract · Microsoft Store',
+		category: 'Refract — Microsoft Store',
 		role: 'Founder of Refract & Lead Engineer',
 		accent: '#795b0f',
 		tagline: 'Windows PDF, EPUB & Markdown reader by Refract with 6,700+ Store acquisitions.',
@@ -131,7 +131,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 		title: 'Obsidian Importer (OneNote)',
 		shortTitle: 'Obsidian',
 		period: '2023 – 2024',
-		category: '2.02M+ Downloads · TypeScript',
+		category: '2.02M+ Downloads, TypeScript',
 		role: 'Author & Maintainer (OneNote)',
 		accent: '#6c31e3',
 		tagline: 'Official OneNote migration pipeline in obsidianmd/obsidian-importer (2.02M+ downloads).',
@@ -146,7 +146,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 		metrics: [
 			{ value: '2.02M+', label: 'Official plugin downloads' },
 			{ value: '1,982 ★', label: 'GitHub stars (317 forks)' },
-			{ value: '#11 · #105 · #177', label: 'Maintained on GitHub' }
+			{ value: '#11, #105, #177', label: 'Maintained on GitHub' }
 		],
 		links: [
 			{ label: 'GitHub Repository', href: EXTERNAL_LINKS.obsidianRepo },
@@ -167,7 +167,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 		title: 'DevToys',
 		shortTitle: 'DevToys',
 		period: 'Sep 2021 – 2024',
-		category: '32.4K+ GitHub Stars · Product UX',
+		category: '32.4K+ GitHub Stars, Product UX',
 		role: 'Co-Designer & Icon Author',
 		accent: '#6f44ca',
 		tagline: 'Initial Windows UX collaboration & shipped app icon for the 32.4K+ GitHub star utility.',
@@ -236,8 +236,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 		title: 'Windows File Explorer Concept',
 		shortTitle: 'File Explorer',
 		period: 'April 2021',
-		category: 'The Verge · Neowin · 3K+ Upvotes',
-		role: 'Concept Designer (u/Alur2020 · Age 12)',
+		category: 'The Verge & Neowin (3K+ Upvotes)',
+		role: 'Concept Designer (u/Alur2020, Age 12)',
 		accent: '#c27803',
 		tagline: '“The best Windows File Explorer design concept I’ve ever seen” — Tom Warren, The Verge.',
 		summary:
@@ -250,7 +250,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 		stack: ['Fluent Design', 'Acrylic', 'Figma', 'Information Architecture'],
 		metrics: [
 			{ value: '3,000+', label: 'Reddit upvotes (r/Windows10)' },
-			{ value: 'Age 12', label: 'The Verge · Neowin · HotHardware' },
+			{ value: 'Age 12', label: 'The Verge, Neowin, HotHardware' },
 			{ value: 'Genbeta', label: 'Global syndicated coverage' }
 		],
 		links: [
@@ -274,7 +274,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 		title: 'Dark Task Manager Concept',
 		shortTitle: 'Task Manager',
 		period: 'July 2021',
-		category: 'Neowin · TudoCelular · @AlurDesign',
+		category: 'Neowin & TudoCelular (@AlurDesign)',
 		role: 'Concept Designer (@AlurDesign)',
 		accent: '#0284c7',
 		tagline: 'Real July 2021 Windows 11 dark-mode Task Manager concept featured on Neowin ahead of official builds.',
@@ -307,7 +307,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 		title: 'Airplane & Native Labs',
 		shortTitle: 'Airplane',
 		period: '2021 – 2026',
-		category: 'WebView2 · WinRT · Swift',
+		category: 'WebView2, WinRT, Swift',
 		role: 'Designer & Native Developer',
 		accent: '#372bad',
 		tagline: 'Airplane WebView2 browser, C++/WinRT Game Bar widgets, Windows Recovery, Swift Student Challenge & Godot.',
