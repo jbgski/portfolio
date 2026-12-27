@@ -119,13 +119,13 @@ const bottomRow = PORTFOLIO_PROJECTS.slice(4, 8);
 		<div class="flip-face flip-face--back" data-flip-back>
 			<div class="flip-topbar">
 				<button type="button" class="swiss-pill swiss-pill--sm" data-flip-close data-flip-close-primary>
-					<span aria-hidden="true">←</span> Back to work
+					<span aria-hidden="true">←</span> Back to work <kbd class="kbd-hint">Esc</kbd>
 				</button>
 
 				<div class="flip-topbar__nav">
 					<span class="flip-topbar__counter" data-flip-counter>01 / 08</span>
-					<button type="button" class="swiss-icon-circle" data-flip-prev aria-label="Previous project">←</button>
-					<button type="button" class="swiss-icon-circle" data-flip-next aria-label="Next project">→</button>
+					<button type="button" class="swiss-icon-circle" data-flip-prev aria-label="Previous project (Left arrow)" title="Previous (←)">←</button>
+					<button type="button" class="swiss-icon-circle" data-flip-next aria-label="Next project (Right arrow)" title="Next (→)">→</button>
 				</div>
 			</div>
 
@@ -650,6 +650,22 @@ const bottomRow = PORTFOLIO_PROJECTS.slice(4, 8);
 		color: var(--text-secondary);
 		margin-right: 0.3rem;
 		font-variant-numeric: tabular-nums;
+	}
+
+	.kbd-hint {
+		margin-left: 0.25rem;
+		padding: 0.08rem 0.32rem;
+		border: 1px solid currentColor;
+		border-radius: 4px;
+		font-size: 0.65rem;
+		line-height: 1.2;
+		opacity: 0.62;
+	}
+
+	@media (hover: none), (max-width: 48rem) {
+		.kbd-hint {
+			display: none;
+		}
 	}
 
 	.swiss-icon-circle {

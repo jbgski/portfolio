@@ -1,0 +1,264 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+import { SITE_AUTHOR, SITE_DOMAIN } from '../consts';
+import { PORTFOLIO_PROJECTS } from '../data/projects';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+const coreRoutes = [
+	{ path: '/', label: 'Home', note: 'Introduction, metrics, press & 3D projects' },
+	{ path: '/#press', label: 'Press Coverage', note: 'The Verge, Neowin, Windows Central, Creative Bloq & more' },
+	{ path: '/#projects', label: 'Selected Work', note: 'Interactive 3D showcase with full case studies' },
+	{ path: '/blog', label: 'Writing', note: 'Engineering and design essays' },
+	{ path: '/contact', label: 'Contact', note: 'Direct mail composer for hey@jbg.ski' },
+	{ path: '/sitemap', label: 'Sitemap', note: 'This complete site directory' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`Sitemap — ${SITE_AUTHOR}`}
+			description={`Complete human and XML directory of ${SITE_DOMAIN}: selected projects, press coverage, writing, and feeds.`}
+		/>
+	</head>
+	<body>
+		<Header />
+		<main id="main-content" class="sitemap-main">
+			<header class="sitemap-header">
+				<div class="sitemap-header__top">
+					<span class="swiss-label mono-data">{SITE_DOMAIN}/sitemap</span>
+					<a class="swiss-pill swiss-pill--sm" href="/sitemap-index.xml">XML Sitemap ↗</a>
+				</div>
+				<h1>Directory &amp; <span class="heading-muted">site index.</span></h1>
+				<p class="sitemap-lead">
+					Every page, interactive project case study, article, and machine-readable feed across this site.
+				</p>
+			</header>
+
+			<div class="sitemap-grid">
+				<section class="sitemap-section" aria-labelledby="map-pages">
+					<h2 id="map-pages" class="sitemap-group-title">Pages</h2>
+					<ul class="sitemap-list">
+						{
+							coreRoutes.map((route) => (
+								<li>
+									<a class="sitemap-row" href={route.path}>
+										<span class="sitemap-row__main">
+											<strong>{route.label}</strong>
+											<span>{route.note}</span>
+										</span>
+										<span class="sitemap-row__meta mono-data">{route.path}</span>
+									</a>
+								</li>
+							))
+						}
+					</ul>
+				</section>
+
+				<section class="sitemap-section" aria-labelledby="map-projects">
+					<h2 id="map-projects" class="sitemap-group-title">Selected Work</h2>
+					<ul class="sitemap-list">
+						{
+							PORTFOLIO_PROJECTS.map((project) => (
+								<li>
+									<a class="sitemap-row" href={`/#project/${project.id}`}>
+										<span class="sitemap-row__main">
+											<strong>{project.title}</strong>
+											<span>{project.category}</span>
+										</span>
+										<span class="sitemap-row__meta mono-data">{project.index} / {project.period}</span>
+									</a>
+								</li>
+							))
+						}
+					</ul>
+				</section>
+
+				<section class="sitemap-section" aria-labelledby="map-writing">
+					<h2 id="map-writing" class="sitemap-group-title">Writing</h2>
+					<ul class="sitemap-list">
+						{
+							posts.map((post) => (
+								<li>
+									<a class="sitemap-row" href={`/blog/${post.id}/`}>
+										<span class="sitemap-row__main">
+											<strong>{post.data.title}</strong>
+											<span>{post.data.description}</span>
+										</span>
+										<span class="sitemap-row__meta mono-data">
+											<FormattedDate date={post.data.pubDate} />
+										</span>
+									</a>
+								</li>
+							))
+						}
+					</ul>
+				</section>
+
+				<section class="sitemap-section" aria-labelledby="map-feeds">
+					<h2 id="map-feeds" class="sitemap-group-title">Feeds &amp; crawlers</h2>
+					<ul class="sitemap-list">
+						<li>
+							<a class="sitemap-row" href="/sitemap-index.xml">
+								<span class="sitemap-row__main">
+									<strong>XML Sitemap Index</strong>
+									<span>Auto-generated search engine sitemap</span>
+								</span>
+								<span class="sitemap-row__meta mono-data">/sitemap-index.xml</span>
+							</a>
+						</li>
+						<li>
+							<a class="sitemap-row" href="/rss.xml">
+								<span class="sitemap-row__main">
+									<strong>RSS Feed</strong>
+									<span>Full writing syndication feed</span>
+								</span>
+								<span class="sitemap-row__meta mono-data">/rss.xml</span>
+							</a>
+						</li>
+						<li>
+							<a class="sitemap-row" href="/robots.txt">
+								<span class="sitemap-row__main">
+									<strong>Robots Policy</strong>
+									<span>Crawler directives and sitemap pointer</span>
+								</span>
+								<span class="sitemap-row__meta mono-data">/robots.txt</span>
+							</a>
+						</li>
+					</ul>
+				</section>
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.sitemap-main {
+		padding-block: calc(var(--header-height) + var(--space-10)) var(--space-16);
+	}
+
+	.sitemap-header {
+		padding-bottom: var(--space-8);
+		border-bottom: var(--border-width) solid var(--border-strong);
+	}
+
+	.sitemap-header__top {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-3);
+		margin-bottom: var(--space-4);
+	}
+
+	.sitemap-header h1 {
+		font-size: clamp(2.15rem, 4.8vw, 3.8rem);
+		letter-spacing: -0.055em;
+	}
+
+	.heading-muted {
+		color: var(--text-quiet);
+	}
+
+	.sitemap-lead {
+		margin: var(--space-3) 0 0;
+		font-size: 1.04rem;
+		color: var(--text-secondary);
+		max-width: 50ch;
+	}
+
+	.sitemap-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-10) var(--space-8);
+		margin-top: var(--space-8);
+	}
+
+	.sitemap-group-title {
+		font-size: 0.92rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		color: var(--text-muted);
+		margin-bottom: var(--space-3);
+	}
+
+	.sitemap-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		border: var(--border-width) solid var(--border-default);
+		background: var(--surface-base);
+	}
+
+	.sitemap-list li + li {
+		border-top: var(--border-width) solid var(--border-default);
+	}
+
+	.sitemap-row {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--space-4);
+		padding: 0.9rem 1.05rem;
+		text-decoration: none;
+		color: var(--text-primary);
+		transition: background-color var(--motion-fast), border-color var(--motion-fast);
+	}
+
+	.sitemap-row:hover,
+	.sitemap-row:focus-visible {
+		background: var(--surface-subtle);
+	}
+
+	.sitemap-row__main {
+		display: grid;
+		gap: 0.16rem;
+		min-width: 0;
+	}
+
+	.sitemap-row__main strong {
+		font-size: 0.95rem;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+	}
+
+	.sitemap-row__main span {
+		font-size: 0.82rem;
+		color: var(--text-muted);
+		line-height: 1.4;
+	}
+
+	.sitemap-row__meta {
+		flex-shrink: 0;
+		font-size: 0.72rem;
+		color: var(--text-muted);
+		white-space: nowrap;
+	}
+
+	.sitemap-row:hover .sitemap-row__main strong {
+		color: var(--accent-primary);
+	}
+
+	@media (max-width: 56rem) {
+		.sitemap-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 34rem) {
+		.sitemap-row {
+			flex-direction: column;
+			gap: 0.3rem;
+		}
+	}
+</style>

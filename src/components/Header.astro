@@ -9,6 +9,7 @@ const { active = 'home' } = Astro.props;
 ---
 
 <header class="site-header" data-site-header>
+	<a class="skip-link" href="#main-content">Skip to content</a>
 	<div class="site-header__inner">
 		<a class="site-brand mono-data" href="/" aria-label="Jakub home">
 			{SITE_DOMAIN}
@@ -194,8 +195,10 @@ const { active = 'home' } = Astro.props;
 
 		const syncButton = () => {
 			const btn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
-			if (!btn) return;
 			const dark = isDark();
+			const themeMeta = document.querySelector('meta[data-theme-color]');
+			if (themeMeta) themeMeta.setAttribute('content', dark ? '#08090c' : '#f6f5f0');
+			if (!btn) return;
 			btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
 			btn.setAttribute('title', dark ? 'Switch to light mode' : 'Switch to dark mode');
 		};

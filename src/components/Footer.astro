@@ -1,7 +1,8 @@
 ---
-import { CONTACT_EMAIL, EXTERNAL_LINKS, SITE_DOMAIN } from '../consts';
+import { CONTACT_EMAIL, EXTERNAL_LINKS, LINKEDIN_URL, SITE_DOMAIN } from '../consts';
 
 const year = new Date().getFullYear();
+const linkedinUrl = LINKEDIN_URL.trim();
 ---
 
 <footer class="site-footer">
@@ -43,13 +44,20 @@ const year = new Date().getFullYear();
 		</div>
 
 		<div class="footer-bottom">
-			<span class="footer-legal">&copy; {year} Jakub, Poland</span>
+			<span class="footer-legal">
+				&copy; {year} Jakub — Built in Poland
+			</span>
 
 			<div class="footer-handles">
 				<a class="mono-data" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
 				<a href={EXTERNAL_LINKS.refractSite} target="_blank" rel="noopener noreferrer">refract.fyi ↗</a>
 				<a href={EXTERNAL_LINKS.socialX} target="_blank" rel="noopener noreferrer">X (@jbgsky) ↗</a>
 				<a href={EXTERNAL_LINKS.personalGithub} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+				{linkedinUrl && (
+					<a href={linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+				)}
+				<a href="/sitemap">Sitemap</a>
+				<a href="/rss.xml">RSS</a>
 				<button type="button" class="footer-top-btn" data-scroll-top aria-label="Back to top">
 					Top ↑
 				</button>

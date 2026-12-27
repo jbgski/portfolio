@@ -1,11 +1,15 @@
 // Global portfolio constants
 
-export const SITE_TITLE = 'Jakub — Founder of Refract & Windows Systems Builder';
+export const SITE_AUTHOR = 'Jakub';
+export const SITE_TITLE = 'Jakub — Founder of Refract, Poland';
 export const SITE_DESCRIPTION =
 	'18-year-old product builder from Poland and founder of Refract (refract.fyi). Native Windows apps, AI agents, and interfaces featured in The Verge, Neowin, Windows Central, and Creative Bloq.';
 export const SITE_HANDLE = '@jbgsky';
 export const SITE_DOMAIN = 'jbg.ski';
 export const CONTACT_EMAIL = 'hey@jbg.ski';
+export const POLAND_TIMEZONE = 'Europe/Warsaw';
+// Optional LinkedIn profile URL (rendered in footer & JSON-LD when set)
+export const LINKEDIN_URL = '';
 
 // Optional GA4 measurement ID (set PUBLIC_GOOGLE_ANALYTICS_ID / GOOGLE_ANALYTICS_ID or paste ID here)
 export const GOOGLE_ANALYTICS_ID =

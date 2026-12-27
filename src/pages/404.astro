@@ -1,0 +1,78 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_AUTHOR } from '../consts';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`404 — ${SITE_AUTHOR}`}
+			description="Page not found on jbg.ski."
+		/>
+	</head>
+	<body>
+		<Header />
+		<main id="main-content" class="notfound-main">
+			<section class="notfound-box" aria-labelledby="notfound-title">
+				<span class="swiss-label mono-data">HTTP 404</span>
+				<h1 id="notfound-title">
+					This page <span class="heading-muted">was not found.</span>
+				</h1>
+				<p class="notfound-lead">
+					The URL may have moved or been mistyped. You can head back to selected work, inspect the
+					index, or reach me directly.
+				</p>
+				<div class="notfound-actions">
+					<a class="arrow-runway" href="/">
+						<span class="arrow-runway__glyph" aria-hidden="true">→</span>
+						<span class="arrow-runway__label">Return home</span>
+					</a>
+					<a class="swiss-pill swiss-pill--sm" href="/sitemap">Sitemap</a>
+					<a class="swiss-pill swiss-pill--sm" href="/blog">Writing</a>
+					<a class="swiss-pill swiss-pill--sm" href="/contact">Contact</a>
+				</div>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.notfound-main {
+		padding-block: calc(var(--header-height) + clamp(3rem, 8vw, 6rem)) var(--space-16);
+	}
+
+	.notfound-box {
+		max-width: 44rem;
+		display: grid;
+		gap: var(--space-5);
+	}
+
+	.notfound-box h1 {
+		font-size: clamp(2.4rem, 6vw, 4.5rem);
+		letter-spacing: -0.055em;
+	}
+
+	.heading-muted {
+		color: var(--text-quiet);
+	}
+
+	.notfound-lead {
+		margin: 0;
+		font-size: 1.06rem;
+		color: var(--text-secondary);
+		line-height: 1.55;
+		max-width: 46ch;
+	}
+
+	.notfound-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.7rem;
+		margin-top: var(--space-2);
+	}
+</style>

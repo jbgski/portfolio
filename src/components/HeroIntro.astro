@@ -116,7 +116,17 @@ const highlightLogos = [
 					stroke-linejoin="round"
 				/>
 			</svg>
-			<span class="hero__person">Jakub, 18, Poland</span>
+			<span class="hero__person">
+				Jakub, 18 —
+				<span class="pl-badge" title="Poland">
+					<svg class="pl-flag" viewBox="0 0 16 10" aria-hidden="true">
+						<rect width="16" height="5" fill="#ffffff" />
+						<rect y="5" width="16" height="5" fill="#dc143c" />
+					</svg>
+					<span>Poland</span>
+				</span>
+				<span class="hero__clock mono-data" data-pl-clock aria-label="Local time in Poland"></span>
+			</span>
 		</div>
 
 		<p class="hero__typer mono-data" aria-live="off">
@@ -358,9 +368,35 @@ const highlightLogos = [
 	}
 
 	.hero__person {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.35rem;
 		font-size: 0.88rem;
 		font-weight: 500;
 		color: var(--text-muted);
+	}
+
+	.pl-badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.38rem;
+		color: var(--text-primary);
+		font-weight: 600;
+	}
+
+	.pl-flag {
+		width: 0.92rem;
+		height: auto;
+		border: 1px solid var(--border-strong);
+		border-radius: 1px;
+		flex-shrink: 0;
+	}
+
+	.hero__clock {
+		font-size: 0.74rem;
+		color: var(--text-quiet);
+		font-variant-numeric: tabular-nums;
 	}
 
 	.hero__typer {
@@ -1010,6 +1046,24 @@ const highlightLogos = [
 			{ passive: true },
 		);
 		syncScrollFill();
+
+		const clockEl = document.querySelector('[data-pl-clock]');
+		if (clockEl) {
+			try {
+				const fmt = new Intl.DateTimeFormat('en-GB', {
+					timeZone: 'Europe/Warsaw',
+					hour: '2-digit',
+					minute: '2-digit',
+					hour12: false,
+					timeZoneName: 'short',
+				});
+				const updateClock = () => {
+					clockEl.textContent = `(${fmt.format(new Date()).replace(',', '')})`;
+				};
+				updateClock();
+				window.setInterval(updateClock, 30000);
+			} catch {}
+		}
 	})();
 </script>
 

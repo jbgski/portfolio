@@ -2,7 +2,7 @@
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import { CONTACT_EMAIL, SITE_TITLE } from '../consts';
+import { CONTACT_EMAIL, SITE_AUTHOR } from '../consts';
 
 const topics = [
 	{
@@ -32,14 +32,14 @@ const topics = [
 <html lang="en">
 	<head>
 		<BaseHead
-			title={`Contact — ${SITE_TITLE}`}
+			title={`Contact — ${SITE_AUTHOR}`}
 			description="Write a message to Jakub — interactive mail composer prefilling a direct mailto link."
 		/>
 	</head>
 	<body>
 		<Header active="contact" />
 
-		<main class="contact-main">
+		<main id="main-content" class="contact-main">
 			<section class="composer" aria-labelledby="composer-title">
 				<div class="composer__chrome">
 					<div class="composer__chrome-top">

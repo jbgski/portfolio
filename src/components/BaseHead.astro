@@ -2,7 +2,15 @@
 import '../styles/global.css';
 import type { ImageMetadata } from 'astro';
 import FallbackImage from '../assets/projects/paper/paper-overview.png';
-import { GOOGLE_ANALYTICS_ID, SITE_TITLE } from '../consts';
+import {
+	CONTACT_EMAIL,
+	EXTERNAL_LINKS,
+	GOOGLE_ANALYTICS_ID,
+	LINKEDIN_URL,
+	SITE_AUTHOR,
+	SITE_DESCRIPTION,
+	SITE_TITLE,
+} from '../consts';
 
 interface Props {
 	title: string;
@@ -13,12 +21,56 @@ interface Props {
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const { title, description, image = FallbackImage } = Astro.props;
 const gaId = GOOGLE_ANALYTICS_ID.trim();
+const linkedinUrl = LINKEDIN_URL.trim();
+
+const sameAs = [
+	EXTERNAL_LINKS.socialX,
+	EXTERNAL_LINKS.personalGithub,
+	EXTERNAL_LINKS.refractSite,
+	EXTERNAL_LINKS.refractGithub,
+	...(linkedinUrl ? [linkedinUrl] : []),
+];
+
+const personSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: SITE_AUTHOR,
+	url: Astro.site?.toString() ?? 'https://jbg.ski/',
+	email: `mailto:${CONTACT_EMAIL}`,
+	description: SITE_DESCRIPTION,
+	jobTitle: 'Founder & Product Builder',
+	nationality: {
+		'@type': 'Country',
+		name: 'Poland',
+	},
+	homeLocation: {
+		'@type': 'Place',
+		address: {
+			'@type': 'PostalAddress',
+			addressCountry: 'PL',
+		},
+	},
+	worksFor: {
+		'@type': 'Organization',
+		name: 'Refract',
+		url: EXTERNAL_LINKS.refractSite,
+	},
+	sameAs,
+};
 ---
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="icon" href="/favicon.ico" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=3" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=3" />
+<link rel="icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=3" />
+<link rel="shortcut icon" href="/favicon.ico?v=3" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3" />
+<link rel="mask-icon" href="/safari-pinned-tab.svg?v=3" color="#0055ff" />
+<link rel="manifest" href="/site.webmanifest?v=3" />
+<meta name="apple-mobile-web-app-title" content="jbg.ski" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link
 	rel="alternate"
@@ -27,6 +79,8 @@ const gaId = GOOGLE_ANALYTICS_ID.trim();
 	href={new URL('rss.xml', Astro.site)}
 />
 <meta name="generator" content={Astro.generator} />
+<meta name="author" content={SITE_AUTHOR} />
+<meta name="theme-color" content="#f6f5f0" data-theme-color />
 
 <link rel="preload" href="/fonts/ibm-plex-sans-bold.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/fonts/ibm-plex-sans-regular.woff2" as="font" type="font/woff2" crossorigin />
@@ -43,6 +97,10 @@ const gaId = GOOGLE_ANALYTICS_ID.trim();
 <meta property="og:description" content={description} />
 <meta property="og:image" content={new URL(image.src, Astro.url)} />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={new URL(image.src, Astro.url)} />
+<script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
 
 <script is:inline>
 	(() => {
@@ -51,6 +109,11 @@ const gaId = GOOGLE_ANALYTICS_ID.trim();
 			if (saved === 'light' || saved === 'dark') {
 				document.documentElement.setAttribute('data-theme', saved);
 			}
+			const isDark =
+				saved === 'dark' ||
+				(saved !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+			const meta = document.querySelector('meta[data-theme-color]');
+			if (meta) meta.setAttribute('content', isDark ? '#08090c' : '#f6f5f0');
 		} catch {}
 	})();
 </script>
